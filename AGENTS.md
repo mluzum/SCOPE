@@ -588,12 +588,26 @@ Fields that change dispatch:
   scripts/curate_hbt_pion_radii.py (STAR 664843, 635102, 1286656; PHENIX
   642225, 1362210, 1279634, 1624209, 2806798; ALICE 881884, 1384807,
   1512303, 1664538; CMS 2670243), each fit range from the paper or, where
-  not stated, the curation's choice in `fit.q_range_note`.
+  not stated, the curation's choice in `fit.q_range_note`.  On 2D
+  containers the sums cover one window |y| < y_cut whatever the record's
+  (boost invariance).  3D containers carry them in bins of the pions'
+  rapidity (`hbt.HBTSums3D`: the 2D block with `y_edges` and a y axis,
+  each bin its own pairs as the K_T and azimuth bins are); a record's y
+  window sums its bins and must lie on the edges (an eta window, or one
+  off the edges, is refused on 3D), the plane comes from the charged grid
+  and <pT> from the pion grids in the window.  R^2_ol (`R2_out_long`, with
+  `cross_terms` out_long; Fourier cos n Phi, as o, s, l) is non-zero only
+  away from mid-rapidity, so it needs 3D; a femtoscopy record's species
+  are the sums', not the grids' (`species.record_species_unavailable`).
+  Until December 2026 femtoscopy was 2D only.
   tests/test_toy_mc_hbt.py (a Gaussian source drawn per pion in its own
   LCMS: the radii in every K_T bin and class; azimuthal oscillations of
   R^2_side, R^2_out, R^2_os recovered from the container's own planes,
   times the plane resolution; merged bins, interpolation, m_T bins and
-  points, a Levy C exact; the container block and refusals).
+  points, a Levy C exact; the container block and refusals; 3D: a source
+  whose R_long and out-long tilt change with y gives each window its own
+  radii and R^2_ol (+, 0, - forward, mid, backward), the azimuthal radii
+  from the 3D planes, <pT> from y-binned pion grids exactly).
 - `centrality.slices` {within, eta, pT, efficiency}: slices of a second
   count within a percentile class of the estimator (ATLAS 2806288 Fig. 4
   and Aux. Fig. 4: N_ch slices of the FCal 0-1% and 0-0.5% events): a

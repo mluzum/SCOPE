@@ -743,8 +743,8 @@ def evaluate(record, qv=None, grid=None, with_jackknife=True,
     params = extract_measurement_params(record)
     key = resolve(record)['compute']
     params['_layout_key'] = key
-    from analysis.species import species_unavailable
-    why = species_unavailable(record.get('particle_id'), qv if qv is not None else grid)
+    from analysis.species import record_species_unavailable
+    why = record_species_unavailable(record, qv if qv is not None else grid)
     if why:                      # run_pipeline skips such records
         raise ValueError(why)
     entry = get_pipeline_entry(key)
@@ -1114,6 +1114,44 @@ def make_hbt_sums(events, truth, source, kt_edges=(0.15, 0.25, 0.35, 0.45, 0.60)
     return hbt.HBTSums(num=num.astype(np.float32), pairs=N * (N - 1), N=N, species=[211], rows=[[1]],
                        kt_edges=kt, phi_edges=ph, y_cut=truth['cfg'].rap_max, **qp)
 
+
+
+def make_hbt_sums_3d(events, truth, source, y_edges=(-1.0, -0.5, 0.0, 0.5, 1.0),
+                     kt_edges=(0.15, 0.25, 0.35, 0.45, 0.60), n_phi=12, q_mags=None, seed=7, harmonic=2):
+    """analysis.hbt.HBTSums3D of the toy events' pions: make_hbt_sums in
+    bins of the pions' rapidity, ``source(pt, dphi, y)`` the covariance
+    ([n, 3, 3] fm^2, out-side-long in each pion's LCMS) of a pion at
+    rapidity y; per event, y bin, K_T bin and lab azimuth bin, num =
+    |S(q)|^2 - N and pairs = N (N - 1).  One row, pi+."""
+    from analysis import hbt
+    qp = hbt.q_points(hbt.DEFAULT_Q_MAGNITUDES if q_mags is None else q_mags)
+    q = qp['q'] / hbt.HBARC
+    kt, ye = np.asarray(kt_edges, dtype=float), np.asarray(y_edges, dtype=float)
+    ph = np.linspace(-np.pi, np.pi, n_phi + 1)
+    Y, K, F, nq = len(ye) - 1, len(kt) - 1, n_phi, len(q)
+    ipi = SPECIES_NAMES.index('pion')
+    rng = np.random.default_rng(seed)
+    num = np.zeros((len(events), 1, Y, K, F, nq))
+    N = np.zeros((len(events), 1, Y, K, F))
+    psi = truth['psi'].get(harmonic) if harmonic in truth['psi'] else None
+    for e, ev in enumerate(events):
+        sel = ((ev['species_idx'] == ipi) & (ev['pt'] >= kt[0]) & (ev['pt'] < kt[-1])
+               & (ev['y'] >= ye[0]) & (ev['y'] < ye[-1]))
+        pt, phi, y = ev['pt'][sel], np.angle(np.exp(1j * ev['phi'][sel])), ev['y'][sel]
+        dphi = phi - (psi[e] if psi is not None else 0.0)
+        cov = source(pt, dphi, y)
+        x = np.einsum('nij,nj->ni', np.linalg.cholesky(cov), rng.standard_normal((len(pt), 3)))
+        b = np.clip(np.searchsorted(ye, y, side='right') - 1, 0, Y - 1)
+        k = np.clip(np.searchsorted(kt, pt, side='right') - 1, 0, K - 1)
+        f = np.clip(np.searchsorted(ph, phi, side='right') - 1, 0, F - 1)
+        cell = (b * K + k) * F + f
+        S = np.zeros((Y * K * F, nq), complex)
+        np.add.at(S, cell, np.exp(1j * (x @ q.T)))
+        n = np.bincount(cell, minlength=Y * K * F).astype(float)
+        num[e, 0] = (np.abs(S) ** 2 - n[:, None]).reshape(Y, K, F, nq)
+        N[e, 0] = n.reshape(Y, K, F)
+    return hbt.HBTSums3D(num=num.astype(np.float32), pairs=N * (N - 1), N=N, species=[211], rows=[[1]],
+                         kt_edges=kt, phi_edges=ph, y_edges=ye, **qp)
 
 def record_femtoscopy(value_type='R_out', kt_bins=((0.15, 0.25), (0.25, 0.35), (0.35, 0.45), (0.45, 0.60)),
                       fit=None, azimuthal=None, variable='kT', points=None,

@@ -140,12 +140,55 @@ hepdata_database:
   tables_to_filenames:
     data20: data20.yaml
     data14: data14.yaml
+- directory: data/femtoscopy/star_femtoscopy_pion_radii_beam_energy_scan_AuAu_11.5gev_ins1286656.yaml
+  inspire_hep_id: '1286656'
+  version: '1'
+  tables_to_filenames:
+    fig8: fig8.yaml
+    fig14_1: fig14_1.yaml
+    fig15: fig15.yaml
+- directory: data/femtoscopy/star_femtoscopy_pion_radii_beam_energy_scan_AuAu_19.6gev_ins1286656.yaml
+  inspire_hep_id: '1286656'
+  version: '1'
+  tables_to_filenames:
+    fig8: fig8.yaml
+    fig16_1: fig16_1.yaml
+    fig17: fig17.yaml
 - directory: data/femtoscopy/star_femtoscopy_pion_radii_beam_energy_scan_AuAu_200gev_ins1286656.yaml
   inspire_hep_id: '1286656'
   version: '1'
   tables_to_filenames:
     fig8: fig8.yaml
     fig24_1: fig24_1.yaml
+    fig25: fig25.yaml
+- directory: data/femtoscopy/star_femtoscopy_pion_radii_beam_energy_scan_AuAu_27gev_ins1286656.yaml
+  inspire_hep_id: '1286656'
+  version: '1'
+  tables_to_filenames:
+    fig8: fig8.yaml
+    fig18_1: fig18_1.yaml
+    fig19: fig19.yaml
+- directory: data/femtoscopy/star_femtoscopy_pion_radii_beam_energy_scan_AuAu_39gev_ins1286656.yaml
+  inspire_hep_id: '1286656'
+  version: '1'
+  tables_to_filenames:
+    fig8: fig8.yaml
+    fig20_1: fig20_1.yaml
+    fig21: fig21.yaml
+- directory: data/femtoscopy/star_femtoscopy_pion_radii_beam_energy_scan_AuAu_62.4gev_ins1286656.yaml
+  inspire_hep_id: '1286656'
+  version: '1'
+  tables_to_filenames:
+    fig8: fig8.yaml
+    fig22_1: fig22_1.yaml
+    fig21: fig21.yaml
+- directory: data/femtoscopy/star_femtoscopy_pion_radii_beam_energy_scan_AuAu_7.7gev_ins1286656.yaml
+  inspire_hep_id: '1286656'
+  version: '1'
+  tables_to_filenames:
+    fig8: fig8.yaml
+    fig12_1: fig12_1.yaml
+    fig13: fig13.yaml
 - directory: data/flow_harmonic_correlations/alice_flow_harmonic_correlations_correlated_event-by-event_fluctuations_of_flow_PbPb_2760gev.yaml
   inspire_hep_id: '1452590'
   version: '1'
@@ -6334,4 +6377,4 @@ hepdata_database:
     dAu200ET: dAu200ET.yaml
 _meta:
   generator: build_database_yaml.py
-  total_files: 352
+  total_files: 358

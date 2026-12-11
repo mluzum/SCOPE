@@ -270,54 +270,119 @@ def star_635102():
     return 'star_femtoscopy_azimuthal_hbt_AuAu_200gev_ins635102.yaml', out
 
 
+# STAR 1286656: the beam energy scan; each energy's figures (Fig. 8's labels
+# read '7 GeV' for 7.7), the azimuthal analysis at mid-rapidity (HHLW) and
+# in three windows (global fit), as (label, energy, Fig. N.2, Fig. N + 1)
+STAR_BES = (('7', 7.7, 'Figure 12.2', 'Figure 13'), ('11.5', 11.5, 'Figure 14.2', 'Figure 15'),
+            ('19.6', 19.6, 'Figure 16.2', 'Figure 17'), ('27', 27.0, 'Figure 18.2', 'Figure 19'),
+            ('39', 39.0, 'Figure 20.2', 'Figure 21'), ('62.4', 62.4, 'Figure 22.2', 'Figure 23'),
+            ('200', 200.0, 'Figure 24.2', 'Figure 25'))
+
+
 def star_1286656():
-    ins, subs, out = 1286656, tables(1286656), []
+    """One file per energy: Fig. 8 (radii vs <m_T>), the HHLW Fourier
+    coefficients at mid-rapidity (Figs. 12.2 ... 24.2) and the global-fit
+    coefficients at forward and backward rapidity (Figs. 13 ... 25)."""
+    ins, subs, files = 1286656, tables(1286656), []
     fit = {'function': 'gaussian_3d', 'q_max': 0.15, 'cross_terms': ['out_long', 'out_side'],
            'coulomb': 'Bowler-Sinyukov, a 5 fm spherical source'}
     kt4 = {'variable': 'kT', 'definition': 'vector', 'bins': kbins(STAR_KT4)}
-    s = subs['Figure 8']
-    t = load(ins, s['data_file'])
-    for dv, d in enumerate(t['dependent_variables']):
-        m = re.match(r'\$R_([osl])\$ \(fm\) 200 GeV (\d+-\d+%) centrality', d['header']['name'])
-        if not m:
-            continue
-        vt = {'o': 'R_out', 's': 'R_side', 'l': 'R_long'}[m.group(1)]
-        cl = m.group(2)
-        out.append(record(ins, s, dv, vt, AUAU, centrality([cl], STAR_CENT, STAR_ETA), 'pi+-pi+-', kt4, fit,
-                          STAR_KR, f'STAR pion {vt} vs <m_T>, 200 GeV, {cl}',
-                          'STAR PRC 92 014904 Fig. 8 (200 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 '
-                          'bins 0.15-0.25-0.35-0.45-0.6 GeV, Bowler-Sinyukov with R_os and R_ol free, fit range '
-                          '0.15 GeV (0.18 as a variation).'))
-    s = subs['Figure 24.2']
-    t = load(ins, s['data_file'])
-    assert nvals(t) == 5
-    cls = ['0-5%', '5-10%', '10-20%', '20-30%', '30-40%']
     plane = {'eta': {'min': -1.0, 'max': 1.0}, 'pT': {'min': 0.15, 'max': 2.0}}
     fit_az = dict(fit, cross_terms=['out_long', 'out_side'])
-    for dv, d in enumerate(t['dependent_variables']):
-        name = d['header']['name']
-        if not name.startswith('HHLW'):
-            continue
-        m0 = re.match(r'HHLW \$R_\{([a-z]+),0\}\^2 \(fm\^2\)\$', name)
-        m2 = re.match(r'HHLW \$R_\{([a-z]+),2\}\^2/R_\{([a-z]+),0\}\^2\$', name)
-        cmap = {'o': 'out', 's': 'side', 'l': 'long', 'os': 'out_side'}
-        if m0 and m0.group(1) in ('o', 's', 'l'):
-            vt, az = f'R2_{cmap[m0.group(1)]}', {'harmonic': 2, 'quantity': 'R2_0'}
-        elif m2:
-            vt = f'R2_{cmap[m2.group(1)]}'
-            az = {'harmonic': 2, 'quantity': 'ratio', 'denominator': cmap[m2.group(2)], 'scale': 1.0}
-        else:
-            continue                                  # R_os,0, R_ol,0 and R_ol,2 (fm^2): not curated
-        az.update({'lambda': 'phi_average', 'plane': plane})
-        out.append(record(ins, s, dv, vt, AUAU, centrality(cls, STAR_CENT, STAR_ETA), 'pi+-pi+-',
-                          {'variable': 'kT', 'definition': 'vector', 'min': 0.15, 'max': 0.6}, fit_az, STAR_KR,
-                          f'STAR {name} vs N_part, 200 GeV',
-                          'STAR PRC 92 014904 Fig. 24 (200 GeV, |y| < 0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier '
-                          'coefficients of R^2 relative to the second-order plane (TPC tracks, |eta| < 1), the '
-                          'HHLW correction (resolution and 45 deg bins) of each q bin; lambda as for the '
-                          'integrated fit (STAR 664843).',
-                          dimensionality='integrated', azimuthal=az, observable='azimuthal_hbt'))
-    return 'star_femtoscopy_pion_radii_beam_energy_scan_AuAu_200gev_ins1286656.yaml', out
+    kt_az = {'variable': 'kT', 'definition': 'vector', 'min': 0.15, 'max': 0.6}
+    cmap = {'o': 'out', 's': 'side', 'l': 'long', 'os': 'out_side', 'ol': 'out_long'}
+    t8 = load(ins, subs['Figure 8']['data_file'])
+    assert [v['value'] for v in t8['independent_variables'][0]['values']] == [0.260902, 0.326568, 0.415655, 0.521936]
+    for lab, energy, fig_mid, fig_y in STAR_BES:
+        out = []
+        auau = dict(AUAU, energy_gev=energy)
+        ename = f'{energy:g} GeV'
+        s = subs['Figure 8']
+        for dv, d in enumerate(t8['dependent_variables']):
+            m = re.match(r'\$R_([osl])\$ \(fm\) ' + re.escape(lab) + r' GeV (\d+-\d+%) centrality', d['header']['name'])
+            if not m:
+                continue
+            vt = {'o': 'R_out', 's': 'R_side', 'l': 'R_long'}[m.group(1)]
+            cl = m.group(2)
+            out.append(record(ins, s, dv, vt, auau, centrality([cl], STAR_CENT, STAR_ETA), 'pi+-pi+-', kt4, fit,
+                              STAR_KR, f'STAR pion {vt} vs <m_T>, {ename}, {cl}',
+                              f'STAR PRC 92 014904 Fig. 8 ({ename}): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 '
+                              'bins 0.15-0.25-0.35-0.45-0.6 GeV, Bowler-Sinyukov with R_os and R_ol free, fit range '
+                              '0.15 GeV (0.18 as a variation).'))
+        assert len(out) == 3 * (7 if energy < 15 else 8), (energy, len(out))
+        # mid-rapidity: the HHLW coefficients vs N_part
+        s = subs[fig_mid]
+        assert f'in {lab if lab != "7" else "7.7"} GeV' in s['description'], (fig_mid, s['description'][:200])
+        t = load(ins, s['data_file'])
+        assert nvals(t) == 5
+        cls = ['0-5%', '5-10%', '10-20%', '20-30%', '30-40%']
+        for dv, d in enumerate(t['dependent_variables']):
+            name = d['header']['name']
+            if not name.startswith('HHLW'):
+                continue
+            m0 = re.match(r'HHLW \$R_\{([a-z]+),0\}\^2 \(fm\^2\)\$', name)
+            m2 = re.match(r'HHLW \$R_\{([a-z]+),2\}\^2/R_\{([a-z]+),0\}\^2\$', name)
+            if m0 and m0.group(1) in ('o', 's', 'l'):
+                vt, az = f'R2_{cmap[m0.group(1)]}', {'harmonic': 2, 'quantity': 'R2_0'}
+            elif m2:
+                vt = f'R2_{cmap[m2.group(1)]}'
+                az = {'harmonic': 2, 'quantity': 'ratio', 'denominator': cmap[m2.group(2)], 'scale': 1.0}
+            else:
+                continue                      # R_os,0, R_ol,0 and R_ol,2 (fm^2): zero by symmetry at |y| < 0.5
+            assert all(v.get('value') not in ('', None) for v in d['values']), (fig_mid, name)
+            az.update({'lambda': 'phi_average', 'plane': plane})
+            out.append(record(ins, s, dv, vt, auau, centrality(cls, STAR_CENT, STAR_ETA), 'pi+-pi+-', kt_az, fit_az,
+                              STAR_KR, f'STAR {name} vs N_part, {ename}',
+                              f'STAR PRC 92 014904 Fig. {fig_mid.split()[1].split(".")[0]} ({ename}, |y| < 0.5, k_T '
+                              '0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients of R^2 relative to the second-order '
+                              'plane (TPC tracks, |eta| < 1), the HHLW correction (resolution and 45 deg bins) of each '
+                              'q bin; lambda as for the integrated fit (STAR 664843).',
+                              dimensionality='integrated', azimuthal=az, observable='azimuthal_hbt'))
+        # forward and backward rapidity: the global-fit coefficients vs N_part (5-10% ... 30-40%; the
+        # 0-5% fits did not converge).  Mid-rapidity repeats Fig. N.2's global fit: the HHLW results stand.
+        s = subs[fig_y]
+        t = load(ins, s['data_file'])
+        assert nvals(t) == 4 and 'global fit' in s['description'], fig_y
+        cls4 = ['5-10%', '10-20%', '20-30%', '30-40%']
+        for dv, d in enumerate(t['dependent_variables']):
+            name = d['header']['name']
+            mw = re.match(r'(-?[\d.]+) < y < (-?[\d.]+): (.*)$', name)
+            ylo, yhi, qn = float(mw.group(1)), float(mw.group(2)), mw.group(3)
+            if (ylo, yhi) == (-0.5, 0.5):
+                continue
+            assert (ylo, yhi) in ((0.5, 1.0), (-1.0, -0.5)), name
+            m0 = re.match(r'\$R_\{([a-z]+),0\}\^2 \(fm\^2\)\$', qn)
+            m2 = re.match(r'\$R_\{([a-z]+),2\}\^2/R_\{([a-z]+),0\}\^2\$', qn)
+            mn = re.match(r'\$R_\{(ol),2\}\^2 \(fm\^2\)\$', qn)
+            if m0 and m0.group(1) in ('o', 's', 'l', 'ol'):
+                vt, az = f'R2_{cmap[m0.group(1)]}', {'harmonic': 2, 'quantity': 'R2_0'}
+            elif m2:
+                vt = f'R2_{cmap[m2.group(1)]}'
+                az = {'harmonic': 2, 'quantity': 'ratio', 'denominator': cmap[m2.group(2)], 'scale': 1.0}
+            elif mn:
+                vt, az = 'R2_out_long', {'harmonic': 2, 'quantity': 'R2_n', 'scale': 1.0}
+            else:
+                continue                      # R_os,0 (fm^2): zero by symmetry in any window
+            rows = [j for j, v in enumerate(d['values']) if v.get('value') not in ('', None)]
+            az.update({'lambda': 'phi_average', 'plane': plane})
+            win = 'forward' if ylo > 0 else 'backward'
+            r = record(ins, s, dv, vt, auau, centrality([cls4[j] for j in rows], STAR_CENT, STAR_ETA), 'pi+-pi+-',
+                       kt_az, fit_az, {'y': {'min': ylo, 'max': yhi}, 'pT': {'min': 0.15, 'max': 0.8}},
+                       f'STAR {qn} vs N_part, {ylo:g} < y < {yhi:g}, {ename}',
+                       f'STAR PRC 92 014904 Fig. {fig_y.split()[1]} ({ename}, {win} rapidity {ylo:g} < y < {yhi:g}, '
+                       'k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients of R^2 relative to the second-order '
+                       'plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins (the '
+                       "correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is "
+                       'positive forward, negative backward, zero at mid-rapidity and in boost-invariant models '
+                       '(the paper, Sec. III B).  0-5% not converged; classes 5-10 ... 30-40% (Fig. 26 repeats '
+                       'the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds '
+                       'R^2_l,2 differs between the two methods.',
+                       dimensionality='integrated', azimuthal=az, observable='azimuthal_hbt')
+            if rows != list(range(4)):
+                r['table_rows'] = rows
+            out.append(r)
+        files.append((f'star_femtoscopy_pion_radii_beam_energy_scan_AuAu_{energy:g}gev_ins1286656.yaml', out))
+    return files
 
 
 # ── PHENIX ────────────────────────────────────────────────────────────────
@@ -655,7 +720,7 @@ def cms_2670243():
 
 
 def main():
-    files = [star_664843(), star_635102(), star_1286656(), phenix_642225(), phenix_1362210(), phenix_1279634()]
+    files = [star_664843(), star_635102()] + star_1286656() + [phenix_642225(), phenix_1362210(), phenix_1279634()]
     files += phenix_levy()
     files += [alice_881884(), alice_1384807()]
     files += alice_azimuthal()

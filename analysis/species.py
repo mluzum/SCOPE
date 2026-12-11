@@ -240,6 +240,15 @@ def is_charged(species_str):
     return str(species_str).lower() == 'charged'
 
 
+def record_species_unavailable(record, container):
+    """species_unavailable for a record: a femtoscopy record's species are
+    those of the container's HBT sums (the prepare refuses a pair type they
+    do not hold), not of its Q-vector axis or grids."""
+    if record.get('observable_type') == 'femtoscopy':
+        return None
+    return species_unavailable(record.get('particle_id'), container)
+
+
 def species_unavailable(particle_id, container):
     """Why ``container`` cannot provide the record's species, or None.
 

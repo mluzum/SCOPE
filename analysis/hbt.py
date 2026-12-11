@@ -43,6 +43,17 @@ smoothness approximation) whose edges coincide with the record's are
 summed; a record bin that does not land on the model's edges, or a record
 point (a tabulated <m_T> without edges), is interpolated linearly in m_T
 between the fits of the model's bins at their pair-weighted <K_T>.
+
+The boost-invariant (2D) container's sums cover one window |y| < y_cut,
+whatever the record's: the radii do not depend on rapidity there.  A 3D
+container carries the same sums in bins of the pions' rapidity
+(HBTSums3D: num [E, R, Y, K, F, nq], ``y_edges``), each bin's pairs within
+the bin as for the K_T and azimuth bins; a record's window, which must lie
+on those edges (STAR: |y| < 0.5, 0.5 < y < 1, -1 < y < -0.5), sums its
+bins, and the event plane and <pT> come from the 3D grids.  Away from
+mid-rapidity the source need not be symmetric in z: the out-long cross term
+R^2_ol (value R2_out_long) is computed there, and only there it can differ
+from zero.
 """
 
 from __future__ import annotations
@@ -65,10 +76,10 @@ PAIR_TYPES = {
 FIT_FUNCTIONS = ('gaussian_3d', 'levy_1d')
 CROSS_TERMS = ('out_side', 'out_long', 'side_long')
 GAUSSIAN_VALUES = {'R_out', 'R_side', 'R_long', 'R_out_over_R_side',
-                   'R2_out', 'R2_side', 'R2_long', 'R2_out_side'}
+                   'R2_out', 'R2_side', 'R2_long', 'R2_out_side', 'R2_out_long'}
 LEVY_VALUES = {'levy_R', 'levy_alpha'}
 AZIMUTHAL_QUANTITIES = ('R2', 'R2_0', 'R2_n', 'ratio')
-COMPONENTS = ('out', 'side', 'long', 'out_side')
+COMPONENTS = ('out', 'side', 'long', 'out_side', 'out_long')
 NOT_COMPUTED = {
     'lambda': 'lambda is not computed: the sums (each particle in its own LCMS) give radii within 1-3% of '
               'exact pair kinematics but lambda 1-8% higher, and a fitted lambda depends on the q range',
@@ -100,6 +111,9 @@ class HBTSums:
     q_magnitudes: np.ndarray
     q_shell_edges: np.ndarray
     y_cut: float
+    # the sums of several rapidity bins of a 3D container (HBTSums3D.window):
+    # pairs within each bin, so pairs != N (N - 1) of the summed N
+    binned: bool = dataclasses.field(default=False, repr=False)
 
     FIELDS = ('num', 'pairs', 'N', 'species', 'rows', 'kt_edges', 'phi_edges', 'q', 'q_weight',
               'q_directions', 'q_magnitudes', 'q_shell_edges', 'y_cut')
@@ -144,9 +158,10 @@ class HBTSums:
              "q_weight must factor into a direction weight times a shell volume")
         need(np.all(np.isfinite(self.num)) and np.all(np.isfinite(self.pairs)), "non-finite sums")
         need(np.all(self.pairs >= 0) and np.all(self.N >= 0), "negative pair or particle counts")
-        expect = np.einsum('rs,eskf->erkf', self.rows.astype(float), self.N * (self.N - 1.0))
-        need(np.allclose(self.pairs, expect, rtol=1e-5, atol=0.5),
-             "pairs != sum over the row's species of N (N - 1)")
+        if not self.binned:
+            expect = np.einsum('rs,eskf->erkf', self.rows.astype(float), self.N * (self.N - 1.0))
+            need(np.allclose(self.pairs, expect, rtol=1e-5, atol=0.5),
+                 "pairs != sum over the row's species of N (N - 1)")
         need(self.y_cut > 0, "y_cut must be > 0")
 
     @property
@@ -170,6 +185,94 @@ class HBTSums:
         if prefix + 'num' not in arrays:
             return None
         return cls(**{k: arrays[prefix + k] for k in cls.FIELDS})
+
+
+
+@dataclasses.dataclass
+class HBTSums3D:
+    """The HBT sums of a 3D container: as HBTSums, in bins of the pions'
+    rapidity (``y_edges`` [Y + 1]): num [E, R, Y, K, F, nq], pairs [E, R, Y,
+    K, F], N [E, Sp, Y, K, F]; each bin's sums over its own pairs (never S
+    added across y bins, as across azimuth bins).  ``window(lo, hi)`` gives
+    the HBTSums of a record's window, which must lie on the edges."""
+    num: np.ndarray
+    pairs: np.ndarray
+    N: np.ndarray
+    species: list
+    rows: np.ndarray
+    kt_edges: np.ndarray
+    phi_edges: np.ndarray
+    y_edges: np.ndarray
+    q: np.ndarray
+    q_weight: np.ndarray
+    q_directions: np.ndarray
+    q_magnitudes: np.ndarray
+    q_shell_edges: np.ndarray
+
+    FIELDS = ('num', 'pairs', 'N', 'species', 'rows', 'kt_edges', 'phi_edges', 'y_edges', 'q', 'q_weight',
+              'q_directions', 'q_magnitudes', 'q_shell_edges')
+
+    def __post_init__(self):
+        self.num = np.asarray(self.num)
+        self.pairs = np.asarray(self.pairs, dtype=float)
+        self.N = np.asarray(self.N, dtype=float)
+        self.species = [int(s) for s in self.species]
+        self.rows = np.asarray(self.rows).astype(int)
+        self.y_edges = np.asarray(self.y_edges, dtype=float)
+        self._windows = {}
+        self.validate()
+
+    def validate(self):
+        def need(ok, msg):
+            if not ok:
+                raise ValueError(f"HBT sums (3D): {msg}")
+        need(self.num.ndim == 6, f"num must be [E, R, Y, K, F, nq], got shape {self.num.shape}")
+        E, R, Y, K, F, nq = self.num.shape
+        need(self.pairs.shape == (E, R, Y, K, F), f"pairs shape {self.pairs.shape} != {(E, R, Y, K, F)}")
+        need(self.N.shape == (E, len(self.species), Y, K, F),
+             f"N shape {self.N.shape} != {(E, len(self.species), Y, K, F)}")
+        need(len(self.y_edges) == Y + 1 and np.all(np.diff(self.y_edges) > 0), "y_edges: Y + 1 increasing")
+        need(np.all(np.isfinite(self.num)) and np.all(np.isfinite(self.pairs)), "non-finite sums")
+        need(np.all(self.pairs >= 0) and np.all(self.N >= 0), "negative pair or particle counts")
+        need(self.rows.shape == (R, len(self.species)) and set(np.unique(self.rows)) <= {0, 1},
+             "rows must be [R, Sp] of 0/1")
+        expect = np.einsum('rs,esykf->erykf', self.rows.astype(float), self.N * (self.N - 1.0))
+        need(np.allclose(self.pairs, expect, rtol=1e-5, atol=0.5),
+             "pairs != sum over the row's species of N (N - 1), per y bin")
+        self.window(self.y_edges[0], self.y_edges[-1])     # the rest: HBTSums of all bins
+
+    @property
+    def n_events(self):
+        return self.num.shape[0]
+
+    def subset(self, idx):
+        return dataclasses.replace(self, num=self.num[idx], pairs=self.pairs[idx], N=self.N[idx])
+
+    def direction_weights(self):
+        L = self.q_weight.reshape(len(self.q_directions), len(self.q_magnitudes))
+        return L[:, 0] / L[:, 0].sum()
+
+    def window(self, lo, hi, tol=1e-6):
+        """HBTSums of the rapidity window lo < y < hi (the sums of its bins;
+        kept, so the records of one window share one copy).  A window off
+        the edges is refused: a bin cannot be split."""
+        lo, hi = float(lo), float(hi)
+        i0 = np.flatnonzero(np.abs(self.y_edges - lo) < tol)
+        i1 = np.flatnonzero(np.abs(self.y_edges - hi) < tol)
+        if not (len(i0) and len(i1) and i1[0] > i0[0]):
+            raise ValueError(f"femtoscopy: the window {lo:g} < y < {hi:g} is not on the HBT sums' rapidity "
+                             f"edges {np.round(self.y_edges, 4).tolist()}")
+        key = (int(i0[0]), int(i1[0]))
+        hb = self._windows.get(key)
+        if hb is None:
+            sl = slice(*key)
+            hb = HBTSums(num=self.num[:, :, sl].sum(axis=2, dtype=np.float64), pairs=self.pairs[:, :, sl].sum(axis=2),
+                         N=self.N[:, :, sl].sum(axis=2), species=self.species, rows=self.rows,
+                         kt_edges=self.kt_edges, phi_edges=self.phi_edges, q=self.q, q_weight=self.q_weight,
+                         q_directions=self.q_directions, q_magnitudes=self.q_magnitudes,
+                         q_shell_edges=self.q_shell_edges, y_cut=max(abs(lo), abs(hi)), binned=True)
+            self._windows[key] = hb
+        return hb
 
 
 def lebedev_half_directions():
@@ -276,6 +379,9 @@ def spec_from_params(params):
     cross = tuple(sorted(fit.get('cross_terms') or ()))
     if not set(cross) <= set(CROSS_TERMS):
         raise ValueError(f"femtoscopy: cross_terms {list(cross)} (of {', '.join(CROSS_TERMS)})")
+    for vt, term in (('R2_out_side', 'out_side'), ('R2_out_long', 'out_long')):
+        if value == vt and term not in cross:
+            raise ValueError(f"femtoscopy: {vt} needs fit.cross_terms {term}")
     azs = None
     if az:
         n = int(az.get('harmonic', 0))
@@ -284,12 +390,11 @@ def spec_from_params(params):
         quant = az.get('quantity')
         if quant not in AZIMUTHAL_QUANTITIES:
             raise ValueError(f"femtoscopy: azimuthal quantity {quant!r} (one of {', '.join(AZIMUTHAL_QUANTITIES)})")
-        comp = {'R2_out': 'out', 'R2_side': 'side', 'R2_long': 'long', 'R2_out_side': 'out_side'}.get(value)
+        comp = {'R2_out': 'out', 'R2_side': 'side', 'R2_long': 'long', 'R2_out_side': 'out_side',
+                'R2_out_long': 'out_long'}.get(value)
         if comp is None:
             raise ValueError(f"femtoscopy: azimuthal records take value_type R2_out | R2_side | R2_long | "
-                             f"R2_out_side, not {value!r}")
-        if comp == 'out_side' and 'out_side' not in cross:
-            raise ValueError("femtoscopy: R2_out_side needs fit.cross_terms out_side")
+                             f"R2_out_side | R2_out_long, not {value!r}")
         den = az.get('denominator')
         if quant == 'ratio' and den not in ('out', 'side', 'long'):
             raise ValueError(f"femtoscopy: a ratio needs azimuthal.denominator out | side | long, not {den!r}")
@@ -441,7 +546,7 @@ def gaussian_value(p, value):
         return signed_root(p[3])
     if value == 'R_out_over_R_side':
         return signed_root(p[1]) / signed_root(p[2]) if p[2] != 0 else np.nan
-    return p[_COMP_INDEX[value[3:]]]          # R2_out, R2_side, R2_long, R2_out_side
+    return p[_COMP_INDEX[value[3:]]]          # R2_out, R2_side, R2_long, R2_out_side, R2_out_long
 
 
 # ── prepare and core ─────────────────────────────────────────────────────
@@ -452,6 +557,62 @@ class _Static:
 
     def __init__(self, **kw):
         self.__dict__.update(kw)
+
+
+class _Context:
+    """What the per-event sums need from a container: its nsamples, the
+    event plane's flow vector Q_n (n, plane window) and the mean pT per K_T
+    bin of the pair species (species, kt_edges; None if not available)."""
+
+    def __init__(self, nsamples, plane, mean_pt):
+        self.nsamples, self.plane, self.mean_pt = nsamples, plane, mean_pt
+
+
+def _context_2d(qv):
+    def mean_pt(species, kt_edges):
+        pdg = list(getattr(qv, 'pdg_ids', None) or [])
+        rows = [pdg.index(s) for s in species if s in pdg]
+        return _mean_pt_per_bin(qv, rows, kt_edges) if rows else None
+    return _Context(qv.nsamples, lambda n, plane: _plane_vectors(qv, n, plane), mean_pt)
+
+
+def _plane_vectors_3d(grid, n, plane):
+    """Q_n per event of the charged particles in the plane window on a 3D
+    container (its charged grid, whole cells)."""
+    from analysis.pipeline_dispatch import _charged_estimator
+    eta = plane.get('eta') or (-1.0, 1.0)
+    pt = plane.get('pT') or (0.0, 100.0)
+    g, _cf = _charged_estimator(grid)
+    if n >= g.n_harmonics:
+        raise ValueError(f"femtoscopy: the container does not store Q_{n} for the event plane")
+    return g.acceptance(eta[0], eta[1], pt[0], pt[1])[:, n]
+
+
+def _mean_pt_per_bin_3d(grid, species, kt_edges, window):
+    """Per event and K_T bin the mean pT of the pair species in the rapidity
+    window, from a species collection's grids (whole cells: by the edges on
+    a pion y grid, by their mapped centres on an eta grid; pT cells by their
+    centres), or None without those grids or their sum_pt."""
+    from analysis.qvector import MultiSpeciesGrid
+    if not isinstance(grid, MultiSpeciesGrid):
+        return None
+    gs = [grid.grids.get(int(s)) for s in species]
+    if any(g is None or getattr(g, 'sum_pt', None) is None for g in gs):
+        return None
+    cnt = spt = 0.0
+    for g in gs:
+        W = g.window_weights(window[0], window[1], var='y', mass=PION_MASS)
+        cnt = cnt + np.einsum('eap,ap->ep', g.Qn[..., 0].real, W)
+        spt = spt + np.einsum('eap,ap->ep', g.sum_pt, W)
+    edges = np.asarray(gs[0].pt_edges, dtype=float)
+    c = 0.5 * (edges[:-1] + edges[1:])
+    out = np.full((cnt.shape[0], len(kt_edges) - 1), np.nan)
+    for k in range(len(kt_edges) - 1):
+        sel = (c >= kt_edges[k]) & (c < kt_edges[k + 1])
+        if sel.any():
+            n = cnt[:, sel].sum(axis=1)
+            out[:, k] = np.where(n > 0, spt[:, sel].sum(axis=1) / np.where(n > 0, n, 1), np.nan)
+    return out
 
 
 def _plane_vectors(qv, n, plane):
@@ -516,6 +677,29 @@ def prepare_2d(qv, params):
     hb = getattr(qv, 'hbt', None)
     if hb is None:
         raise ValueError("femtoscopy: the container has no HBT sums (standard output with control_dict['hbt'])")
+    return _prepare(_context_2d(qv), hb, params)
+
+
+def prepare_3d(grid, params):
+    """prepare_2d on a 3D container: the sums of the record's rapidity
+    window (HBTSums3D.window: on the sums' y edges), the event plane from
+    the charged grid and <pT> from the pion grids in the window."""
+    hb3 = getattr(grid, 'hbt', None)
+    if hb3 is None:
+        raise ValueError("femtoscopy: the container has no HBT sums (a 3D container's 'hbt', rapidity-binned)")
+    if not isinstance(hb3, HBTSums3D):
+        raise ValueError("femtoscopy: a 3D container's HBT sums must be rapidity-binned (HBTSums3D)")
+    ylo, yhi = (params.get('single_range') or {}).get('y') or (None, None)
+    if ylo is None or yhi is None:
+        raise ValueError("femtoscopy on a 3D container: the record's window must be a rapidity window "
+                         "(kinematic_range.y) on the sums' y edges; eta windows are not computed on 3D")
+    hb = hb3.window(ylo, yhi)
+    ctx = _Context(grid.nsamples, lambda n, plane: _plane_vectors_3d(grid, n, plane),
+                   lambda species, kt_edges: _mean_pt_per_bin_3d(grid, species, kt_edges, (ylo, yhi)))
+    return _prepare(ctx, hb, params)
+
+
+def _prepare(ctx, hb, params):
     fm = params.get('femtoscopy') or {}
     targets = kt_targets(fm['pair_kT'], hb.kt_edges)
     spec = spec_from_params(dict(params, femtoscopy=dict(fm, kt_targets=targets)))
@@ -535,7 +719,7 @@ def prepare_2d(qv, params):
     if spec.azimuthal is not None:
         orders = _orders(spec.azimuthal[0], dphi)
         plane = (fm.get('azimuthal') or {}).get('plane') or {}
-    out = dict(_event_sums(qv, hb, r, tuple(units), spec.azimuthal[0] if spec.azimuthal else None, orders,
+    out = dict(_event_sums(ctx, hb, r, tuple(units), spec.azimuthal[0] if spec.azimuthal else None, orders,
                            plane, tuple(pair_species(fm.get('pair_type')))))
     centres = 0.5 * (hb.kt_edges[:-1] + hb.kt_edges[1:])
     out['static'] = _Static(spec=spec, units=tuple(units), unit_centre=np.array([centres[list(u)].mean() for u in units]),
@@ -548,36 +732,34 @@ def prepare_2d(qv, params):
 _SUMS_CACHE = {'key': None, 'entries': {}}
 
 
-def _event_sums(qv, hb, r, units, n, orders, plane, species):
+def _event_sums(ctx, hb, r, units, n, orders, plane, species):
     """The per-event arrays of a record's K_T units (and, azimuthal, of
     its plane harmonic), shared by the records of one container that need
     the same ones (R_out, R_side and R_long of a table; the classes of a
     table split into records): one copy held, whatever the number of
     records.  The cache follows the container: another container empties
     it."""
-    owner = (id(hb), id(qv.nsamples))       # (a record's view of the container may truncate Qn, not these)
+    owner = (id(hb), id(ctx.nsamples))      # (a record's view of the container may truncate Qn, not these)
     if _SUMS_CACHE['key'] != owner:
         _SUMS_CACHE['key'] = owner
         _SUMS_CACHE['entries'] = {}
-        _SUMS_CACHE['refs'] = (hb, qv.nsamples)              # the ids stay valid while cached
+        _SUMS_CACHE['refs'] = (hb, ctx.nsamples)             # the ids stay valid while cached
     pkey = None if plane is None else (tuple(plane.get('eta') or ()), tuple(plane.get('pT') or ()))
     key = (r, units, n, orders, pkey, species)
     hit = _SUMS_CACHE['entries'].get(key)
     if hit is not None:
         return hit
-    f = 1.0 / np.asarray(qv.nsamples, dtype=float) ** 2
+    f = 1.0 / np.asarray(ctx.nsamples, dtype=float) ** 2
     num = np.stack([hb.num[:, r][:, list(u)].sum(axis=1, dtype=np.float64) for u in units], axis=1)  # [E,U,F,nq]
     pairs = np.stack([hb.pairs[:, r][:, list(u)].sum(axis=1) for u in units], axis=1)              # [E,U,F]
     out = {'A': np.einsum('e,eufq->euq', f, num), 'P': f[:, None] * pairs.sum(axis=2)}
     if n is not None:
-        psi = np.angle(_plane_vectors(qv, n, plane)) / n
+        psi = np.angle(ctx.plane(n, plane)) / n
         phc = 0.5 * (hb.phi_edges[:-1] + hb.phi_edges[1:])
         ph = np.exp(-1j * np.asarray(orders)[None, :, None] * (phc[None, None, :] - psi[:, None, None]))  # [E,M,F]
         out['Am'] = np.einsum('e,emf,eufq->emuq', f, ph, num)
         out['Pm'] = np.einsum('e,emf,euf->emu', f, ph, pairs)
-    pdg = list(getattr(qv, 'pdg_ids', None) or [])
-    species_rows = [pdg.index(s) for s in species if s in pdg]
-    mpt = _mean_pt_per_bin(qv, species_rows, hb.kt_edges) if species_rows else None
+    mpt = ctx.mean_pt(species, hb.kt_edges)
     if mpt is not None:
         P_model = f[:, None] * hb.pairs[:, r].sum(axis=2)                              # [E, K]
         out['PT'] = np.stack([np.sum(P_model[:, list(u)] * np.nan_to_num(mpt[:, list(u)]), axis=1)

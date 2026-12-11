@@ -197,6 +197,13 @@ The adapter imports numpy and its own readers, never this repository.
   species grid binned in rapidity gives `y_edges` instead of `eta_edges`
   (§1).  `Qn`, `sum_pt`, `sum_ET` are sums over the oversamples of each
   event, `nsamples` their number; `sum_ET` is Σ E sinθ = Σ E/cosh η.
+  `hbt` (optional, top level in either form; femtoscopy records): the 2D
+  block in bins of the pions' rapidity, `y_edges` [Y + 1] in place of
+  `y_cut`, `num` [E, R, Y, K, F, nq], `pairs` [E, R, Y, K, F], `N` [E, Sp,
+  Y, K, F]: each y bin's own pairs (S never added across y bins, as across
+  azimuth bins), with t and z of each pion in its own LCMS.  A record's
+  rapidity window must lie on the edges (STAR: −1, −0.5, 0, 0.5, 1);
+  eta windows are not computed on 3D.
   Harmonics the container does not store: v_n{2} of such n gives NaN;
   v_n{4}, v_n{6}, v_n{8} drop the self-correlation terms that need Q_2n,
   Q_3n, Q_4n (of relative order 1/M_eff, with a printed note); SC(m,n)

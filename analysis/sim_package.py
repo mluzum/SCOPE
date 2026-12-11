@@ -36,7 +36,11 @@ The adapter contract, version ``ADAPTER_API = 1``::
   ``{"species": {pdg: <3D dict>}, "combined": <3D dict> or None}``.  A
   species grid binned in rapidity gives ``y_edges`` instead of
   ``eta_edges`` (its mass comes from the PDG code); the combined grid is
-  binned in eta.
+  binned in eta.  Optional top-level ``hbt`` (either form): the HBT pair
+  sums in bins of the pions' rapidity, as the 2D block with ``y_edges`` in
+  place of ``y_cut`` and a y axis after the row / species axis (``num``
+  [E, R, Y, K, F, nq], ``pairs`` [E, R, Y, K, F], ``N`` [E, Sp, Y, K, F];
+  analysis.hbt.HBTSums3D).
 
 Anything else goes under ``meta`` (kept on the container as ``.meta``).
 Unknown top-level keys are refused, so a misspelt optional field cannot be
@@ -309,8 +313,9 @@ def build_container(arrays: dict, kind: str, where: str = "adapter"):
     if kind == "2d":
         obj = _build_2d(arrays, where)
     elif kind == "3d" and "species" in arrays:
+        hbt = arrays.pop("hbt", None)
         _check(set(arrays) <= {"species", "combined"}, where,
-               f"multi-species 3D dict takes 'species' and 'combined', got {sorted(arrays)}")
+               f"multi-species 3D dict takes 'species', 'combined' and 'hbt', got {sorted(arrays)}")
         grids = {int(pdg): _build_3d(d, f"{where} species {pdg}", pdg=pdg)
                  for pdg, d in arrays["species"].items()}
         comb = arrays.get("combined")
@@ -323,11 +328,27 @@ def build_container(arrays: dict, kind: str, where: str = "adapter"):
             e is not None and np.array_equal(e, ews[0]) for e in ews), where,
             "species grids (and the combined grid) must carry the same event_weights, or none")
     elif kind == "3d":
+        hbt = arrays.pop("hbt", None)
         obj = _build_3d(arrays, where)
     else:
         raise SimPackageError(f"{where}: container must be '2d' or '3d', got {kind!r}")
+    if kind == "3d" and hbt is not None:
+        obj.hbt = _build_hbt_3d(hbt, obj.n_events, where)
     obj.meta = meta
     return obj
+
+
+def _build_hbt_3d(h, n_ev: int, where: str):
+    """The 3D container's HBT sums: analysis.hbt.HBTSums3D (rapidity bins)."""
+    from analysis.hbt import HBTSums3D
+    _check(isinstance(h, dict) and set(h) == set(HBTSums3D.FIELDS), where,
+           f"hbt (3D): a dict of {', '.join(HBTSums3D.FIELDS)}")
+    try:
+        out = HBTSums3D(**h)
+    except ValueError as e:
+        raise SimPackageError(f"{where}: {e}") from None
+    _check(out.n_events == n_ev, where, f"hbt sums for {out.n_events} events, the grids hold {n_ev}")
+    return out
 
 
 def read_design_table(manifest: dict, package_dir) -> tuple[list[str], dict[int, list[float]]]:

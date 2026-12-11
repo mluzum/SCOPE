@@ -252,7 +252,7 @@ def _get_sim_frame(cfg, reaction, energy):
 
 
 from analysis.frames import to_container_frame  # noqa: E402
-from analysis.species import species_unavailable  # noqa: E402
+from analysis.species import record_species_unavailable  # noqa: E402
 from analysis.reactions import system_key  # noqa: E402
 from analysis.cent_combine import (class_weights, prepare_yield as prepare_combination_yield,  # noqa: E402
                                    wrap_core as wrap_combined_core)
@@ -1136,7 +1136,7 @@ def main():
                     continue
                 # A species the container cannot provide: skip, rather than
                 # compute zero or (3D without species grids) charged hadrons.
-                why = species_unavailable(rec.get('particle_id'), qv)
+                why = record_species_unavailable(rec, qv)
                 if why:
                     print(f"  Skipping {rec.get('value_type','?')} from "
                           f"{rec.get('hepdata_file','?')}: {why}")

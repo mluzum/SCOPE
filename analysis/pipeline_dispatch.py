@@ -1968,6 +1968,14 @@ def prepare_femtoscopy_2d(container, params):
     return hbt.prepare_2d(container, params)
 
 
+def prepare_femtoscopy_3d(container, params):
+    """3D: the HBT sums of the record's rapidity window (analysis.hbt.
+    prepare_3d); receives the unselected container (selects_species): the
+    event plane from the charged grid, <pT> from the pion grids."""
+    from analysis import hbt
+    return hbt.prepare_3d(container, params)
+
+
 def _wrap_femtoscopy(data, w):
     from analysis import hbt
     return hbt.core(data, w)
@@ -4329,7 +4337,8 @@ PIPELINE_DISPATCH = {
     "femtoscopy": {
         "core_fn": _wrap_femtoscopy,
         "prepare_data_2d": prepare_femtoscopy_2d,
-        "prepare_data_3d": None,
+        "prepare_data_3d": prepare_femtoscopy_3d,
+        "selects_species": True,
         "description": "identical-pion radii from per-event HBT pair sums (analysis.hbt)",
     },
     "event_fraction": {

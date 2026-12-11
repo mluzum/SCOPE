@@ -1,0 +1,3030 @@
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 90
+hepdata_table_label: STAR pion R_out vs <m_T>, 39 GeV, 0-5% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 91
+hepdata_table_label: STAR pion R_side vs <m_T>, 39 GeV, 0-5% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 92
+hepdata_table_label: STAR pion R_long vs <m_T>, 39 GeV, 0-5% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 93
+hepdata_table_label: STAR pion R_out vs <m_T>, 39 GeV, 5-10% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 94
+hepdata_table_label: STAR pion R_side vs <m_T>, 39 GeV, 5-10% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 95
+hepdata_table_label: STAR pion R_long vs <m_T>, 39 GeV, 5-10% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 96
+hepdata_table_label: STAR pion R_out vs <m_T>, 39 GeV, 10-20% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 97
+hepdata_table_label: STAR pion R_side vs <m_T>, 39 GeV, 10-20% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 98
+hepdata_table_label: STAR pion R_long vs <m_T>, 39 GeV, 10-20% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 99
+hepdata_table_label: STAR pion R_out vs <m_T>, 39 GeV, 20-30% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 100
+hepdata_table_label: STAR pion R_long vs <m_T>, 39 GeV, 20-30% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 101
+hepdata_table_label: STAR pion R_long vs <m_T>, 39 GeV, 20-30% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 102
+hepdata_table_label: STAR pion R_out vs <m_T>, 39 GeV, 30-40% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 103
+hepdata_table_label: STAR pion R_side vs <m_T>, 39 GeV, 30-40% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 104
+hepdata_table_label: STAR pion R_long vs <m_T>, 39 GeV, 30-40% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 105
+hepdata_table_label: STAR pion R_out vs <m_T>, 39 GeV, 40-50% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 106
+hepdata_table_label: STAR pion R_side vs <m_T>, 39 GeV, 40-50% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 107
+hepdata_table_label: STAR pion R_long vs <m_T>, 39 GeV, 40-50% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 108
+hepdata_table_label: STAR pion R_out vs <m_T>, 39 GeV, 50-60% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 109
+hepdata_table_label: STAR pion R_side vs <m_T>, 39 GeV, 50-60% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 110
+hepdata_table_label: STAR pion R_long vs <m_T>, 39 GeV, 50-60% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 111
+hepdata_table_label: STAR pion R_out vs <m_T>, 39 GeV, 60-70% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 112
+hepdata_table_label: STAR pion R_side vs <m_T>, 39 GeV, 60-70% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig8.yaml
+dv_index: 113
+hepdata_table_label: STAR pion R_long vs <m_T>, 39 GeV, 60-70% (Figure 8)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  bins:
+  - min: 0.15
+    max: 0.25
+  - min: 0.25
+    max: 0.35
+  - min: 0.35
+    max: 0.45
+  - min: 0.45
+    max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: differential_kT
+notes:
+  value: 'STAR PRC 92 014904 Fig. 8 (39 GeV): pi+- combined, |y| < 0.5, k_T = |pT1+pT2|/2 bins 0.15-0.25-0.35-0.45-0.6 GeV,
+    Bowler-Sinyukov with R_os and R_ol free, fit range 0.15 GeV (0.18 as a variation).'
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig20_1.yaml
+dv_index: 0
+hepdata_table_label: STAR HHLW $R_{o,0}^2 (fm^2)$ vs N_part, 39 GeV (Figure 20.2)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 20 (39 GeV, |y| < 0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients of R^2 relative
+    to the second-order plane (TPC tracks, |eta| < 1), the HHLW correction (resolution and 45 deg bins) of each q bin; lambda
+    as for the integrated fit (STAR 664843).'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig20_1.yaml
+dv_index: 1
+hepdata_table_label: STAR HHLW $R_{s,0}^2 (fm^2)$ vs N_part, 39 GeV (Figure 20.2)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 20 (39 GeV, |y| < 0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients of R^2 relative
+    to the second-order plane (TPC tracks, |eta| < 1), the HHLW correction (resolution and 45 deg bins) of each q bin; lambda
+    as for the integrated fit (STAR 664843).'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig20_1.yaml
+dv_index: 2
+hepdata_table_label: STAR HHLW $R_{l,0}^2 (fm^2)$ vs N_part, 39 GeV (Figure 20.2)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 20 (39 GeV, |y| < 0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients of R^2 relative
+    to the second-order plane (TPC tracks, |eta| < 1), the HHLW correction (resolution and 45 deg bins) of each q bin; lambda
+    as for the integrated fit (STAR 664843).'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig20_1.yaml
+dv_index: 5
+hepdata_table_label: STAR HHLW $R_{o,2}^2/R_{s,0}^2$ vs N_part, 39 GeV (Figure 20.2)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 20 (39 GeV, |y| < 0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients of R^2 relative
+    to the second-order plane (TPC tracks, |eta| < 1), the HHLW correction (resolution and 45 deg bins) of each q bin; lambda
+    as for the integrated fit (STAR 664843).'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig20_1.yaml
+dv_index: 6
+hepdata_table_label: STAR HHLW $R_{s,2}^2/R_{s,0}^2$ vs N_part, 39 GeV (Figure 20.2)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 20 (39 GeV, |y| < 0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients of R^2 relative
+    to the second-order plane (TPC tracks, |eta| < 1), the HHLW correction (resolution and 45 deg bins) of each q bin; lambda
+    as for the integrated fit (STAR 664843).'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig20_1.yaml
+dv_index: 7
+hepdata_table_label: STAR HHLW $R_{l,2}^2/R_{l,0}^2$ vs N_part, 39 GeV (Figure 20.2)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 20 (39 GeV, |y| < 0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients of R^2 relative
+    to the second-order plane (TPC tracks, |eta| < 1), the HHLW correction (resolution and 45 deg bins) of each q bin; lambda
+    as for the integrated fit (STAR 664843).'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: long
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig20_1.yaml
+dv_index: 8
+hepdata_table_label: STAR HHLW $R_{os,2}^2/R_{s,0}^2$ vs N_part, 39 GeV (Figure 20.2)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -0.5
+    max: 0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 20 (39 GeV, |y| < 0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients of R^2 relative
+    to the second-order plane (TPC tracks, |eta| < 1), the HHLW correction (resolution and 45 deg bins) of each q bin; lambda
+    as for the integrated fit (STAR 664843).'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 10
+hepdata_table_label: STAR $R_{o,0}^2 (fm^2)$ vs N_part, -1 < y < -0.5, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -1.0
+    max: -0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, backward rapidity -1 < y < -0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 11
+hepdata_table_label: STAR $R_{s,0}^2 (fm^2)$ vs N_part, -1 < y < -0.5, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -1.0
+    max: -0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, backward rapidity -1 < y < -0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 12
+hepdata_table_label: STAR $R_{l,0}^2 (fm^2)$ vs N_part, -1 < y < -0.5, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -1.0
+    max: -0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, backward rapidity -1 < y < -0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 14
+hepdata_table_label: STAR $R_{ol,0}^2 (fm^2)$ vs N_part, -1 < y < -0.5, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -1.0
+    max: -0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, backward rapidity -1 < y < -0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 15
+hepdata_table_label: STAR $R_{o,2}^2/R_{s,0}^2$ vs N_part, -1 < y < -0.5, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -1.0
+    max: -0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, backward rapidity -1 < y < -0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 16
+hepdata_table_label: STAR $R_{s,2}^2/R_{s,0}^2$ vs N_part, -1 < y < -0.5, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -1.0
+    max: -0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, backward rapidity -1 < y < -0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 17
+hepdata_table_label: STAR $R_{l,2}^2/R_{l,0}^2$ vs N_part, -1 < y < -0.5, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -1.0
+    max: -0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, backward rapidity -1 < y < -0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: long
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 18
+hepdata_table_label: STAR $R_{os,2}^2/R_{s,0}^2$ vs N_part, -1 < y < -0.5, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -1.0
+    max: -0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, backward rapidity -1 < y < -0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 19
+hepdata_table_label: STAR $R_{ol,2}^2 (fm^2)$ vs N_part, -1 < y < -0.5, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: -1.0
+    max: -0.5
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, backward rapidity -1 < y < -0.5, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_n
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 20
+hepdata_table_label: STAR $R_{o,0}^2 (fm^2)$ vs N_part, 0.5 < y < 1, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: 0.5
+    max: 1.0
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, forward rapidity 0.5 < y < 1, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 21
+hepdata_table_label: STAR $R_{s,0}^2 (fm^2)$ vs N_part, 0.5 < y < 1, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: 0.5
+    max: 1.0
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, forward rapidity 0.5 < y < 1, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 22
+hepdata_table_label: STAR $R_{l,0}^2 (fm^2)$ vs N_part, 0.5 < y < 1, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: 0.5
+    max: 1.0
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, forward rapidity 0.5 < y < 1, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 24
+hepdata_table_label: STAR $R_{ol,0}^2 (fm^2)$ vs N_part, 0.5 < y < 1, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: 0.5
+    max: 1.0
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, forward rapidity 0.5 < y < 1, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 25
+hepdata_table_label: STAR $R_{o,2}^2/R_{s,0}^2$ vs N_part, 0.5 < y < 1, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: 0.5
+    max: 1.0
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, forward rapidity 0.5 < y < 1, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 26
+hepdata_table_label: STAR $R_{s,2}^2/R_{s,0}^2$ vs N_part, 0.5 < y < 1, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: 0.5
+    max: 1.0
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, forward rapidity 0.5 < y < 1, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 27
+hepdata_table_label: STAR $R_{l,2}^2/R_{l,0}^2$ vs N_part, 0.5 < y < 1, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: 0.5
+    max: 1.0
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, forward rapidity 0.5 < y < 1, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: long
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 28
+hepdata_table_label: STAR $R_{os,2}^2/R_{s,0}^2$ vs N_part, 0.5 < y < 1, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: 0.5
+    max: 1.0
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, forward rapidity 0.5 < y < 1, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
+---
+observable_type: femtoscopy
+inspire_id: '1286656'
+version: 1
+hepdata_file: fig21.yaml
+dv_index: 29
+hepdata_table_label: STAR $R_{ol,2}^2 (fm^2)$ vs N_part, 0.5 < y < 1, 39 GeV (Figure 21)
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  y:
+    min: 0.5
+    max: 1.0
+  pT:
+    min: 0.15
+    max: 0.8
+observable: azimuthal_hbt
+value_type: R2_out_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  definition: vector
+  min: 0.15
+  max: 0.6
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms:
+  - out_long
+  - out_side
+  coulomb: Bowler-Sinyukov, a 5 fm spherical source
+dimensionality: integrated
+notes:
+  value: 'STAR PRC 92 014904 Fig. 21 (39 GeV, forward rapidity 0.5 < y < 1, k_T 0.15-0.6 GeV, <k_T> 0.31): Fourier coefficients
+    of R^2 relative to the second-order plane (TPC tracks, |eta| < 1) from one global fit to the four 45 deg angular bins
+    (the correction for the resolution and bin width in the fit); R^2_ol = <x~_out x~_long> is positive forward, negative
+    backward, zero at mid-rapidity and in boost-invariant models (the paper, Sec. III B).  0-5% not converged; classes 5-10
+    ... 30-40% (Fig. 26 repeats the 10-20 and 30-40% R^2_ol,0).  The model fits each angle (as HHLW); the paper finds R^2_l,2
+    differs between the two methods.'
+azimuthal:
+  harmonic: 2
+  quantity: R2_n
+  scale: 1.0
+  lambda: phi_average
+  plane:
+    eta:
+      min: -1.0
+      max: 1.0
+    pT:
+      min: 0.15
+      max: 2.0
