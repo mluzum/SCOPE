@@ -14,14 +14,16 @@ From the paper (Secs. II-III, Table I):
 - errors: statistical and systematic.
 
 Records (public): the spectra (108: the TPC dE/dx and the TOF pT ranges
-of each table as separate records), <pT> vs centrality (classes from the
-<N_part> of Fig. 17), v2{eta-sub}(pT) of six classes (Fig. 16 top), v2{2}(pT)
+of each table as separate records), <pT> and dN/dy vs centrality (classes
+from the <N_part> of Fig. 17; HEPData's Fig. 9 tables hold the dN/dy of
+Table IV, not the plotted dN/dy / (0.5 <N_part>) their descriptions name:
+staged as normalized until December 2026), v2{eta-sub}(pT) of six classes
+(Fig. 16 top), v2{2}(pT)
 and v2{4}(pT) of 10-20, 20-30, 30-40% (Fig. 15), and v2{eta-sub}(eta) of six
 classes and 10-40% (Figs. 16 bottom, 19).  The pT window of the integrated
 v2(eta) and of the event-plane tracks is not stated: 0.2 < pT < 2 GeV/c,
 as in STAR's BES v2 analyses (PRC 86, 054908), is assumed.  Staged
-(--staged OUT): dN/dy / (0.5 <N_part>) (Glauber-normalized), and v1 and
-v2{BBC}: the BBC first-order plane lies beyond beam rapidity (2.7) at this
+(--staged OUT): v1 and v2{BBC}: the BBC first-order plane lies beyond beam rapidity (2.7) at this
 energy, a beam-fragment (spectator-like) reference no model provides.  Not
 curated: the 7.7-39 GeV v1 of other STAR papers shown for comparison, the
 blast-wave parameters, the event-plane resolution, v2/epsilon and the
@@ -84,7 +86,7 @@ def main():
     load = lambda hf: yaml.safe_load(open(os.path.join(RAW, hf)))  # noqa: E731
     npart = [float(v) for v in [d['value'] for d in load('figure17.yaml')['dependent_variables'][0]['values']]]
     cls_of_npart = dict(zip(npart, CLASSES))
-    docs = {'spectra': [], 'mean_pT': [], 'flow': [], 'staged': []}
+    docs = {'spectra': [], 'mean_pT': [], 'yields': [], 'flow': [], 'staged': []}
     for stem, sp in SPECIES.items():                                  # spectra
         hf = f'{stem}.yaml'
         t = load(hf)
@@ -121,10 +123,12 @@ def main():
                                         'the <N_part> of Fig. 17')})
                 docs['mean_pT'].append(d)
             else:
-                d.update({'observable': 'dN_dy', 'value_type': 'dN/dy / (0.5 N_part)',
-                          'notes': note(f'dN/dy of {sp} divided by 0.5 <N_part> (Glauber)'),
-                          'staging_reason': 'dN/dy divided by the Glauber 0.5 <N_part> of each class.'})
-                docs['staged'].append(d)
+                assert t['dependent_variables'][0]['header']['name'] == 'dN/dy', hf
+                d.update({'observable': 'dN_dy', 'value_type': 'dN_dy',
+                          'notes': note(f'dN/dy of {sp}, |y| < 0.1, extrapolated to all pT with fits; classes from '
+                                        "the <N_part> of Fig. 17.  The values are Table IV's dN/dy (HEPData's "
+                                        'description names the plotted dN/dy / (0.5 <N_part>))')})
+                docs['yields'].append(d)
     t = load('figure16.1.yaml')                                       # v2{eta-sub}(pT)
     for i, dv in enumerate(t['dependent_variables']):
         cls = list(dv['qualifiers'][0].values())[1] if 'value' not in dv['qualifiers'][0] else dv['qualifiers'][0]['value']
@@ -191,6 +195,7 @@ def main():
             docs['staged'].append(d)
     outs = {'spectra': 'data/particle_spectra/star_particle_spectra_bulk_properties_AuAu_14p5gev_ins1748776.yaml',
             'mean_pT': 'data/mean_pT/star_mean_pT_bulk_properties_AuAu_14p5gev_ins1748776.yaml',
+            'yields': 'data/particle_yields/star_particle_yields_bulk_properties_AuAu_14p5gev_ins1748776.yaml',
             'flow': 'data/flow_vn/star_flow_vn_bulk_properties_AuAu_14p5gev_ins1748776.yaml'}
     for old in glob.glob('data/*/star_*_bulk_properties_of_the_system_0gev.yaml'):
         os.remove(old)

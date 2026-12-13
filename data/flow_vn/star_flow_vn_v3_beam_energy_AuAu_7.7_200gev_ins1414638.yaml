@@ -1,0 +1,6679 @@
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table80.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2} vs centrality, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: integrated
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 2. v_3^2{2} averaged over all charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1; Eq. 2), 7.7 GeV, after subtracting a narrow Gaussian in Delta eta (quantum interference,
+    Coulomb) fitted with a wider one; computed as the distinct-pair c_3{2} of the window (no such peak in the model).  Classes
+    from the 200 GeV <N_part> of the axis, the same order at every energy (paper).  The upper pT limit is not stated: 100
+    GeV/c. Errors: statistical and systematic.'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table79.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2} vs centrality, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: integrated
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 2. v_3^2{2} averaged over all charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1; Eq. 2), 11.5 GeV, after subtracting a narrow Gaussian in Delta eta (quantum interference,
+    Coulomb) fitted with a wider one; computed as the distinct-pair c_3{2} of the window (no such peak in the model).  Classes
+    from the 200 GeV <N_part> of the axis, the same order at every energy (paper).  The upper pT limit is not stated: 100
+    GeV/c. Errors: statistical and systematic.'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table78.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2} vs centrality, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: integrated
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 2. v_3^2{2} averaged over all charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1; Eq. 2), 14.5 GeV, after subtracting a narrow Gaussian in Delta eta (quantum interference,
+    Coulomb) fitted with a wider one; computed as the distinct-pair c_3{2} of the window (no such peak in the model).  Classes
+    from the 200 GeV <N_part> of the axis, the same order at every energy (paper).  The upper pT limit is not stated: 100
+    GeV/c. Errors: statistical and systematic.'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table77.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2} vs centrality, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: integrated
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 2. v_3^2{2} averaged over all charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1; Eq. 2), 19.6 GeV, after subtracting a narrow Gaussian in Delta eta (quantum interference,
+    Coulomb) fitted with a wider one; computed as the distinct-pair c_3{2} of the window (no such peak in the model).  Classes
+    from the 200 GeV <N_part> of the axis, the same order at every energy (paper).  The upper pT limit is not stated: 100
+    GeV/c. Errors: statistical and systematic.'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table76.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2} vs centrality, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: integrated
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 2. v_3^2{2} averaged over all charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1; Eq. 2), 27 GeV, after subtracting a narrow Gaussian in Delta eta (quantum interference,
+    Coulomb) fitted with a wider one; computed as the distinct-pair c_3{2} of the window (no such peak in the model).  Classes
+    from the 200 GeV <N_part> of the axis, the same order at every energy (paper).  The upper pT limit is not stated: 100
+    GeV/c. Errors: statistical and systematic.'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table75.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2} vs centrality, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: integrated
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 2. v_3^2{2} averaged over all charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1; Eq. 2), 39 GeV, after subtracting a narrow Gaussian in Delta eta (quantum interference,
+    Coulomb) fitted with a wider one; computed as the distinct-pair c_3{2} of the window (no such peak in the model).  Classes
+    from the 200 GeV <N_part> of the axis, the same order at every energy (paper).  The upper pT limit is not stated: 100
+    GeV/c. Errors: statistical and systematic.'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table74.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2} vs centrality, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: integrated
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 2. v_3^2{2} averaged over all charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1; Eq. 2), 62.4 GeV, after subtracting a narrow Gaussian in Delta eta (quantum interference,
+    Coulomb) fitted with a wider one; computed as the distinct-pair c_3{2} of the window (no such peak in the model).  Classes
+    from the 200 GeV <N_part> of the axis, the same order at every energy (paper).  The upper pT limit is not stated: 100
+    GeV/c. Errors: statistical and systematic.'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table73.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2} vs centrality, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: integrated
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 2. v_3^2{2} averaged over all charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1; Eq. 2), 200 GeV, after subtracting a narrow Gaussian in Delta eta (quantum interference,
+    Coulomb) fitted with a wider one; computed as the distinct-pair c_3{2} of the window (no such peak in the model).  Classes
+    from the 200 GeV <N_part> of the axis, the same order at every energy (paper).  The upper pT limit is not stated: 100
+    GeV/c. Errors: statistical and systematic.'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table1.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 0-5%, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    0-5%, 7.7 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table2.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 5-10%, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    5-10%, 7.7 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table3.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 10-20%, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    10-20%, 7.7 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table4.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 20-30%, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    20-30%, 7.7 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table5.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 30-40%, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    30-40%, 7.7 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table6.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 40-50%, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    40-50%, 7.7 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table7.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 50-60%, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    50-60%, 7.7 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table8.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 60-70%, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    60-70%, 7.7 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table9.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 70-80%, 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    70-80%, 7.7 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table10.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 0-5%, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    0-5%, 11.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table11.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 5-10%, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    5-10%, 11.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table12.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 10-20%, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    10-20%, 11.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table13.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 20-30%, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    20-30%, 11.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table14.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 30-40%, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    30-40%, 11.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table15.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 40-50%, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    40-50%, 11.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table16.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 50-60%, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    50-60%, 11.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table17.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 60-70%, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    60-70%, 11.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table18.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 70-80%, 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    70-80%, 11.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table19.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 0-5%, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    0-5%, 14.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table20.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 5-10%, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    5-10%, 14.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table21.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 10-20%, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    10-20%, 14.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table22.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 20-30%, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    20-30%, 14.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table23.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 30-40%, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    30-40%, 14.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table24.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 40-50%, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    40-50%, 14.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table25.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 50-60%, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    50-60%, 14.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table26.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 60-70%, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    60-70%, 14.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table27.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 70-80%, 14.5 GeV
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    70-80%, 14.5 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table28.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 0-5%, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    0-5%, 19.6 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table29.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 5-10%, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    5-10%, 19.6 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table30.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 10-20%, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    10-20%, 19.6 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table31.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 20-30%, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    20-30%, 19.6 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table32.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 30-40%, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    30-40%, 19.6 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table33.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 40-50%, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    40-50%, 19.6 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table34.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 50-60%, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    50-60%, 19.6 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table35.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 60-70%, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    60-70%, 19.6 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table36.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 70-80%, 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    70-80%, 19.6 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table37.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 0-5%, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    0-5%, 27 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table38.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 5-10%, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    5-10%, 27 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table39.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 10-20%, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    10-20%, 27 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table40.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 20-30%, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    20-30%, 27 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table41.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 30-40%, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    30-40%, 27 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table42.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 40-50%, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    40-50%, 27 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table43.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 50-60%, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    50-60%, 27 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table44.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 60-70%, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    60-70%, 27 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table45.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 70-80%, 27 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    70-80%, 27 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table46.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 0-5%, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    0-5%, 39 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table47.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 5-10%, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    5-10%, 39 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table48.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 10-20%, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    10-20%, 39 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table49.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 20-30%, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    20-30%, 39 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table50.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 30-40%, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    30-40%, 39 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table51.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 40-50%, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    40-50%, 39 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table52.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 50-60%, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    50-60%, 39 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table53.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 60-70%, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    60-70%, 39 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table54.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 70-80%, 39 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    70-80%, 39 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table55.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 0-5%, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    0-5%, 62.4 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table56.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 5-10%, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    5-10%, 62.4 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table57.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 10-20%, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    10-20%, 62.4 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table58.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 20-30%, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    20-30%, 62.4 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table59.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 30-40%, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    30-40%, 62.4 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table60.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 40-50%, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    40-50%, 62.4 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table61.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 50-60%, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    50-60%, 62.4 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table62.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 60-70%, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    60-70%, 62.4 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table63.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 70-80%, 62.4 GeV
+collision_system:
+  energy_gev: 62.4
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    70-80%, 62.4 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table64.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 0-5%, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    0-5%, 200 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table65.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 5-10%, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 5-10%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    5-10%, 200 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table66.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 10-20%, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    10-20%, 200 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table67.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 20-30%, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    20-30%, 200 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table68.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 30-40%, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    30-40%, 200 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table69.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 40-50%, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    40-50%, 200 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table70.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 50-60%, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    50-60%, 200 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table71.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 60-70%, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 60-70%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    60-70%, 200 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'
+---
+observable_type: flow_vn
+inspire_id: '1414638'
+version: 1
+hepdata_file: Table72.yaml
+dv_index: 0
+hepdata_table_label: v_3^2{2}(Delta eta), 70-80%, 200 GeV
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> CHARGED X
+centrality:
+  classes:
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: charged
+kinematic_range:
+  eta:
+    min: -1.0
+    max: 1.0
+  pT:
+    min: 0.2
+    max: 100.0
+  delta_eta:
+    min: 0.05
+    max: 2.0
+    points:
+    - 0.075
+    - 0.125
+    - 0.175
+    - 0.225
+    - 0.275
+    - 0.325
+    - 0.375
+    - 0.425
+    - 0.475
+    - 0.525
+    - 0.575
+    - 0.625
+    - 0.675
+    - 0.725
+    - 0.775
+    - 0.825
+    - 0.875
+    - 0.925
+    - 0.975
+    - 1.025
+    - 1.075
+    - 1.125
+    - 1.175
+    - 1.225
+    - 1.275
+    - 1.325
+    - 1.375
+    - 1.425
+    - 1.475
+    - 1.525
+    - 1.575
+    - 1.625
+    - 1.675
+    - 1.725
+    - 1.775
+    - 1.825
+    - 1.875
+    - 1.925
+    - 1.975
+    point_window: 0.05
+harmonic: 3
+method: cumulant
+cumulant_order: 2
+cumulant_combination:
+  kind: square
+  orders:
+  - 2
+dimensionality: differential_delta_eta
+value_type: $v_3^2\{2\}$
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRL 116, 112302 (2016), arXiv:1601.01999, Fig. 1. <cos 3(phi_1 - phi_2)> of the charged
+    pairs (pT > 0.2 GeV/c, |eta| < 1) in 0.05-wide bins of |Delta eta| from 0.05 to 2 (the tabulated points are the bin centres),
+    70-80%, 200 GeV; events weighted by their pairs.  The data include the narrow peak at small Delta eta (quantum interference,
+    Coulomb), which a model without them lacks. Errors: statistical only (caption).'

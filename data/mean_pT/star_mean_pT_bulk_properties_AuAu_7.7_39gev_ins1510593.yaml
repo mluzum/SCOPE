@@ -1,0 +1,1279 @@
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_7GeV.yaml
+dv_index: 0
+hepdata_table_label: <pT> pi- 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi-, |y| < 0.1, 7.7 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_7GeV.yaml
+dv_index: 1
+hepdata_table_label: <pT> pi+ 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi+, |y| < 0.1, 7.7 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_7GeV.yaml
+dv_index: 2
+hepdata_table_label: <pT> K- 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K-, |y| < 0.1, 7.7 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_7GeV.yaml
+dv_index: 3
+hepdata_table_label: <pT> K+ 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K+, |y| < 0.1, 7.7 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_7GeV.yaml
+dv_index: 4
+hepdata_table_label: <pT> pbar 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pbar
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pbar, |y| < 0.1, 7.7 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_7GeV.yaml
+dv_index: 5
+hepdata_table_label: <pT> p 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: p
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of p, |y| < 0.1, 7.7 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_11GeV.yaml
+dv_index: 0
+hepdata_table_label: <pT> pi- 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi-, |y| < 0.1, 11.5 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_11GeV.yaml
+dv_index: 1
+hepdata_table_label: <pT> pi+ 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi+, |y| < 0.1, 11.5 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_11GeV.yaml
+dv_index: 2
+hepdata_table_label: <pT> K- 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K-, |y| < 0.1, 11.5 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_11GeV.yaml
+dv_index: 3
+hepdata_table_label: <pT> K+ 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K+, |y| < 0.1, 11.5 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_11GeV.yaml
+dv_index: 4
+hepdata_table_label: <pT> pbar 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pbar
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pbar, |y| < 0.1, 11.5 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_11GeV.yaml
+dv_index: 5
+hepdata_table_label: <pT> p 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: p
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of p, |y| < 0.1, 11.5 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_19GeV.yaml
+dv_index: 0
+hepdata_table_label: <pT> pi- 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi-, |y| < 0.1, 19.6 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_19GeV.yaml
+dv_index: 1
+hepdata_table_label: <pT> pi+ 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi+, |y| < 0.1, 19.6 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_19GeV.yaml
+dv_index: 2
+hepdata_table_label: <pT> K- 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K-, |y| < 0.1, 19.6 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_19GeV.yaml
+dv_index: 3
+hepdata_table_label: <pT> K+ 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K+, |y| < 0.1, 19.6 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_19GeV.yaml
+dv_index: 4
+hepdata_table_label: <pT> pbar 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pbar
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pbar, |y| < 0.1, 19.6 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_19GeV.yaml
+dv_index: 5
+hepdata_table_label: <pT> p 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: p
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of p, |y| < 0.1, 19.6 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_27GeV.yaml
+dv_index: 0
+hepdata_table_label: <pT> pi- 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi-, |y| < 0.1, 27.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_27GeV.yaml
+dv_index: 1
+hepdata_table_label: <pT> pi+ 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi+, |y| < 0.1, 27.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_27GeV.yaml
+dv_index: 2
+hepdata_table_label: <pT> K- 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K-, |y| < 0.1, 27.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_27GeV.yaml
+dv_index: 3
+hepdata_table_label: <pT> K+ 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K+, |y| < 0.1, 27.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_27GeV.yaml
+dv_index: 4
+hepdata_table_label: <pT> pbar 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pbar
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pbar, |y| < 0.1, 27.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_27GeV.yaml
+dv_index: 5
+hepdata_table_label: <pT> p 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: p
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of p, |y| < 0.1, 27.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_39GeV.yaml
+dv_index: 0
+hepdata_table_label: <pT> pi- 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi-, |y| < 0.1, 39.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_39GeV.yaml
+dv_index: 1
+hepdata_table_label: <pT> pi+ 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pi+, |y| < 0.1, 39.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Corrected for weak-decay feed-down and muons. Errors: statistical
+    and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_39GeV.yaml
+dv_index: 2
+hepdata_table_label: <pT> K- 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K-, |y| < 0.1, 39.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_39GeV.yaml
+dv_index: 3
+hepdata_table_label: <pT> K+ 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of K+, |y| < 0.1, 39.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_39GeV.yaml
+dv_index: 4
+hepdata_table_label: <pT> pbar 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pbar
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of pbar, |y| < 0.1, 39.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Errors: statistical and systematic.'
+---
+observable_type: mean_pT
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig18_39GeV.yaml
+dv_index: 5
+hepdata_table_label: <pT> p 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: p
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: mean_pT
+value_type: mean_pT
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. <pT> of p, |y| < 0.1, 39.0 GeV, extrapolated
+    to all pT with fits; classes from the <N_part> axis (Table 2). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Errors: statistical and systematic.'

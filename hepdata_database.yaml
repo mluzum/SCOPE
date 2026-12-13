@@ -3919,6 +3919,90 @@ hepdata_database:
     fig18d2: fig18d2.yaml
     fig18f: fig18f.yaml
     fig18f2: fig18f2.yaml
+- directory: data/flow_vn/star_flow_vn_v3_beam_energy_AuAu_7.7_200gev_ins1414638.yaml
+  inspire_hep_id: '1414638'
+  version: '1'
+  tables_to_filenames:
+    Table80: Table80.yaml
+    Table79: Table79.yaml
+    Table78: Table78.yaml
+    Table77: Table77.yaml
+    Table76: Table76.yaml
+    Table75: Table75.yaml
+    Table74: Table74.yaml
+    Table73: Table73.yaml
+    Table1: Table1.yaml
+    Table2: Table2.yaml
+    Table3: Table3.yaml
+    Table4: Table4.yaml
+    Table5: Table5.yaml
+    Table6: Table6.yaml
+    Table7: Table7.yaml
+    Table8: Table8.yaml
+    Table9: Table9.yaml
+    Table10: Table10.yaml
+    Table11: Table11.yaml
+    Table12: Table12.yaml
+    Table13: Table13.yaml
+    Table14: Table14.yaml
+    Table15: Table15.yaml
+    Table16: Table16.yaml
+    Table17: Table17.yaml
+    Table18: Table18.yaml
+    Table19: Table19.yaml
+    Table20: Table20.yaml
+    Table21: Table21.yaml
+    Table22: Table22.yaml
+    Table23: Table23.yaml
+    Table24: Table24.yaml
+    Table25: Table25.yaml
+    Table26: Table26.yaml
+    Table27: Table27.yaml
+    Table28: Table28.yaml
+    Table29: Table29.yaml
+    Table30: Table30.yaml
+    Table31: Table31.yaml
+    Table32: Table32.yaml
+    Table33: Table33.yaml
+    Table34: Table34.yaml
+    Table35: Table35.yaml
+    Table36: Table36.yaml
+    Table37: Table37.yaml
+    Table38: Table38.yaml
+    Table39: Table39.yaml
+    Table40: Table40.yaml
+    Table41: Table41.yaml
+    Table42: Table42.yaml
+    Table43: Table43.yaml
+    Table44: Table44.yaml
+    Table45: Table45.yaml
+    Table46: Table46.yaml
+    Table47: Table47.yaml
+    Table48: Table48.yaml
+    Table49: Table49.yaml
+    Table50: Table50.yaml
+    Table51: Table51.yaml
+    Table52: Table52.yaml
+    Table53: Table53.yaml
+    Table54: Table54.yaml
+    Table55: Table55.yaml
+    Table56: Table56.yaml
+    Table57: Table57.yaml
+    Table58: Table58.yaml
+    Table59: Table59.yaml
+    Table60: Table60.yaml
+    Table61: Table61.yaml
+    Table62: Table62.yaml
+    Table63: Table63.yaml
+    Table64: Table64.yaml
+    Table65: Table65.yaml
+    Table66: Table66.yaml
+    Table67: Table67.yaml
+    Table68: Table68.yaml
+    Table69: Table69.yaml
+    Table70: Table70.yaml
+    Table71: Table71.yaml
+    Table72: Table72.yaml
 - directory: data/flow_vn/star_flow_vn_vn2_UU_AuAu_ins2937844.yaml
   inspire_hep_id: '2937844'
   version: '1'
@@ -4012,6 +4096,15 @@ hepdata_database:
     figure8d: figure8d.yaml
     figure8e: figure8e.yaml
     figure8f: figure8f.yaml
+- directory: data/mean_pT/star_mean_pT_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml
+  inspire_hep_id: '1510593'
+  version: '1'
+  tables_to_filenames:
+    fig18_7GeV: fig18_7GeV.yaml
+    fig18_11GeV: fig18_11GeV.yaml
+    fig18_19GeV: fig18_19GeV.yaml
+    fig18_27GeV: fig18_27GeV.yaml
+    fig18_39GeV: fig18_39GeV.yaml
 - directory: data/mean_pT/star_mean_pT_identified_dAu_AuAu_ins793126.yaml
   inspire_hep_id: '793126'
   version: '1'
@@ -4388,6 +4481,20 @@ hepdata_database:
     figure_38__lower_row_c0: figure_38__lower_row_c0.yaml
     figure_38__lower_row_c1: figure_38__lower_row_c1.yaml
     figure_38_lower_row_d: figure_38_lower_row_d.yaml
+- directory: data/observable_ratios/star_observable_ratios_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml
+  inspire_hep_id: '1510593'
+  version: '1'
+  tables_to_filenames:
+    fig19_7GeV: fig19_7GeV.yaml
+    fig20_7GeV: fig20_7GeV.yaml
+    fig19_11GeV: fig19_11GeV.yaml
+    fig20_11GeV: fig20_11GeV.yaml
+    fig19_19GeV: fig19_19GeV.yaml
+    fig20_19GeV: fig20_19GeV.yaml
+    fig19_27GeV: fig19_27GeV.yaml
+    fig20_27GeV: fig20_27GeV.yaml
+    fig19_39GeV: fig19_39GeV.yaml
+    fig20_39GeV: fig20_39GeV.yaml
 - directory: data/observable_ratios/star_observable_ratios_isobar_combined_ins2928639.yaml
   inspire_hep_id: '2928639'
   version: '1'
@@ -5401,6 +5508,40 @@ hepdata_database:
     piminus: piminus.yaml
     kaplus: kaplus.yaml
     kaminus: kaminus.yaml
+- directory: data/particle_spectra/star_particle_spectra_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml
+  inspire_hep_id: '1510593'
+  version: '1'
+  tables_to_filenames:
+    fig12_piplus: fig12_piplus.yaml
+    fig12_piminus: fig12_piminus.yaml
+    fig12_kplus: fig12_kplus.yaml
+    fig12_kminus: fig12_kminus.yaml
+    fig12_proton: fig12_proton.yaml
+    fig12_pbar: fig12_pbar.yaml
+    fig13_piplus: fig13_piplus.yaml
+    fig13_piminus: fig13_piminus.yaml
+    fig13_kplus: fig13_kplus.yaml
+    fig13_kminus: fig13_kminus.yaml
+    fig13_proton: fig13_proton.yaml
+    fig13_pbar: fig13_pbar.yaml
+    fig14_piplus: fig14_piplus.yaml
+    fig14_piminus: fig14_piminus.yaml
+    fig14_kplus: fig14_kplus.yaml
+    fig14_kminus: fig14_kminus.yaml
+    fig14_proton: fig14_proton.yaml
+    fig14_pbar: fig14_pbar.yaml
+    fig15_piplus: fig15_piplus.yaml
+    fig15_piminus: fig15_piminus.yaml
+    fig15_kplus: fig15_kplus.yaml
+    fig15_kminus: fig15_kminus.yaml
+    fig15_proton: fig15_proton.yaml
+    fig15_pbar: fig15_pbar.yaml
+    fig16_piplus: fig16_piplus.yaml
+    fig16_piminus: fig16_piminus.yaml
+    fig16_kplus: fig16_kplus.yaml
+    fig16_kminus: fig16_kminus.yaml
+    fig16_proton: fig16_proton.yaml
+    fig16_pbar: fig16_pbar.yaml
 - directory: data/particle_spectra/star_particle_spectra_hyperons_AuAu_200gev_ins718755.yaml
   inspire_hep_id: '718755'
   version: '1'
@@ -6191,6 +6332,25 @@ hepdata_database:
     BigMult/dAu_200GeV_Centrality_40-60.txt: BigMult/dAu_200GeV_Centrality_40-60.txt
     BigMult/dAu_200GeV_Centrality_60-80.txt: BigMult/dAu_200GeV_Centrality_60-80.txt
     BigMult/dAu_200GeV_Centrality_80-100.txt: BigMult/dAu_200GeV_Centrality_80-100.txt
+- directory: data/particle_yields/star_particle_yields_bulk_properties_AuAu_14p5gev_ins1748776.yaml
+  inspire_hep_id: '1748776'
+  version: '1'
+  tables_to_filenames:
+    figure9a: figure9a.yaml
+    figure9b: figure9b.yaml
+    figure9c: figure9c.yaml
+    figure9d: figure9d.yaml
+    figure9e: figure9e.yaml
+    figure9f: figure9f.yaml
+- directory: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml
+  inspire_hep_id: '1510593'
+  version: '1'
+  tables_to_filenames:
+    fig17_7GeV: fig17_7GeV.yaml
+    fig17_11GeV: fig17_11GeV.yaml
+    fig17_19GeV: fig17_19GeV.yaml
+    fig17_27GeV: fig17_27GeV.yaml
+    fig17_39GeV: fig17_39GeV.yaml
 - directory: data/particle_yields/star_particle_yields_isobar_mean_Nch_RuRu_200gev.yaml
   inspire_hep_id: '1914564'
   version: '1'
@@ -6377,4 +6537,4 @@ hepdata_database:
     dAu200ET: dAu200ET.yaml
 _meta:
   generator: build_database_yaml.py
-  total_files: 358
+  total_files: 364

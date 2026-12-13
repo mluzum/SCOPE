@@ -1,0 +1,1744 @@
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_7GeV.yaml
+dv_index: 0
+hepdata_table_label: pi-/pi+ 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pi-/pi+
+ratio_type: particle_ratio
+numerator: pi-
+denominator: pi+
+numerator_particle: pi-
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#0
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#9
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pi-/pi+ of the dN/dy at |y| < 0.1, 7.7 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Corrected
+    for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_7GeV.yaml
+dv_index: 1
+hepdata_table_label: K-/K+ 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/K+
+ratio_type: particle_ratio
+numerator: K-
+denominator: K+
+numerator_particle: K-
+denominator_particle: K+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#18
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#27
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/K+ of the dN/dy at |y| < 0.1, 7.7 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_7GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/p 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/p
+ratio_type: particle_ratio
+numerator: pbar
+denominator: p
+numerator_particle: pbar
+denominator_particle: p
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#36
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#45
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/p of the dN/dy at |y| < 0.1, 7.7 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi kept). Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_7GeV.yaml
+dv_index: 0
+hepdata_table_label: K-/pi- 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/pi-
+ratio_type: particle_ratio
+numerator: K-
+denominator: pi-
+numerator_particle: K-
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#18
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#0
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/pi- of the dN/dy at |y| < 0.1, 7.7 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_7GeV.yaml
+dv_index: 1
+hepdata_table_label: K+/pi+ 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K+/pi+
+ratio_type: particle_ratio
+numerator: K+
+denominator: pi+
+numerator_particle: K+
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#27
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#9
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K+/pi+ of the dN/dy at |y| < 0.1, 7.7 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_7GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/pi- 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/pi-
+ratio_type: particle_ratio
+numerator: pbar
+denominator: pi-
+numerator_particle: pbar
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#36
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#0
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/pi- of the dN/dy at |y| < 0.1, 7.7 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_7GeV.yaml
+dv_index: 3
+hepdata_table_label: proton/pi+ 7.7 GeV
+collision_system:
+  energy_gev: 7.7
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: proton/pi+
+ratio_type: particle_ratio
+numerator: p
+denominator: pi+
+numerator_particle: p
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#45
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#9
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. p/pi+ of the dN/dy at |y| < 0.1, 7.7 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_11GeV.yaml
+dv_index: 0
+hepdata_table_label: pi-/pi+ 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pi-/pi+
+ratio_type: particle_ratio
+numerator: pi-
+denominator: pi+
+numerator_particle: pi-
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#54
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#63
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pi-/pi+ of the dN/dy at |y| < 0.1, 11.5 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Corrected
+    for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_11GeV.yaml
+dv_index: 1
+hepdata_table_label: K-/K+ 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/K+
+ratio_type: particle_ratio
+numerator: K-
+denominator: K+
+numerator_particle: K-
+denominator_particle: K+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#72
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#81
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/K+ of the dN/dy at |y| < 0.1, 11.5 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_11GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/p 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/p
+ratio_type: particle_ratio
+numerator: pbar
+denominator: p
+numerator_particle: pbar
+denominator_particle: p
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#90
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#99
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/p of the dN/dy at |y| < 0.1, 11.5 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi kept). Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_11GeV.yaml
+dv_index: 0
+hepdata_table_label: K-/pi- 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/pi-
+ratio_type: particle_ratio
+numerator: K-
+denominator: pi-
+numerator_particle: K-
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#72
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#54
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/pi- of the dN/dy at |y| < 0.1, 11.5 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_11GeV.yaml
+dv_index: 1
+hepdata_table_label: K+/pi+ 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K+/pi+
+ratio_type: particle_ratio
+numerator: K+
+denominator: pi+
+numerator_particle: K+
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#81
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#63
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K+/pi+ of the dN/dy at |y| < 0.1, 11.5 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_11GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/pi- 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/pi-
+ratio_type: particle_ratio
+numerator: pbar
+denominator: pi-
+numerator_particle: pbar
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#90
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#54
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/pi- of the dN/dy at |y| < 0.1, 11.5 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_11GeV.yaml
+dv_index: 3
+hepdata_table_label: proton/pi+ 11.5 GeV
+collision_system:
+  energy_gev: 11.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: proton/pi+
+ratio_type: particle_ratio
+numerator: p
+denominator: pi+
+numerator_particle: p
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#99
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#63
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. p/pi+ of the dN/dy at |y| < 0.1, 11.5 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_19GeV.yaml
+dv_index: 0
+hepdata_table_label: pi-/pi+ 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pi-/pi+
+ratio_type: particle_ratio
+numerator: pi-
+denominator: pi+
+numerator_particle: pi-
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#108
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#117
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pi-/pi+ of the dN/dy at |y| < 0.1, 19.6 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Corrected
+    for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_19GeV.yaml
+dv_index: 1
+hepdata_table_label: K-/K+ 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/K+
+ratio_type: particle_ratio
+numerator: K-
+denominator: K+
+numerator_particle: K-
+denominator_particle: K+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#126
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#135
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/K+ of the dN/dy at |y| < 0.1, 19.6 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_19GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/p 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/p
+ratio_type: particle_ratio
+numerator: pbar
+denominator: p
+numerator_particle: pbar
+denominator_particle: p
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#144
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#153
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/p of the dN/dy at |y| < 0.1, 19.6 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi kept). Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_19GeV.yaml
+dv_index: 0
+hepdata_table_label: K-/pi- 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/pi-
+ratio_type: particle_ratio
+numerator: K-
+denominator: pi-
+numerator_particle: K-
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#126
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#108
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/pi- of the dN/dy at |y| < 0.1, 19.6 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_19GeV.yaml
+dv_index: 1
+hepdata_table_label: K+/pi+ 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K+/pi+
+ratio_type: particle_ratio
+numerator: K+
+denominator: pi+
+numerator_particle: K+
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#135
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#117
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K+/pi+ of the dN/dy at |y| < 0.1, 19.6 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_19GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/pi- 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/pi-
+ratio_type: particle_ratio
+numerator: pbar
+denominator: pi-
+numerator_particle: pbar
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#144
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#108
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/pi- of the dN/dy at |y| < 0.1, 19.6 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_19GeV.yaml
+dv_index: 3
+hepdata_table_label: proton/pi+ 19.6 GeV
+collision_system:
+  energy_gev: 19.6
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: proton/pi+
+ratio_type: particle_ratio
+numerator: p
+denominator: pi+
+numerator_particle: p
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#153
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#117
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. p/pi+ of the dN/dy at |y| < 0.1, 19.6 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_27GeV.yaml
+dv_index: 0
+hepdata_table_label: pi-/pi+ 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pi-/pi+
+ratio_type: particle_ratio
+numerator: pi-
+denominator: pi+
+numerator_particle: pi-
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#162
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#171
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pi-/pi+ of the dN/dy at |y| < 0.1, 27.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Corrected
+    for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_27GeV.yaml
+dv_index: 1
+hepdata_table_label: K-/K+ 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/K+
+ratio_type: particle_ratio
+numerator: K-
+denominator: K+
+numerator_particle: K-
+denominator_particle: K+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#180
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#189
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/K+ of the dN/dy at |y| < 0.1, 27.0 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_27GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/p 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/p
+ratio_type: particle_ratio
+numerator: pbar
+denominator: p
+numerator_particle: pbar
+denominator_particle: p
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#198
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#207
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/p of the dN/dy at |y| < 0.1, 27.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi kept). Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_27GeV.yaml
+dv_index: 0
+hepdata_table_label: K-/pi- 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/pi-
+ratio_type: particle_ratio
+numerator: K-
+denominator: pi-
+numerator_particle: K-
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#180
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#162
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/pi- of the dN/dy at |y| < 0.1, 27.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_27GeV.yaml
+dv_index: 1
+hepdata_table_label: K+/pi+ 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K+/pi+
+ratio_type: particle_ratio
+numerator: K+
+denominator: pi+
+numerator_particle: K+
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#189
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#171
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K+/pi+ of the dN/dy at |y| < 0.1, 27.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_27GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/pi- 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/pi-
+ratio_type: particle_ratio
+numerator: pbar
+denominator: pi-
+numerator_particle: pbar
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#198
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#162
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/pi- of the dN/dy at |y| < 0.1, 27.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_27GeV.yaml
+dv_index: 3
+hepdata_table_label: proton/pi+ 27.0 GeV
+collision_system:
+  energy_gev: 27.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: proton/pi+
+ratio_type: particle_ratio
+numerator: p
+denominator: pi+
+numerator_particle: p
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#207
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#171
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. p/pi+ of the dN/dy at |y| < 0.1, 27.0 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_39GeV.yaml
+dv_index: 0
+hepdata_table_label: pi-/pi+ 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pi-/pi+
+ratio_type: particle_ratio
+numerator: pi-
+denominator: pi+
+numerator_particle: pi-
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#216
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#225
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pi-/pi+ of the dN/dy at |y| < 0.1, 39.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Corrected
+    for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_39GeV.yaml
+dv_index: 1
+hepdata_table_label: K-/K+ 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/K+
+ratio_type: particle_ratio
+numerator: K-
+denominator: K+
+numerator_particle: K-
+denominator_particle: K+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#234
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#243
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/K+ of the dN/dy at |y| < 0.1, 39.0 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig19_39GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/p 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/p
+ratio_type: particle_ratio
+numerator: pbar
+denominator: p
+numerator_particle: pbar
+denominator_particle: p
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#252
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#261
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/p of the dN/dy at |y| < 0.1, 39.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Inclusive (weak-decay feed-down from Lambda, Sigma, Xi kept). Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_39GeV.yaml
+dv_index: 0
+hepdata_table_label: K-/pi- 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K-/pi-
+ratio_type: particle_ratio
+numerator: K-
+denominator: pi-
+numerator_particle: K-
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#234
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#216
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K-/pi- of the dN/dy at |y| < 0.1, 39.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_39GeV.yaml
+dv_index: 1
+hepdata_table_label: K+/pi+ 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: K+/pi+
+ratio_type: particle_ratio
+numerator: K+
+denominator: pi+
+numerator_particle: K+
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#243
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#225
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. K+/pi+ of the dN/dy at |y| < 0.1, 39.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Corrected for weak-decay feed-down and muons. Errors:
+    statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_39GeV.yaml
+dv_index: 2
+hepdata_table_label: pbar/pi- 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: pbar/pi-
+ratio_type: particle_ratio
+numerator: pbar
+denominator: pi-
+numerator_particle: pbar
+denominator_particle: pi-
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#252
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#216
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. pbar/pi- of the dN/dy at |y| < 0.1, 39.0 GeV,
+    vs centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda-bar, Sigma-bar,
+    Xi-bar kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'
+---
+observable_type: observable_ratios
+inspire_id: '1510593'
+version: 1
+hepdata_file: fig20_39GeV.yaml
+dv_index: 3
+hepdata_table_label: proton/pi+ 39.0 GeV
+collision_system:
+  energy_gev: 39.0
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: proton/pi+
+ratio_type: particle_ratio
+numerator: p
+denominator: pi+
+numerator_particle: p
+denominator_particle: pi+
+numerator_system: Au+Au
+denominator_system: Au+Au
+numerator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#261
+denominator_record: data/particle_yields/star_particle_yields_bulk_properties_AuAu_7.7_39gev_ins1510593.yaml#225
+notes:
+  value: 'L. Adamczyk et al. (STAR), PRC 96, 044904 (2017), arXiv:1701.07065. p/pi+ of the dN/dy at |y| < 0.1, 39.0 GeV, vs
+    centrality (the <N_part> axis); systematic errors partly cancel. Inclusive (weak-decay feed-down from Lambda, Sigma, Xi
+    kept). Corrected for weak-decay feed-down and muons. Errors: statistical and systematic.'

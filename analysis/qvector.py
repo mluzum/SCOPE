@@ -506,6 +506,20 @@ class QGridData:
         F[F > 1.0 - 1e-12] = 1.0
         return F
 
+    def pair_deta_fractions(self, lo, hi):
+        """F[i, j]: the fraction of particle pairs, one in eta cell i and one in
+        cell j (uniform within cells), with lo < |eta_a - eta_b| <= hi (a bin
+        of the pair pseudorapidity difference, STAR's v_n^2{2}(Delta eta)):
+        pair_gap_fractions(lo) - pair_gap_fractions(hi).  Bins that tile
+        [0, the window's extent] sum to 1 for every pair of cells."""
+        lo, hi = float(lo), float(hi)
+        if not 0.0 <= lo < hi:
+            raise ValueError(f'a |Delta eta| bin needs 0 <= lo < hi (got {lo}, {hi})')
+        F = self.pair_gap_fractions(lo) - self.pair_gap_fractions(hi)
+        F = np.clip(F, 0.0, 1.0)
+        F[F < 1e-12] = 0.0
+        return F
+
     def poi_acceptance(self, eta_min, eta_max, pt_min=0.0, pt_max=1e9):
         """Q of a particle of interest in an eta-pT window: acceptance() on
         eta grids; on a rapidity-binned grid the fractional cell weights of

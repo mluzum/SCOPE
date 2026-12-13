@@ -1,0 +1,263 @@
+observable_type: particle_yields
+inspire_id: '1748776'
+version: 1
+hepdata_file: figure9a.yaml
+dv_index: 0
+hepdata_table_label: dN/dy of $\pi^{+}$ scaled by 0.5*$N_{part}$ as a function of number of participant for Au+Au collisions
+  at $\sqrt{s_{NN}}$ = 14.5 GeV.
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: dN_dy
+notes:
+  value: 'J. Adam et al. (STAR), PRC 101, 024905 (2020), arXiv:1908.03585. dN/dy of pi+, |y| < 0.1, extrapolated to all pT
+    with fits; classes from the <N_part> of Fig. 17.  The values are Table IV''s dN/dy (HEPData''s description names the plotted
+    dN/dy / (0.5 <N_part>)). Errors: statistical and systematic.'
+---
+observable_type: particle_yields
+inspire_id: '1748776'
+version: 1
+hepdata_file: figure9b.yaml
+dv_index: 0
+hepdata_table_label: dN/dy of $\pi^{-}$ scaled by 0.5*$N_{part}$ as a function of number of participant for Au+Au collisions
+  at $\sqrt{s_{NN}}$ = 14.5 GeV.
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pi-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: dN_dy
+notes:
+  value: 'J. Adam et al. (STAR), PRC 101, 024905 (2020), arXiv:1908.03585. dN/dy of pi-, |y| < 0.1, extrapolated to all pT
+    with fits; classes from the <N_part> of Fig. 17.  The values are Table IV''s dN/dy (HEPData''s description names the plotted
+    dN/dy / (0.5 <N_part>)). Errors: statistical and systematic.'
+---
+observable_type: particle_yields
+inspire_id: '1748776'
+version: 1
+hepdata_file: figure9c.yaml
+dv_index: 0
+hepdata_table_label: dN/dy of $K^{+}$ scaled by 0.5*$N_{part}$ as a function of number of participant for Au+Au collisions
+  at $\sqrt{s_{NN}}$ = 14.5 GeV.
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K+
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: dN_dy
+notes:
+  value: 'J. Adam et al. (STAR), PRC 101, 024905 (2020), arXiv:1908.03585. dN/dy of K+, |y| < 0.1, extrapolated to all pT
+    with fits; classes from the <N_part> of Fig. 17.  The values are Table IV''s dN/dy (HEPData''s description names the plotted
+    dN/dy / (0.5 <N_part>)). Errors: statistical and systematic.'
+---
+observable_type: particle_yields
+inspire_id: '1748776'
+version: 1
+hepdata_file: figure9d.yaml
+dv_index: 0
+hepdata_table_label: dN/dy of $K^{-}$ scaled by 0.5*$N_{part}$ as a function of number of participant for Au+Au collisions
+  at $\sqrt{s_{NN}}$ = 14.5 GeV.
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: K-
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: dN_dy
+notes:
+  value: 'J. Adam et al. (STAR), PRC 101, 024905 (2020), arXiv:1908.03585. dN/dy of K-, |y| < 0.1, extrapolated to all pT
+    with fits; classes from the <N_part> of Fig. 17.  The values are Table IV''s dN/dy (HEPData''s description names the plotted
+    dN/dy / (0.5 <N_part>)). Errors: statistical and systematic.'
+---
+observable_type: particle_yields
+inspire_id: '1748776'
+version: 1
+hepdata_file: figure9e.yaml
+dv_index: 0
+hepdata_table_label: dN/dy of proton scaled by 0.5*$N_{part}$ as a function of number of participant for Au+Au collisions
+  at $\sqrt{s_{NN}}$ = 14.5 GeV.
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: p
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: dN_dy
+notes:
+  value: 'J. Adam et al. (STAR), PRC 101, 024905 (2020), arXiv:1908.03585. dN/dy of p, |y| < 0.1, extrapolated to all pT with
+    fits; classes from the <N_part> of Fig. 17.  The values are Table IV''s dN/dy (HEPData''s description names the plotted
+    dN/dy / (0.5 <N_part>)). Errors: statistical and systematic.'
+---
+observable_type: particle_yields
+inspire_id: '1748776'
+version: 1
+hepdata_file: figure9f.yaml
+dv_index: 0
+hepdata_table_label: dN/dy of p-bar scaled by 0.5*$N_{part}$ as a function of number of participant for Au+Au collisions at
+  $\sqrt{s_{NN}}$ = 14.5 GeV.
+collision_system:
+  energy_gev: 14.5
+  reaction: AU AU --> X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-60%
+  - 60-70%
+  - 70-80%
+  estimator:
+    name: RefMult
+    observable: Nch
+    detector: TPC
+  eta:
+  - min: -0.5
+    max: 0.5
+particle_id:
+  species: pbar
+kinematic_range:
+  y:
+    min: -0.1
+    max: 0.1
+  pT:
+    min: 0.0
+    max: 100.0
+observable: dN_dy
+value_type: dN_dy
+notes:
+  value: 'J. Adam et al. (STAR), PRC 101, 024905 (2020), arXiv:1908.03585. dN/dy of pbar, |y| < 0.1, extrapolated to all pT
+    with fits; classes from the <N_part> of Fig. 17.  The values are Table IV''s dN/dy (HEPData''s description names the plotted
+    dN/dy / (0.5 <N_part>)). Errors: statistical and systematic.'

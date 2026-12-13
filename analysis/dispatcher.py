@@ -520,6 +520,47 @@ COMBINATION_ENTRY = {
 }
 
 
+PAIR_DETA_ENTRY = {
+    'compute': 'vn2_pair_deta',
+    'requires': [],
+    'description': 'v_n^2{2}(Delta eta): <cos n(phi_1 - phi_2)> of the charged pairs in bins of |Delta eta| '
+                   '(the signed square c_n{2} per bin)',
+}
+
+
+def _check_pair_deta(record):
+    """flow_vn records in bins of the pair |Delta eta| (dimensionality
+    differential_delta_eta, kinematic_range.delta_eta bins): charged pairs within the
+    record's eta and pT window, cumulant order 2 stated as the signed square
+    (cumulant_combination {kind: square, orders: [2]}: the tabulated
+    v_n^2{2} = c_n{2}); no subevents, gap or separate reference."""
+    if record.get('observable_type') != 'flow_vn':
+        raise ValueError("differential_delta_eta: flow_vn records")
+    if record.get('method') != 'cumulant' or int(record.get('cumulant_order') or 0) != 2:
+        raise ValueError("differential_delta_eta: method cumulant, cumulant_order 2")
+    comb = record.get('cumulant_combination')
+    if not (isinstance(comb, dict) and comb.get('kind') == 'square' and list(comb.get('orders') or []) == [2]
+            and set(comb) <= {'kind', 'orders'}):
+        raise ValueError("differential_delta_eta: cumulant_combination {kind: square, orders: [2]} (the tabulated "
+                         "v_n^2{2}(Delta eta) is c_n{2} per bin)")
+    clash = [k for k in ('particles', 'subevents', 'eta_gap', 'flow_reference') if record.get(k)]
+    if clash:
+        raise ValueError(f"differential_delta_eta: {', '.join(clash)} not implemented (pairs of one window)")
+    pid = record.get('particle_id') or {}
+    if not is_charged(pid.get('species', 'charged')):
+        raise ValueError("differential_delta_eta: charged particles")
+    kr = record.get('kinematic_range') or {}
+    eta = kr.get('eta') or {}
+    if eta.get('min') is None or eta.get('max') is None:
+        raise ValueError("differential_delta_eta: kinematic_range.eta min and max (the pairs' window)")
+    bins = axis_bins(kr.get('delta_eta') or {})
+    if not bins:
+        raise ValueError("differential_delta_eta: kinematic_range.delta_eta bins")
+    span = float(eta['max']) - float(eta['min'])
+    if any(not 0.0 <= lo < hi for lo, hi in bins) or bins[-1][1] > span + 1e-9:
+        raise ValueError(f"differential_delta_eta: |Delta eta| bins within [0, {span}] (got {bins[0]}..{bins[-1]})")
+
+
 PT_MOMENTS_ENTRY = {
     'compute': 'pT_moments',
     'requires': [],
@@ -672,6 +713,12 @@ def resolve(record):
     Returns the entry dict with keys: compute, requires, description.
     Raises ValueError if no match or missing fields.
     """
+    # Pairs in bins of their pseudorapidity difference (STAR's
+    # v_n^2{2}(Delta eta)): the signed square c_n{2} per |Delta eta| bin.
+    if record.get('dimensionality') == 'differential_delta_eta':
+        _check_pair_deta(record)
+        return dict(PAIR_DETA_ENTRY)
+
     # A declared combination of cumulant orders (v2{6}/v2{4}, ...) is formed
     # from its terms, each an ordinary v_n{2k} record.
     if record.get('cumulant_combination') is not None:
@@ -1333,7 +1380,9 @@ def extract_measurement_params(exp_rec):
     diff_var, diff_bins, diff_fixed = extract_differential_bins(exp_rec)
 
     combination = None
-    if exp_rec.get('cumulant_combination') is not None:
+    # (a differential_delta_eta record's square is computed per bin by its own
+    # key, vn2_pair_deta: no terms)
+    if exp_rec.get('cumulant_combination') is not None and dim != 'differential_delta_eta':
         comb = exp_rec['cumulant_combination']
         combination = {'kind': comb.get('kind'), 'scale': float(comb.get('scale', 1.0)),
                        'terms': [{'order': k, 'key': resolve(sub)['compute'],
@@ -1694,6 +1743,10 @@ def extract_differential_bins(exp_rec):
         # bins in rapidity (kinematic_range.y; with y.mass one assumed mass:
         # ATLAS y_pi)
         return 'y', axis_bins(y), (pT.get('min'), pT.get('max'))
+    elif dim == 'differential_delta_eta':
+        # bins of the pair |Delta eta| (STAR's v_n^2{2}(Delta eta)), the
+        # pairs within the record's eta and pT window
+        return 'delta_eta', axis_bins(kr.get('delta_eta') or {}), (pT.get('min'), pT.get('max'))
     elif dim == 'integrated' or dim is None:
         # Spectra-type records carry their measurement pT bins explicitly;
         # expose them so prepare functions see the real binning.

@@ -18,6 +18,10 @@ description: >
     - differential_eta:  vn vs eta for a fixed centrality bin
     - differential_y:  vn vs rapidity of an identified species (rapidity-odd
       v1 only: kinematic_range.y.bins)
+    - differential_delta_eta:  v_n^2{2} = <cos n(phi_1 - phi_2)> of the charged
+      pairs in bins of their |Delta eta| (kinematic_range.delta_eta.bins;
+      STAR's v_3^2{2}(Delta eta)), cumulant_order 2 with cumulant_combination
+      {kind: square, orders: [2]}; the pairs within kinematic_range eta, pT
 
 composes:
   - _common#collision_system
@@ -118,6 +122,7 @@ required_fields:
       - differential_pT
       - differential_eta
       - differential_y
+      - differential_delta_eta
     description: "What the independent variable of the measurement is"
     example: "differential_pT"
 
@@ -309,6 +314,12 @@ dimensionality_rules:
     qualifiers:
       centrality.classes: "single fixed centrality bin (required)"
       kinematic_range.pT: "transverse momentum range (required)"
+  differential_delta_eta:
+    independent_variable: delta_eta
+    qualifiers:
+      centrality.classes: "single fixed centrality bin (required)"
+      kinematic_range.delta_eta: "|Delta eta| bin edges of the pairs (required)"
+      kinematic_range.eta: "pseudorapidity window of both particles (required)"
   integrated:
     independent_variable: centrality
     qualifiers:

@@ -2621,6 +2621,62 @@ def _wrap_rnn(data, w):
     return core_rnn(data, w)
 
 
+# ── two-particle correlation in bins of the pair Delta eta (STAR 1414638) ──
+
+def _prepare_pair_deta(kind):
+    def prepare(container, params):
+        """<cos n(phi_1 - phi_2)> over the distinct charged pairs of the
+        record's window whose |Delta eta| lies in each bin (STAR's
+        v_n^2{2}(Delta eta), stated squared: cumulant_combination square),
+        events weighted by their pairs in the bin.  3D: the pairs of eta
+        cells i, j weighted by the fraction of their particle pairs in the
+        bin (QGridData.pair_deta_fractions, uniform within cells: structure
+        finer than a cell is not resolved), self-pairs removed (each
+        particle's squared window weight).  2D (boost-invariant): every bin
+        the window's distinct-pair correlation, flat in Delta eta (a pair
+        gap on 2D removes only self-pairs too).  Returns N, D (n_events,
+        n_bins) of the record's harmonic."""
+        n = int(params.get('harmonic', 2))
+        bins = [(float(lo), float(hi)) for lo, hi in (params.get('differential_bins') or [])]
+        if not bins:
+            raise ValueError("pair Delta eta: kinematic_range.delta_eta bins")
+        single = params.get('single_range') or {}
+        eta, pt = tuple(single.get('eta') or (-1.0, 1.0)), tuple(single.get('pT') or (0.0, 100.0))
+        if kind == '2d':
+            p = dict(params, dimensionality='integrated', differential_var=None, differential_bins=[],
+                     particle_id={'species': 'charged'})
+            data = prepare_cumulant_poi_2d(container, p, 2)
+            if n > data['N2'].shape[1]:
+                raise ValueError(f"pair Delta eta: harmonic {n} not stored")
+            N = np.repeat(np.real(np.asarray(data['N2'])[:, n - 1])[:, None], len(bins), axis=1)
+            D = np.repeat(np.real(np.asarray(data['D2']))[:, None], len(bins), axis=1)
+            return {'N': N, 'D': D}
+        ref = _unit_weights(container.select({'species': 'charged'}))
+        if n >= ref.Qn.shape[-1]:
+            raise ValueError(f"pair Delta eta: harmonic {n} not stored")
+        W = ref.window_weights(eta[0], eta[1], pt[0], pt[1])
+        R = _row_sums(ref, W)
+        M, Q = R[..., 0].real, R[..., n]
+        M2 = _row_sums(ref, W * W)[..., 0].real            # sum of squared weights: self-pairs
+        N, D = [], []
+        for lo, hi in bins:
+            F = ref.pair_deta_fractions(lo, hi)
+            fd = np.diag(F)
+            N.append(np.real(np.einsum('ei,ei->e', Q, np.conj(Q) @ F.T)) - M2 @ fd)
+            D.append(np.einsum('ei,ei->e', M, M @ F.T) - M2 @ fd)
+        return {'N': np.stack(N, axis=1), 'D': np.stack(D, axis=1)}
+    prepare.__name__ = f'prepare_pair_deta_{kind}'
+    return prepare
+
+
+def _wrap_pair_deta(data, w):
+    """Per Delta eta bin: sum_ev w N / sum_ev w D (events weighted by their
+    pairs in the bin); a bin without pairs gives NaN."""
+    w = np.asarray(w, dtype=float)
+    num, den = w @ data['N'], w @ data['D']
+    return np.where(den > 0, num / np.where(den > 0, den, 1.0), np.nan)
+
+
 # ── flow from three sets of two-particle correlations, 3x2PC (analysis.three_sub_2pc) ──
 
 def _poi_windows_of(params):
@@ -4283,6 +4339,13 @@ PIPELINE_DISPATCH = {
         "n_obs_per_cent": None,
         "description": "r_{n|n}(eta): opposite- over same-side correlation with a reference at +-|eta_ref|",
     },
+    "vn2_pair_deta": {
+        "core_fn": _wrap_pair_deta,
+        "prepare_data_2d": _prepare_pair_deta('2d'),
+        "prepare_data_3d": _prepare_pair_deta('3d'),
+        "n_obs_per_cent": None,
+        "description": "v_n^2{2}(Delta eta): <cos n(phi_1 - phi_2)> of the charged pairs in each |Delta eta| bin",
+    },
     "tn_four_plane": {
         "core_fn": _wrap_tn,
         "prepare_data_2d": _prepare_tn('2d'),
@@ -4594,6 +4657,7 @@ SINGLE_ROW_KEYS = frozenset({
     'vn_cumulant_combination', 'v1_even_factorization', 'rho_vn2_pT', 'mode_coupling',
     'plane_corr_sp', 'plane_corr_ge', 'flow_vector_fluct', 'vn_mixed_plane', 'vn2_eta_partner', 'rnn_decorrelation',
     'tn_four_plane', 'vn_3x2pc', 'multi_cumulant', 'pT_moments', 'event_fraction', 'femtoscopy',
+    'vn2_pair_deta',
 })
 
 

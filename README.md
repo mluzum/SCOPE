@@ -14,7 +14,7 @@ The pipeline reads those fields and applies the record's exact cuts to the
 simulation. A model is then compared with the data on the same footing,
 record by record, for any selection of measurements.
 
-- **10,999 records** from 215 publications (STAR, PHENIX, BRAHMS, PHOBOS,
+- **11,959 records** from 217 publications (STAR, PHENIX, BRAHMS, PHOBOS,
   ALICE, ATLAS, CMS), built from the HEPData tables in `hepdata_raw/`.
   **Every record can be computed from a simulation and compared with its
   data by the tools here**: it dispatches to a computation, its centrality
@@ -33,13 +33,16 @@ record by record, for any selection of measurements.
     standard and three-subevent methods, at fixed reference multiplicity
     (ATLAS's narrow Σ E_T or N_ch^rec classes, down to ultra-central
     collisions); directed flow v1; flow relative to a lower-order plane;
+  - two-particle correlations v_n^2{2} in bins of the pair Δη (STAR's
+    beam energy scan, 7.7 to 200 GeV);
   - flow correlations: symmetric cumulants of two and three harmonics,
     asymmetric cumulants ac_n{3}, linear and mode-coupled harmonics, symmetry-plane correlations, and
     flow decorrelation in η (r_n, the four-plane correlator T_n) and pT;
   - flow-[pT] correlations ρ(v_n², [pT]) and mean-pT fluctuations, with
     the variance, skewness and kurtosis of [pT] (also in classes of
     N_ch / N_ch^{5%}, ATLAS's ultra-central data);
-  - identified and charged yields, spectra, mean pT and dE_T/dη, also in
+  - identified and charged yields, spectra, mean pT and dE_T/dη (among
+    them STAR's beam energy scan, π, K, p from 7.7 to 39 GeV), also in
     ultra-central intervals of multiplicity- and E_T-based estimators,
     against the normalized multiplicity, and in multiplicity slices of a
     centrality class (the speed-of-sound data of ALICE, ATLAS and CMS);

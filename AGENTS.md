@@ -201,6 +201,29 @@ Fields that change dispatch:
   maps flow_reference.subevents (and resolution_subevents) with the
   record; tests/test_toy_mc_3x2pc.py (the generated v2(pT), 2D and 3D, eta
   and y windows; the frame flip).
+- Pairs in bins of their pseudorapidity difference (`dimensionality:
+  differential_delta_eta`, `kinematic_range.delta_eta` bins of |Delta eta|;
+  key vn2_pair_deta; STAR's v_3^2{2}(Delta eta), 1414638): <cos n(phi_1 -
+  phi_2)> over the distinct charged pairs of the record's eta and pT window
+  in each bin, events weighted by their pairs, stated as the signed square
+  (`cumulant_combination` {kind: square, orders: [2]}; the integrated
+  v_n^2{2} records of the paper are ordinary square combinations).  3D: the
+  pairs of eta cells i, j weighted by the fraction of their particle pairs
+  in the bin (`QGridData.pair_deta_fractions`, uniform within cells, so
+  structure finer than a cell is not resolved); 2D: every bin the window's
+  c_n{2} (boost invariance, as a pair gap on 2D).  Subevents, gaps,
+  identified species and bins beyond the window's extent are refused.
+  tests/test_toy_mc_pair_deta.py (the fractions against Monte Carlo pairs;
+  bins tiling [0, 2] sum to the window's c_n{2} exactly; a plane turning
+  with eta, ToyGenConfig.plane_eta_twist, against particle-level pairs per
+  bin; 2D flat).
+- `value_scale` with Glauber normalizations: a table of dN/dy / (0.5
+  <N_part>) (STAR 1510593) is one record per class with value_scale =
+  2/<N_part> of its own axis, as ATLAS's spectra over <T_AA> (the errors
+  exclude the N_part uncertainty).  HEPData's descriptions can name the
+  plotted normalization while the table holds the unnormalized values
+  (STAR 1748776's Fig. 9 = Table IV's dN/dy): check the values against the
+  paper.
 - `kinematic_range.y.mass`: a rapidity window with one assumed mass (PHOBOS
   and ATLAS y_pi): spectra, yields (a window, or per y bin) and <pT>.
 - Per-bin yields and <pT>: eta bins (`dimensionality: differential_eta`)
