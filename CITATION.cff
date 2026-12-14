@@ -11,8 +11,6 @@ authors:
     given-names: Matthew
     orcid: "https://orcid.org/0000-0002-0367-7055"
     affiliation: "Institute of Physics, University of São Paulo"
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 repository-code: "https://github.com/mluzum/SCOPE"
 version: 0.1.0
