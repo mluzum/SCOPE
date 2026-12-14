@@ -1,5 +1,7 @@
 # SCOPE
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25170526.svg)](https://doi.org/10.5281/zenodo.25170526)
+
 **S**oft-sector **C**urated **O**bservables & **P**ipeline for **E**valuation
 
 A curated, machine-readable database of soft-sector measurements in
