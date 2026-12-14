@@ -1,17 +1,18 @@
 cff-version: 1.2.0
 message: >-
-  If you use this database or pipeline, please cite it as below, and cite
-  the original publications of the measurements you use (each record gives
+  If you use SCOPE (this database or pipeline), please cite it as below, and
+  cite the original publications of the measurements you use (each record gives
   its INSPIRE id).
 title: >-
-  soft-sector-data-curation: a curated database of soft-sector heavy-ion
-  measurements and a model-independent analysis pipeline
+  SCOPE: Soft-sector Curated Observables & Pipeline for Evaluation
 type: software
 authors:
   - family-names: Luzum
-    given-names: Matt
+    given-names: Matthew
+    orcid: "https://orcid.org/0000-0002-0367-7055"
+    affiliation: "Institute of Physics, University of São Paulo"
 license:
   - MIT
   - CC-BY-4.0
-repository-code: "https://github.com/mluzum/soft-sector-data-curation"
+repository-code: "https://github.com/mluzum/SCOPE"
 version: 0.1.0
