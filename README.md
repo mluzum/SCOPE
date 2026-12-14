@@ -1,4 +1,6 @@
-# soft-sector-data-curation
+# SCOPE
+
+**S**oft-sector **C**urated **O**bservables & **P**ipeline for **E**valuation
 
 A curated, machine-readable database of soft-sector measurements in
 heavy-ion collisions, and a model-independent pipeline that computes the
@@ -71,8 +73,8 @@ record by record, for any selection of measurements.
 ## Installation
 
 ```bash
-git clone https://github.com/mluzum/soft-sector-data-curation
-cd soft-sector-data-curation
+git clone https://github.com/mluzum/SCOPE
+cd SCOPE
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # numpy, scipy, h5py, PyYAML (Python >= 3.10)
 bash tests/run_all.sh                    # toy-MC validation suite, no external data needed
