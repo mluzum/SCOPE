@@ -42,7 +42,8 @@ def resolve_anchor(spec, n_sim, sum_w=None):
     campaign knows its total exactly (the collided draws of its first
     phase, over the fraction of the cross section they cover), so its
     adapter gives ``n_ref``, and the coverage is f = sum_w / n_ref (below 1
-    when the selection accepts no events beyond some centrality).  A
+    when the selection accepts no events beyond some centrality; above 1
+    when the heavy weights fluctuate up, which is kept, below).  A
     selection that accepts no events beyond a centrality states it as
     ``covered_cent`` (percent): classes reaching beyond it get no weight
     (CentralityWeights), since the events there do not exist and those
@@ -117,6 +118,7 @@ def resolve_anchor(spec, n_sim, sum_w=None):
     W = float(n_sim) if sum_w is None else float(sum_w)
     if not W > 0:
         raise ValueError(f"sum of event weights must be positive, got {W}")
+    n_ref_given = f is None
     if f is None:
         n_ref = float(n_ref)
         if n_ref <= 0:
@@ -128,8 +130,22 @@ def resolve_anchor(spec, n_sim, sum_w=None):
             raise ValueError(f"coverage fraction f must be > 0, got {f}")
         n_ref = W / f
 
-    # The simulation cannot cover more than the full cross section.
-    if f > 1.0:
+    # The simulation cannot cover more than the full cross section -- but a
+    # weighted sample's sum of weights is only an estimate of the draws it
+    # stands for (dominated by the few heavy, rarely accepted events), while
+    # a given n_ref (an importance-sampled campaign's collided draws over
+    # their coverage) is exact.  f > 1 is then a fluctuation of the heavy
+    # weights: kept, so that every percentile stays (weight above) / n_ref
+    # and the central classes, whose events carry small weights, stay
+    # exact; the most peripheral events fall beyond 100%.  (Until December
+    # 2026 clamped to f = 1, n_ref = sum w, which rescaled every class: a
+    # 90-event prefix of a shared list, f = 1.13, made 0-5% hold 0-5.7%.)
+    if f > 1.0 and sum_w is not None and n_ref_given:
+        warnings.warn(
+            f"anchor implies f={f:.4f} > 1: the sum of event weights {W:g} exceeds the exact total "
+            f"n_ref={n_ref:g} (a fluctuation of the heavy weights); kept, the most peripheral "
+            f"events fall beyond 100%", stacklevel=2)
+    elif f > 1.0:
         warnings.warn(
             f"anchor implies f={f:.4f} > 1 (sim exceeds full cross section); "
             f"clamping f=1, n_ref=n_sim={W:g}", stacklevel=2)

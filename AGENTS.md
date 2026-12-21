@@ -824,7 +824,13 @@ Centrality (`analysis/weights.py`):
   w of the count axis and is shared across an edge), a threshold
   normalization counts sum w, and the sample's coverage is f = sum w /
   n_ref with n_ref the campaign's exact total from the adapter's anchor
-  (iebe_music: n_collided / coverage of its first phase).  An anchor's
+  (iebe_music: n_collided / coverage of its first phase).  f may exceed 1:
+  sum w only estimates the draws, dominated by the few heavy (rarely
+  accepted) events, so a fluctuation keeps the exact n_ref and the most
+  peripheral events fall beyond 100% (`resolve_anchor`; until December 2026
+  clamped to f = 1, n_ref = sum w, which widened every class by f: the next
+  Pb-Pb campaign's shared list has sum w = 1.11 n_drawn, +1.4 sigma, and a
+  90-event prefix f = 1.13, 0-5% holding 0-5.7%).  An anchor's
   `covered_cent` (a selection that accepts nothing beyond it) empties the
   percentile classes reaching beyond it (classes in track count are not
   checked against it); classes a few percent inside such a cut are

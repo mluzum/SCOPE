@@ -18,6 +18,11 @@ simulated events.
    sample's dN/deta and v2{2} per class within errors; the same subset
    without its weights does not; with a hard cut (P = 0 beyond 50%) the
    classes inside the cut still agree and those beyond it are empty.
+4. A sum of weights above the exact total (a fluctuation of the heavy
+   weights, f > 1) keeps n_ref: the central classes are exactly the
+   population's (sharp and Poisson edges) and agree with the full toy
+   sample, where f = 1, n_ref = sum w (the clamp until December 2026) moved
+   them.
 
 Run: python3 tests/test_toy_mc_importance_sampling.py
 """
@@ -109,6 +114,63 @@ def test_anchor_forms():
     check("unit weights: the unweighted Poisson weights", np.allclose(W0, W1, atol=1e-13))
 
 
+def test_weight_sum_above_exact_total():
+    """sum w > n_ref: a fluctuation of the heavy weights, not a sample beyond
+    the cross section.  The exact total is kept, so the central classes
+    (weight-1 events) are exactly the population's; f = 1, n_ref = sum w
+    (the clamp until December 2026) would widen every class by sum w / n_ref."""
+    import warnings
+    rng = np.random.default_rng(8)
+    N = 20000
+    x = np.sort(rng.uniform(5, 500, N))[::-1]            # population, most central first
+    c = 100.0 * (np.arange(N) + 0.5) / N                 # its exact percentiles
+    P = np.where(c < 30, 1.0, 0.05)
+    keep = np.flatnonzero((c < 30) | (np.arange(N) % 20 == 7))      # every 20th beyond 30%
+    w = 1.0 / P[keep]
+    w[c[keep] >= 30] *= 1.2                              # the heavy weights fluctuate up
+    xs, sw = x[keep], float(w.sum())
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter('always')
+        a = resolve_anchor({'n_ref': float(N)}, len(xs), sum_w=sw)
+    check(f"exact n_ref kept, f = sum w / n_ref = {a['f']:.3f} > 1, with a warning",
+          a['n_ref'] == N and abs(a['f'] - sw / N) < 1e-12 and a['f'] > 1.1
+          and a['anchor_cent'] > 100 and any('kept' in str(m.message) for m in caught))
+    edges = [(0, 5), (5, 10), (10, 30), (30, 60)]
+    S = CentralityWeights('simple', xs, a, event_weights=w).weights(edges)
+    check("sharp edges: each class holds n_ref x its width of weight",
+          np.allclose(S.sum(axis=0), [N * (hi - lo) / 100 for lo, hi in edges], rtol=1e-9))
+    for k, (lo, hi) in enumerate(edges[:2]):
+        truth = (c >= lo) & (c < hi)
+        check(f"sharp edges: {lo}-{hi}% holds exactly the population's {lo}-{hi}%",
+              np.allclose(S[:, k], truth[keep].astype(float), atol=1e-9))
+    clamp = CentralityWeights('simple', xs, resolve_anchor(1.0, len(xs), sum_w=sw), event_weights=w)
+    wide = clamp.weights(edges)[:, 0].sum()
+    check(f"the clamp would put {wide:.0f} events in 0-5% instead of {N // 20}",
+          wide > 1.1 * N / 20)
+    Wc = CentralityWeights('poisson', xs, clamp.anchor(), event_weights=w).weights(edges)
+    # Poisson edges: the central classes equal the population's own
+    Wp = CentralityWeights('poisson', xs, a, event_weights=w).weights(edges)
+    Wpop = CentralityWeights('poisson', x, resolve_anchor(1.0, N)).weights(edges)
+    for k, (lo, hi) in enumerate(edges[:2]):
+        mean_s = np.sum(Wp[:, k] * xs) / np.sum(Wp[:, k])
+        mean_p = np.sum(Wpop[:, k] * x) / np.sum(Wpop[:, k])
+        mean_c = np.sum(Wc[:, k] * xs) / np.sum(Wc[:, k])
+        check(f"Poisson edges: <x> in {lo}-{hi}% = the population's ({mean_s:.3f} vs {mean_p:.3f}; "
+              f"clamped {mean_c:.3f})", abs(mean_s / mean_p - 1) < 1e-6 and abs(mean_c / mean_p - 1) > 1e-3)
+    # a replicate's coverage is its own sum of weights over its share of n_ref
+    m = np.arange(len(xs)) % 10 != 4
+    r = CentralityWeights('simple', xs, a, event_weights=w).anchor(m)
+    check("replicate: n_ref x kept share, f = kept weight / n_ref (may exceed 1)",
+          abs(r['n_ref'] - N * m.sum() / len(xs)) < 1e-9 and abs(r['f'] - w[m].sum() / r['n_ref']) < 1e-12)
+    # unweighted, or a coverage computed from b_max: still clamped
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        a_u = resolve_anchor({'n_ref': 900.0}, 1000)
+        a_b = resolve_anchor({'b_max': 100.0, 'sigma_tot': 10.0}, 1000, sum_w=1200.0)
+    check("unweighted n_ref below the events, or b_max beyond sigma_tot: clamped to f = 1",
+          a_u['f'] == 1.0 and a_u['n_ref'] == 1000 and a_b['f'] == 1.0 and a_b['n_ref'] == 1200.0)
+
+
 # ── 2. combined classes: the floor counts simulated events ────────────────
 def test_combined_floor_counts_events():
     from analysis.cent_combine import wrap_core
@@ -186,6 +248,23 @@ def test_importance_sampled_subset():
                   np.max(bad) > 10)
             check(f"{name}: the error grows where few events are simulated "
                   f"(50-70%, P = 0.08: x{ew[5] / ef[5]:.1f})", ew[5] > 2 * ef[5])
+
+    # the heavy weights fluctuate up (sum w > n_ref, f > 1): the classes
+    # still follow the exact total through the production path
+    w_hi = np.where(c < 10, 1.0, 1.2) / P
+    sub_hi = _subset(qv, keep, w_hi)
+    f_hi = float(sub_hi.event_weights.sum()) / n
+    vw, ew = evaluate(recs['dN/deta'], qv=sub_hi, cent_anchor=anchor, n_blocks=20)
+    vf, _ = full['dN/deta']
+    pull = np.abs(vw[:3] - vf[:3]) / ew[:3]
+    check(f"sum w = {f_hi:.2f} n_ref: classes to 20% agree with the full sample "
+          f"(max {np.max(pull):.2f} sigma)", f_hi > 1.1 and np.all(pull < 3.5))
+    # (beyond 20% the classes are off: there the toy's inflated weights
+    # stand for 20% more events than exist, a bias, not a fluctuation)
+    vc, ec = evaluate(recs['dN/deta'], qv=sub_hi, cent_anchor=1.0, n_blocks=20)
+    off = np.abs(vc[:3] - vf[:3]) / ec[:3]
+    check(f"... where the clamp (f = 1, n_ref = sum w) moved them (max {np.max(off):.1f} sigma)",
+          np.max(off) > 3.5)
 
     # hard cut: no events accepted beyond 50% (initial-state)
     P = np.where(c < 10, 1.0, np.where(c < 50, 0.3, 0.0))

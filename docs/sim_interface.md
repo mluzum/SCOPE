@@ -224,7 +224,9 @@ simulates each drawn event with a probability P gives it w = 1/P, and the
 pipeline weights every event average and the centrality percentiles with
 it (each event counts as w events).  Such an adapter's `anchor` gives the
 campaign's exact total as `{"n_ref": N}` (the collided draws in the whole
-cross section; the coverage is then sum w / N), and `covered_cent` when no
+cross section; the coverage is then sum w / N, which may exceed 1 when the
+heavy weights fluctuate up: N is kept, so the central classes stay exact and
+the most peripheral events fall beyond 100%), and `covered_cent` when no
 events were accepted beyond that centrality.  Physically empty events
 (a collision without freeze-out) are returned as events without particles,
 with their weight; events that were lost (failed jobs) are not events, and
