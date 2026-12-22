@@ -36,6 +36,23 @@ def jackknife_blocks(n_events, n_blocks, event_ids=None):
     return blocks
 
 
+def mask_data(d, mask):
+    """The prepared data of the events in ``mask``: every per-event array
+    (first axis n_events) of a nested dict, list or tuple masked, anything
+    else as it is.  run_pipeline's jackknife and the toy harness share it.
+    (Until December 2026 each had its own, and run_pipeline's left arrays
+    held directly in a list unmasked: the symmetry-plane correlations, whose
+    numerators are such a list, crashed every run that reached them while
+    their toy tests passed.)"""
+    if isinstance(d, dict):
+        return {k: mask_data(v, mask) for k, v in d.items()}
+    if isinstance(d, (list, tuple)):
+        return type(d)(mask_data(v, mask) for v in d)
+    if isinstance(d, np.ndarray) and d.shape[:1] == (len(mask),):
+        return d[mask]
+    return d
+
+
 def jackknife_error(obs, n_blocks=None):
     obs = np.asarray(obs)
     n = obs.shape[0]

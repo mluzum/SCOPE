@@ -32,7 +32,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from analysis.jackknife import jackknife_blocks
+from analysis.jackknife import jackknife_blocks, mask_data
 from analysis.dispatcher import (
     DISPATCH_TABLE, resolve, extract_measurement_params, load_experimental,
     iter_records, record_roots
@@ -440,31 +440,6 @@ def prepare_key(dispatch_key, params, kind):
                                              if k not in _PREPARE_KEY_SKIP}))
     except TypeError:
         return None
-
-
-def mask_data(d, mask):
-    """The prepared data of the events in ``mask``: every per-event array of
-    a nested dict or list (first axis n_events) masked, a 2D container
-    ('qv') copied with its masked events."""
-    if isinstance(d, list):
-        return [mask_data(item, mask) for item in d]
-    if not isinstance(d, dict):
-        return d
-    masked = {}
-    for k, v in d.items():
-        if isinstance(v, (dict, list)):
-            masked[k] = mask_data(v, mask)
-        elif isinstance(v, np.ndarray) and len(v) == len(mask):
-            masked[k] = v[mask]
-        elif k == 'qv' and hasattr(v, 'Qn'):
-            import copy
-            mv = copy.copy(v)
-            mv.Qn = v.Qn[mask].copy()
-            mv.nsamples = v.nsamples[mask].copy()
-            masked[k] = mv
-        else:
-            masked[k] = v
-    return masked
 
 
 def masked_entries(entries, mask):

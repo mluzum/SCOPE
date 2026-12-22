@@ -10,6 +10,11 @@ prepares it once (prepare_key) and masks it once per jackknife replicate
   - masked_entries: entries of one key get one masked copy, made at the
     first and released after the last of them (entries in between keep
     theirs); entries without a key get their own;
+  - mask_data masks per-event arrays in dicts, lists and tuples at any
+    depth, and the toy harness uses the same function (until December 2026
+    run_pipeline's own copy left arrays held in a list unmasked);
+  - run_pipeline end to end on symmetry-plane correlations (Pb+Pb 2.76 TeV,
+    ATLAS 1283339, two and three planes), whose numerators are such lists;
   - run_pipeline end to end (toy 2D package, Au+Au 200 GeV): two sets of
     per-class records from data/ (dN/deta(eta) and spectra, whose cores fit
     the spectrum per class), computed together (shared) and each record
@@ -118,6 +123,60 @@ def test_masked_entries():
     check('released after the last entry of its key', ref() is None)
 
 
+def test_mask_data():
+    from analysis import jackknife, toy_mc
+    n = 7
+    mask = np.arange(n) % 3 != 1
+    x, y = np.arange(n, dtype=float), np.arange(2.0 * n).reshape(n, 2)
+    edges, scalar = np.array([0.0, 1.0, 2.0]), np.array(3.0)
+    d = {'num': [x, y], 'pair': (x, 'A', 2), 'deep': [{'z': [x]}], 'edges': edges, 's': scalar, 'planes': [(2, 1)]}
+    m = jackknife.mask_data(d, mask)
+    check('arrays directly in a list or tuple are masked',
+          np.array_equal(m['num'][0], x[mask]) and np.array_equal(m['num'][1], y[mask])
+          and np.array_equal(m['pair'][0], x[mask]) and isinstance(m['pair'], tuple))
+    check('arrays in a dict in a list are masked', np.array_equal(m['deep'][0]['z'][0], x[mask]))
+    check('other values kept', m['edges'] is edges and m['s'] is scalar and m['pair'][1:] == ('A', 2)
+          and m['planes'] == [(2, 1)] and len(d['num'][0]) == n)
+    check('run_pipeline uses it, and the toy harness has none of its own',
+          rp.mask_data is jackknife.mask_data and not hasattr(toy_mc, '_mask_dict'))
+
+
+def test_pipeline_plane_correlations():
+    import h5py
+    import yaml
+    import test_sim_package as tsp
+    from analysis.dispatcher import resolve
+    path = ('data/flow_harmonic_correlations/'
+            'atlas_flow_harmonic_correlations_plane_correlations_PbPb_2760gev_ins1283339.yaml')
+    docs = list(yaml.safe_load_all(open(path)))
+    pick = {}
+    for i, doc in enumerate(docs):
+        if resolve(doc)['compute'] == 'plane_corr_sp' and max(p['harmonic'] for p in doc['planes']) <= 4:
+            pick.setdefault(len(doc['planes']), (path, i, doc))
+    check('records with two and three planes', sorted(pick) == [2, 3])
+    with tempfile.TemporaryDirectory() as tmp:
+        pkg, *_ = tsp._package(tmp, 'toy_adapter_planes')
+        man = yaml.safe_load((pkg / 'simulation.yaml').read_text())
+        man['systems'] = [{'reaction': 'Pb Pb', 'energy_gev': 2760}]
+        (pkg / 'simulation.yaml').write_text(yaml.safe_dump(man))
+        mf, out = os.path.join(tmp, 'planes.yaml'), os.path.join(tmp, 'planes.h5')
+        generate_manifest(list(pick.values()), mf)
+        r = subprocess.run([sys.executable, 'scripts/run_pipeline.py', '--sim-package', str(pkg), '--variant',
+                            'plain', '--design-point', '0', '--type', 'flow_harmonic_correlations',
+                            '--n-jk-blocks', '10', '--manifest', mf, '--output', out], capture_output=True, text=True)
+        check('run_pipeline computes them with its jackknife', r.returncode == 0)
+        if r.returncode:
+            print(r.stdout[-1500:], r.stderr[-1500:])
+            return
+        with h5py.File(out, 'r') as f:
+            g = [g for g in f.values() if 'labels' in g]
+            v, e = np.concatenate([x['values'][:] for x in g]), np.concatenate([x['errors'][:] for x in g])
+            n = len(np.unique(np.concatenate([x['label_record'][:] for x in g])))
+        ok = np.isfinite(v)
+        check(f'both records present, finite values with errors ({ok.sum()} of {len(v)})',
+              n == 2 and ok.sum() > 0 and np.all(e[ok] > 0))
+
+
 def _by_record(path):
     import h5py
     out = {}
@@ -169,7 +228,8 @@ def test_pipeline():
 
 
 if __name__ == '__main__':
-    for t in (test_prepare_key, test_masked_entries, test_pipeline):
+    for t in (test_prepare_key, test_masked_entries, test_mask_data, test_pipeline_plane_correlations,
+              test_pipeline):
         print(t.__name__)
         t()
     failed = [n for n, ok in results if not ok]

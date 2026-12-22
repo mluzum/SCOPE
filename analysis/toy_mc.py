@@ -653,10 +653,11 @@ def _cent_mult_2d(qv, cent_eta_ranges, pt_range=None):
 def _combined_raw_factory(data, cw, entry, n_cent, min_weight=0.01, groups=None):
     """cw: (CentralityWeights, class edges), rebuilt for each mask."""
     from analysis.cent_combine import class_weights
+    from analysis.jackknife import mask_data
     centrality, edges = cw
 
     def _combined_raw(mask):
-        dm = _mask_dict(data, mask)
+        dm = mask_data(data, mask)
         W = centrality.weights(edges, mask)
         W_raw = centrality.weights(edges, mask, raw=True)      # minimum weights count simulated events
         # Excluded bins (total weight below min_weight) emit NaN of the SAME
@@ -843,29 +844,6 @@ def evaluate(record, qv=None, grid=None, with_jackknife=True,
                                              n_blocks=n_blocks)
     return (_extract_with_ncent(corr, params, n_cent),
             _extract_with_ncent(errors, params, n_cent))
-
-
-def _mask_dict(d, mask):
-    """Apply boolean event mask to numpy arrays inside the data dict."""
-    import copy as _copy
-    if isinstance(d, dict):
-        out = {}
-        for k, v in d.items():
-            if k == 'qv' and hasattr(v, 'Qn'):
-                mv = _copy.copy(v)
-                mv.Qn = v.Qn[mask]
-                mv.nsamples = v.nsamples[mask]
-                if getattr(v, 'sum_pt', None) is not None:
-                    mv.sum_pt = v.sum_pt[mask]
-                out[k] = mv
-            else:
-                out[k] = _mask_dict(v, mask)
-        return out
-    if isinstance(d, list):
-        return [_mask_dict(x, mask) for x in d]
-    if isinstance(d, np.ndarray) and d.shape[:1] == (len(mask),):
-        return d[mask]
-    return d
 
 
 # ── synthetic curated-record builders (drive real extract/resolve code) ─────
