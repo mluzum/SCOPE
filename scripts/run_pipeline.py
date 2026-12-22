@@ -346,14 +346,16 @@ def jk_event_ids(container, rule):
     return None
 
 
-def run_block_jackknife(compute_fn, n_events, n_blocks=20, event_ids=None):
+def run_block_jackknife(compute_fn, n_events, n_blocks=20, event_ids=None, covariance=True):
     """Block jackknife for a combined compute function.
 
     compute_fn(event_mask) → flat array of all observables.  event_ids:
     blocks by event id (jackknife_blocks), else contiguous.
 
     Returns: (theta_hat, errors, covariance) -- theta_hat the full-sample
-    estimate.  The jackknife supplies the errors and covariance; its bias
+    estimate; covariance None with ``covariance=False`` (n_obs^2 doubles,
+    8.4 GB for the 32,492 Pb+Pb 5.02 TeV observables, which the replicates
+    give exactly: analysis.jackknife.covariance_from_replicates).  The jackknife supplies the errors and covariance; its bias
     estimate (N-1)(mean(replicates) - theta_hat) is kept as a diagnostic in
     run_block_jackknife.bias (the correction removes an O(1/N) bias of a
     smooth estimator, far below its error, and is unstable for non-linear
@@ -383,8 +385,8 @@ def run_block_jackknife(compute_fn, n_events, n_blocks=20, event_ids=None):
 
     theta_mean = np.mean(theta_i, axis=0)
     diff = theta_i - theta_mean
-    cov = (n_b - 1) / n_b * np.dot(diff.T, diff)
-    errors = np.sqrt(np.maximum(np.diag(cov), 0))
+    errors = np.sqrt((n_b - 1) / n_b * np.einsum('bi,bi->i', diff, diff))
+    cov = (n_b - 1) / n_b * np.dot(diff.T, diff) if covariance else None
     run_block_jackknife.last = (theta_hat, theta_i)     # for --save-jackknife-replicates
     run_block_jackknife.bias = (n_b - 1) * (theta_mean - theta_hat)
     return theta_hat, errors, cov
@@ -1045,6 +1047,23 @@ def main():
                         multiplicity_bins=mb, abscissa=absc, abscissa_bins=ab, slices=sl, slice_counts=slc)
                 return centralities[key]
 
+            charged_mults = {}
+
+            def _charged_mult_2d(eta_ranges, pt_range):
+                # The charged multiplicity in an estimator's acceptance: a
+                # group's records name few detectors, so each window is summed
+                # once (read-only: the records share the array).
+                key = (tuple((float(a), float(b)) for a, b in eta_ranges), tuple(pt_range))
+                if key not in charged_mults:
+                    from compute_flow_vn import compute_charged_mult
+                    lo, hi = pt_range
+                    m = np.zeros(n_events)
+                    for emin, emax in eta_ranges:
+                        m += compute_charged_mult(qv, emin, emax, pt_min=lo if lo is not None else 0.0, pt_max=hi)
+                    m.setflags(write=False)
+                    charged_mults[key] = m
+                return charged_mults[key]
+
             def _setup_combination(params, container, cw, is_2d_):
                 # Classes combined from narrower analysis classes: weights of
                 # the sub-classes and the yield that weights them
@@ -1206,16 +1225,7 @@ def main():
                     elif getattr(qv, 'cent_mult', None) is not None and not params.get('cent_multiplicity_bins'):
                         cent_mult = np.asarray(qv.cent_mult, dtype=float)
                     else:
-                        cent_mult = np.zeros(n_events)
-                        cent_pt = params.get('cent_pT_range') or (None, None)
-                        for emin, emax in cent_eta_ranges:
-                            from compute_flow_vn import compute_charged_mult
-                            cent_partial = compute_charged_mult(
-                                qv, emin, emax,
-                                pt_min=(cent_pt[0] if cent_pt[0] is not None
-                                        else 0.0),
-                                pt_max=cent_pt[1])
-                            cent_mult += cent_partial
+                        cent_mult = _charged_mult_2d(cent_eta_ranges, params.get('cent_pT_range') or (None, None))
                     rec_anchor, rec_eff = _record_anchor(params, cent_mult, anchor, args,
                                                          group_event_weights)
                     if dispatch_key == 'event_fraction':     # the fraction of the cross section
@@ -1544,7 +1554,8 @@ def main():
 
             # Run block jackknife
             corr, errors, cov = run_block_jackknife(
-                compute_fn, n_events, n_blocks=args.n_jk_blocks, event_ids=group_event_ids)
+                compute_fn, n_events, n_blocks=args.n_jk_blocks, event_ids=group_event_ids,
+                covariance=args.covariance == 'full')
             jk_rule = 'event_id' if group_event_ids is not None else 'contiguous'
             jk_full, jk_rep = run_block_jackknife.last
             jk_bias = run_block_jackknife.bias

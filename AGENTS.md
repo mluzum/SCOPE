@@ -741,6 +741,26 @@ GB available, where systemd-oomd kills at 50%, taking tmux panes with it;
 `NUMPY_MADVISE_HUGEPAGE=0`: 0.00, and 13.5 -> 6.5 min with the shared
 prepares).  run_campaign sets both for its jobs; set them for single runs.
 
+Fast sums (December 2026; tests/test_fast_sums.py pins each to the formula
+it replaced).  A row of the Pb-Pb EoS + structure campaign (1389 events, 15
+species, 70 pT cells) at 5.02 / 2.76 TeV: 28 / 30 min -> 5 / 4 min, and
+11 / 6.5 -> 2.6 / 3.5 GB:
+- `_make_jacobian_list` in closed form (the eta window's extent in true
+  rapidity; by quadrature it was 69% of the run);
+- a window's sums through `correlators.cell_sum` / `flow_vector_sum` (only
+  the cells with weight, BLAS along pT), not `cut_qvectors`, which copies
+  the whole container per window: use them in new 2D prepares;
+- the reference's own sums once for all pT bins (`Container2D(...,
+  ref_cache)`), an estimator's multiplicity once per group
+  (`_charged_mult_2d`);
+- per-class cores over all harmonics in one product (`_wmean`);
+- no n_obs^2 covariance unless it is stored (`run_block_jackknife(...,
+  covariance=False)` with `--covariance replicates`).
+`analysis.jackknife.mask_data` masks per-event arrays in dicts, lists and
+tuples, for run_pipeline and the toy harness alike (until December 2026
+run_pipeline's own copy skipped arrays held in a list, and symmetry-plane
+correlations crashed there although their toy tests passed).
+
 Containers (`analysis/qvector.py`):
 - **QVectorData (2D)**: `Qn[event, species, harmonic, pT]`, slot 0 the counts.
   It is flat in rapidity over |y| < `rap_max`. An η window is applied through

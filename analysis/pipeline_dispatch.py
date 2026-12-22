@@ -105,31 +105,32 @@ def _find_pt_slice(pt_min, pt_max):
 
 def _compute_dq0_species(qv, jac, species_idx, charge_factor, pt_lo, pt_hi):
     """Σ w² for a selected species subset (container-aware)."""
-    w = (jac[np.newaxis, :, :]
-         / (2.0 * qv.rap_max * qv.nsamples[:, np.newaxis, np.newaxis]))
-    q0 = qv.Qn[:, :, 0, :].real
-    if species_idx is not None:
-        q0 = q0[:, species_idx, :]
-        w = w[:, species_idx, :]
-    return ((q0[:, :, pt_lo:pt_hi] * w[:, :, pt_lo:pt_hi] ** 2)
-            .sum(axis=(1, 2)) * charge_factor ** 2)
+    return _compute_dq0_cross_species(qv, jac, jac, species_idx, charge_factor, pt_lo, pt_hi)
 
 
 def _compute_dq0_cross_species(qv, jac_a, jac_b, species_idx,
                                charge_factor, pt_lo, pt_hi):
     """Σ w_A w_B for a selected species subset (container-aware)."""
-    wa = (jac_a[np.newaxis, :, :]
-          / (2.0 * qv.rap_max * qv.nsamples[:, np.newaxis, np.newaxis]))
-    wb = (jac_b[np.newaxis, :, :]
-          / (2.0 * qv.rap_max * qv.nsamples[:, np.newaxis, np.newaxis]))
-    q0 = qv.Qn[:, :, 0, :].real
-    if species_idx is not None:
-        q0 = q0[:, species_idx, :]
-        wa = wa[:, species_idx, :]
-        wb = wb[:, species_idx, :]
-    return ((q0[:, :, pt_lo:pt_hi]
-             * wa[:, :, pt_lo:pt_hi] * wb[:, :, pt_lo:pt_hi])
-            .sum(axis=(1, 2)) * charge_factor ** 2)
+    from analysis.correlators import cell_sum
+    a = _window_cells(qv, jac_a * jac_b, species_idx, pt_lo, pt_hi)
+    return (cell_sum(qv.Qn[:, :, 0, :], a).real * charge_factor ** 2
+            / (2.0 * qv.rap_max * np.asarray(qv.nsamples, dtype=float)) ** 2)
+
+
+def _window_cells(qv, weights, species_idx, pt_lo, pt_hi):
+    """(species, pT) weights kept for the species and cells of a window, else 0."""
+    a = np.zeros(weights.shape)
+    idx = slice(None) if species_idx is None else list(species_idx)
+    a[idx, pt_lo:pt_hi] = weights[idx, pt_lo:pt_hi]
+    return a
+
+
+def _window_qn(qv, jac, species_idx, charge_factor, pt_lo, pt_hi):
+    """Flow vectors (n_ev, n_harm) of a species subset in a window: cut_qvectors
+    summed over the species and pT cells, without its copy of the container."""
+    from analysis.correlators import flow_vector_sum
+    q = flow_vector_sum(qv.Qn, _window_cells(qv, jac, species_idx, pt_lo, pt_hi))
+    return q * (charge_factor / (2.0 * qv.rap_max * np.asarray(qv.nsamples, dtype=float)))[:, None]
 
 
 def _charged_qn_and_dq0(qv, eta_lo, eta_hi, pt_lo, pt_hi):
@@ -228,11 +229,10 @@ def prepare_vn2_gap_2d(qv, params):
     idx, cf = charged_species_indices(getattr(qv, 'pdg_ids', None))
     lo, hi = _find_pt_slice_edges(qv.pt_bin_edges, pt[0], pt[1])
 
-    Qn_cut_A, jac_A = cut_qvectors(qv, eA0, eA1)
-    Qn_cut_B, jac_B = cut_qvectors(qv, eB0, eB1)
-
-    Qn_A = cf * Qn_cut_A[:, idx, :, lo:hi].sum(axis=(1, 3))
-    Qn_B = cf * Qn_cut_B[:, idx, :, lo:hi].sum(axis=(1, 3))
+    jac_A = _make_jacobian_list(qv.pt_centers, qv.masses, eA0, eA1)
+    jac_B = _make_jacobian_list(qv.pt_centers, qv.masses, eB0, eB1)
+    Qn_A = _window_qn(qv, jac_A, idx, cf, lo, hi)
+    Qn_B = _window_qn(qv, jac_B, idx, cf, lo, hi)
 
     dQ0_A = _compute_dq0_species(qv, jac_A, idx, cf, lo, hi)
     if np.allclose(jac_A, jac_B):
@@ -296,7 +296,7 @@ def prepare_vn2_gap_poi_2d(qv, params):
             return int(np.searchsorted(centers, lo)), int(np.searchsorted(centers, hi, side='right'))
         return _find_pt_slice_edges(qv.pt_bin_edges, lo, hi)
 
-    out, jacs, ref_sel, cuts = {}, {}, {}, {}
+    out, jacs, ref_sel = {}, {}, {}
     for X, lab in zip('AB', labels):
         rpid, eta, rpt = ref[lab]
         if is_charged(rpid.get('species')):
@@ -305,10 +305,9 @@ def prepare_vn2_gap_poi_2d(qv, params):
             ridx, rcf, ok = _get_species_selection(rpid, qv)
             if not ok:
                 raise ValueError(f"reference species {rpid!r} not in the container")
-        Qn_cut, jac = cut_qvectors(qv, eta[0], eta[1])
+        jacs[X] = _make_jacobian_list(qv.pt_centers, qv.masses, eta[0], eta[1])
         rlo, rhi = _find_pt_slice_edges(qv.pt_bin_edges, rpt[0], rpt[1])
-        out[f'Q_{X}'] = rcf * Qn_cut[:, ridx, :, rlo:rhi].sum(axis=(1, 3))
-        cuts[X], jacs[X] = Qn_cut, jac
+        out[f'Q_{X}'] = _window_qn(qv, jacs[X], ridx, rcf, rlo, rhi)
         ref_sel[X] = (list(ridx), rcf, rlo, rhi)
 
     def cross(idx, factor, lo, hi):
@@ -322,7 +321,7 @@ def prepare_vn2_gap_poi_2d(qv, params):
     for blo, bhi in pt_bins:
         plo, phi_ = poi_slice(blo, bhi)
         for X in 'AB':
-            p[X].append(poi_cf * cuts[X][:, poi_idx, :, plo:phi_].sum(axis=(1, 3)))
+            p[X].append(_window_qn(qv, jacs[X], poi_idx, poi_cf, plo, phi_))
         # POI in A with the reference in B (and B with A): common particles
         # are the POI species that are also reference species, in the common
         # pT range.  Symmetric in A <-> B.
@@ -448,8 +447,10 @@ def prepare_cumulant_poi_2d(qv, params, order):
     n_harm = qv.Qn.shape[2]
     if order >= 6:
         _note_missing_multi(Container2D(qv, ref, ref), order, n_harm, int(params.get('harmonic', 2)))
-    out = correlator_arrays(Container2D(qv, ref, ref), n_harm, order, which=('ref',))
-    per_bin = [correlator_arrays(Container2D(qv, sample(poi_idx, eta, pt, diff and params.get('differential_var') == 'pT'), ref),
+    cache = {}                  # the sums over the reference alone, the same in every bin
+    out = correlator_arrays(Container2D(qv, ref, ref, cache), n_harm, order, which=('ref',))
+    by_centers = diff and params.get('differential_var') == 'pT'
+    per_bin = [correlator_arrays(Container2D(qv, sample(poi_idx, eta, pt, by_centers), ref, cache),
                                  n_harm, order, which=('poi',)) for eta, pt in bins]
     out.update(_stack_bins(per_bin))
     return out
@@ -3283,6 +3284,7 @@ def prepare_vn2_sp_diff_2d(qv, params):
     window with the window's weight, so the POI-reference diagonal is
     Sum w_poi w_ref over the particles of both samples (common species,
     common pT cells), with the samples' charge factors."""
+    from analysis.correlators import cell_sum, flow_vector_sum
     var, bins, eta, pt = _sp_bins(params)
     if eta[0] is None or eta[1] is None:
         nb, H = len(bins), qv.Qn.shape[2]
@@ -3303,16 +3305,23 @@ def prepare_vn2_sp_diff_2d(qv, params):
     ref_idx, ref_cf = charged_species_indices(pdg_ids)
     poi_idx, ref_idx = list(poi_idx), list(ref_idx)
     common = [i for i in poi_idx if i in ref_idx]
-    q0 = qv.Qn[:, :, 0, :].real
-    norm = (2.0 * qv.rap_max * qv.nsamples)[:, None, None]
+    ns = np.asarray(qv.nsamples, dtype=float)
     centers = qv.pt_centers
 
     def weights(windows):
-        jac = sum(_make_jacobian_list(centers, qv.masses, lo, hi) for lo, hi in windows)
-        return jac[None, :, :] / norm                      # (n_ev, n_species, n_pt)
+        # (n_species, n_pt); a particle's weight is this over nsamples
+        return sum(_make_jacobian_list(centers, qv.masses, lo, hi) for lo, hi in windows) / (2.0 * qv.rap_max)
+
+    def cells(idx, w, sl):
+        a = np.zeros((qv.Qn.shape[1], len(centers)))
+        a[idx, sl] = w[idx, sl]
+        return a
 
     def qsum(idx, w, sl, cf):
-        return cf * np.einsum('esp,eshp->eh', w[:, idx, sl], qv.Qn[:, idx, :, sl])
+        return cf * flow_vector_sum(qv.Qn, cells(idx, w, sl)) / ns[:, None]
+
+    def count(a):                                          # sum of the particles' weights a
+        return cell_sum(qv.Qn[:, :, 0, :], a).real
 
     def poi_slice(lo, hi, differential):
         if differential:    # the sim cells whose centres fall in the bin
@@ -3327,7 +3336,8 @@ def prepare_vn2_sp_diff_2d(qv, params):
     def poi_of(b):
         w, (lo, hi) = boxes[b]
         sl = slice(lo, hi)
-        return qsum(poi_idx, w, sl, poi_cf), poi_cf * (w[:, poi_idx, sl] * q0[:, poi_idx, sl]).sum(axis=(1, 2))
+        q = qsum(poi_idx, w, sl, poi_cf)
+        return q, q[:, 0].real.copy()
 
     def ref_parts(spec):
         windows, rpt = spec
@@ -3338,9 +3348,8 @@ def prepare_vn2_sp_diff_2d(qv, params):
     def ref_of(spec):
         w, lo, hi = ref_parts(spec)
         sl = slice(lo, hi)
-        n = ref_cf * (w[:, ref_idx, sl] * q0[:, ref_idx, sl]).sum(axis=(1, 2))
-        dq0 = ref_cf ** 2 * (w[:, ref_idx, sl] ** 2 * q0[:, ref_idx, sl]).sum(axis=(1, 2))
-        return qsum(ref_idx, w, sl, ref_cf), n, dq0
+        q = qsum(ref_idx, w, sl, ref_cf)
+        return q, q[:, 0].real.copy(), ref_cf ** 2 * count(cells(ref_idx, w, sl) ** 2) / ns ** 2
 
     def shared_of(b, spec):
         wp, (plo, phi_) = boxes[b]
@@ -3349,7 +3358,7 @@ def prepare_vn2_sp_diff_2d(qv, params):
         if not common or hi <= lo:
             return np.zeros(qv.n_events)
         sl = slice(lo, hi)
-        return poi_cf * ref_cf * (wp[:, common, sl] * wr[:, common, sl] * q0[:, common, sl]).sum(axis=(1, 2))
+        return poi_cf * ref_cf * count(cells(common, wp * wr, sl)) / ns ** 2
 
     specs = _sp_ref_windows(bins, var, eta, pt, params)
     return _sp_assemble(specs, ref_of, poi_of, shared_of, qv.n_events, qv.Qn.shape[2])

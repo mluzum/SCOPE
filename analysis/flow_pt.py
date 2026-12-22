@@ -41,7 +41,7 @@ from math import factorial
 
 import numpy as np
 
-from analysis.correlators import _PARTITIONS
+from analysis.correlators import _PARTITIONS, cell_sum
 
 
 class CellSums:
@@ -64,7 +64,6 @@ class CellSums:
         self.missing = set()
         self._inv_c = None
         axes = ''.join('ijklm'[:c.ndim - 1])
-        self._sum = f'e{axes},{axes}->e'
         self._sum3 = f'e{axes},e{axes},{axes}->e'
 
     def weights(self, wins):
@@ -88,13 +87,13 @@ class CellSums:
         norm = self.ns ** len(wins)
         if h == 0:
             base = {0: self.c, 1: self.s1, 2: self.s2}[k]
-            return np.einsum(self._sum, base, a).astype(complex) / norm
+            return cell_sum(base, a).astype(complex) / norm
         if h >= self.H:
             self.missing.add(h)
             return np.zeros(n_ev, complex)
         q = self.Qn[..., h]
         if k == 0:
-            return np.einsum(self._sum, q, a) / norm
+            return cell_sum(q, a) / norm
         if k != 1:
             raise ValueError('pT-weighted flow vectors of power > 1 are not needed here')
         if self._inv_c is None:   # the cell's mean pT: s1 / c
