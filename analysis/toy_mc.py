@@ -842,6 +842,9 @@ def evaluate(record, qv=None, grid=None, with_jackknife=True,
     from scripts.run_pipeline import run_block_jackknife
     corr, errors, _cov = run_block_jackknife(_combined_raw, n_events,
                                              n_blocks=n_blocks)
+    if entry.get('one_block') == 'undefined' and len(corr) == len(run_block_jackknife.undefined):
+        lone = run_block_jackknife.undefined > 0       # as run_pipeline
+        corr, errors = np.where(lone, np.nan, corr), np.where(lone, np.nan, errors)
     err_fn = entry.get('empty_error_fn')
     if err_fn is not None and not plan:      # the empty points' error, as run_pipeline
         from analysis.jackknife import with_empty_errors

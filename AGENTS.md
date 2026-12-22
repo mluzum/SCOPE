@@ -1106,6 +1106,24 @@ near c_4 = 0, ratios) the correction is unstable (zr96c2 dp0001, v2{4}
   near-empty FCal reference).  The reference amplitude is a signed root of
   its power (below); an empty reference or a bin without POI particles
   gives NaN.
+  <(q_poi/n_poi) Q_ref*> and the reference power are averages over the
+  events that hold a particle of the bin (`_poi_event_weights`; also the odd
+  v1, `_sp_harmonic1`): an event without one has no q_poi/n_poi.  Until
+  December 2026 such events counted as 0, and v_n came out multiplied by the
+  share of events with a particle: 0.06 instead of 0.8 for v2 at 3.75-4 GeV
+  in 40-50% of a Pb+Pb row of steep spectra (167 samples per event), and
+  any identified species on single events.  The tests' own particle-level
+  reference counted them the same way.  The power is taken over the same
+  events because they hold more particles than the class (a wide class
+  otherwise 15% high).  Events worth less than a tenth of a typical event
+  of the class (the tail of its Poisson edges) count as none: NaN, not
+  ~1e-200.  A bin whose particles are all in one jackknife block (one
+  event) is undefined in the full run too: the replicate without it is NaN
+  and the error came out ~1e-9 (`one_block: undefined` in the dispatch
+  entry; for every observable `jk_undefined` counts such replicates, whose
+  points have too small an error).  Ratios of sums (cumulants,
+  `vn2_gap_poi`, `vn2_sp`, the _means forms) never averaged over empty
+  events.  tests/test_toy_mc_sp_sparse.py.
 - **Signed roots**: every v_n from a cumulant or a reference power keeps
   its sign: v{2} = sign(c2) sqrt|c2|, v{4} = sign(-c4) |c4|^(1/4), v{6} =
   sign(c6) |c6/4|^(1/6), v{8} = sign(-c8) |c8/33|^(1/8)

@@ -4304,6 +4304,7 @@ PIPELINE_DISPATCH = {
         "description": "v_n{6} integrated (exact distinct-particle sums; missing harmonics: 1/M_eff terms dropped)",
     },
     "vn2_sp_diff_pT": {
+        "one_block": "undefined",
         "core_fn": _wrap_vn2_sp_diff,
         "prepare_data_2d": prepare_vn2_sp_diff_2d,
         "prepare_data_3d": prepare_vn2_sp_diff_3d,
@@ -4320,6 +4321,7 @@ PIPELINE_DISPATCH = {
         "selects_species": True,
     },
     "vn2_sp_diff_eta": {
+        "one_block": "undefined",
         "core_fn": _wrap_vn2_sp_diff,
         "prepare_data_2d": prepare_vn2_sp_diff_2d,
         "prepare_data_3d": prepare_vn2_sp_diff_3d,
@@ -4344,6 +4346,7 @@ PIPELINE_DISPATCH = {
         "description": "rapidity-even directed flow v1^even (factorized v11 pair matrix)",
     },
     "v1_odd_sp_diff_eta": {
+        "one_block": "undefined",
         "core_fn": _wrap_v1_odd,
         "prepare_data_2d": None,        # boost-invariant 2D has no rapidity-odd flow
         "prepare_data_3d": prepare_v1_odd_3d,

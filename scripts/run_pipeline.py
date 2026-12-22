@@ -361,7 +361,10 @@ def run_block_jackknife(compute_fn, n_events, n_blocks=20, event_ids=None, covar
     smooth estimator, far below its error, and is unstable for non-linear
     estimators near a singularity: v_n{4} near c_4 = 0, ratios).
     run_block_jackknife.last keeps the full-sample estimate and the
-    replicates.  Until November 2026 the bias-corrected value was returned.
+    replicates, run_block_jackknife.undefined the number of replicates in
+    which a point that the full sample defines is NaN: the deleted block held
+    everything it rests on, and the jackknife has no error for it (such a
+    replicate takes the full-sample value, which adds nothing).  Until November 2026 the bias-corrected value was returned.
     """
     mask_all = np.ones(n_events, dtype=bool)
     theta_hat = compute_fn(mask_all)
@@ -371,9 +374,11 @@ def run_block_jackknife(compute_fn, n_events, n_blocks=20, event_ids=None, covar
     n_b = len(blocks)
 
     theta_i = np.zeros((n_b, n_obs), dtype=np.float64)
+    undefined = np.zeros(n_obs, dtype=np.int64)
     for i, mask in enumerate(blocks):
         vals = compute_fn(mask)
         bad = ~np.isfinite(vals)
+        undefined += bad & np.isfinite(theta_hat)
         # Also catch unphysical values > 1e6 (catastrophic cancellation
         # from empty pT/cent bins in JK blocks with marginal statistics)
         bad |= np.abs(vals) > 1e6
@@ -389,6 +394,7 @@ def run_block_jackknife(compute_fn, n_events, n_blocks=20, event_ids=None, covar
     cov = (n_b - 1) / n_b * np.dot(diff.T, diff) if covariance else None
     run_block_jackknife.last = (theta_hat, theta_i)     # for --save-jackknife-replicates
     run_block_jackknife.bias = (n_b - 1) * (theta_mean - theta_hat)
+    run_block_jackknife.undefined = undefined
     return theta_hat, errors, cov
 
 
@@ -1555,6 +1561,14 @@ def main():
                         out.append(e if len(e) == n_bins else np.zeros(n_bins))
                 return np.concatenate(out) if out else np.zeros(0)
 
+            def one_block_undefined(dd_list):
+                """Per value, whether its estimator is undefined when one
+                jackknife block holds all it rests on (dispatch entries with
+                'one_block': 'undefined')."""
+                return np.concatenate([np.full(len(qd['cent_inc']) * qd.get('n_bins', 1), (
+                    get_pipeline_entry(qd['dispatch_key']) or {}).get('one_block') == 'undefined')
+                    for qd in dd_list] or [np.zeros(0, bool)])
+
             compute_fn = build_combined_fn(dispatch_data_list)
             n_obs = len(compute_fn(np.ones(n_events, dtype=bool)))
             print(f"\n  Total observables in group: {n_obs}")
@@ -1576,6 +1590,15 @@ def main():
             jk_rule = 'event_id' if group_event_ids is not None else 'contiguous'
             jk_full, jk_rep = run_block_jackknife.last
             jk_bias = run_block_jackknife.bias
+            # v_n{SP} of a bin whose particles are all in one block's events
+            # (usually one event): no error, so no value
+            jk_undefined = run_block_jackknife.undefined
+            lone = (jk_undefined > 0) & one_block_undefined(dispatch_data_list)
+            if lone.any():
+                corr, errors, jk_full = (np.where(lone, np.nan, x) for x in (corr, errors, jk_full))
+                if cov is not None:
+                    cov[lone], cov[:, lone] = np.nan, np.nan
+                print(f"  {int(lone.sum())} scalar-product points rest on one jackknife block: undefined")
             # empty points have the value 0 in every replicate: their error, the
             # yield of one particle, comes on top of the jackknife's
             empty_err = empty_errors(dispatch_data_list)
@@ -1668,6 +1691,9 @@ def main():
             # the part of `errors` that no replicate shows (already included in
             # errors and covariance): the empty points', 0 elsewhere
             grp.create_dataset('empty_error', data=empty_err)
+            # replicates in which the point is undefined although the full
+            # sample defines it: its error is too small (0 if it rests on one block)
+            grp.create_dataset('jk_undefined', data=jk_undefined)
             # the jackknife bias estimate (diagnostic: values are the
             # full-sample estimates) and the rule that defined the blocks
             grp.create_dataset('jk_bias', data=jk_bias)

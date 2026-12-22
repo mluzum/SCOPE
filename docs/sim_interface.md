@@ -263,6 +263,9 @@ cannot be matched one-to-one).
 that the jackknife replicates cannot show: a spectra point in which the
 class holds no particle is 0 in every replicate, and has the yield of one
 particle as its error; 0 for all other points.
+`jk_undefined` counts the replicates in which a point is undefined although
+the full sample defines it: everything it rests on lies in the deleted
+block, and its error is too small (scalar-product v_n: made undefined).
 
 A whole campaign, then one table for emulation:
 

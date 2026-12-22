@@ -144,8 +144,10 @@ def _windows(rec, b_lo, b_hi, var):
 
 
 def particle_level_3d(rec, poi_slots, var='pT', with_err=False):
-    """<(Re q_poi.Q_ref* - shared)/n_poi> / sqrt(<|Q_ref|^2 - N_ref>), unit weights, per bin
-    (and its delete-block jackknife error, 20 blocks)."""
+    """<(Re q_poi.Q_ref* - shared)/n_poi> / sqrt(<|Q_ref|^2 - N_ref>), unit weights, per bin,
+    both averages over the events with a particle of interest (until December
+    2026 the production core and this reference counted an event without one
+    as 0), and its delete-block jackknife error, 20 blocks."""
     edges = PT_BINS if var == 'pT' else ETA_BINS
     out, errs = [], []
     for b_lo, b_hi in zip(edges[:-1], edges[1:]):
@@ -161,7 +163,9 @@ def particle_level_3d(rec, poi_slots, var='pT', with_err=False):
             ref &= e['species_idx'] < 3
             u = np.exp(2j * e['phi'])
             Q, n = u[ref].sum(), poi.sum()
-            num.append((np.real(u[poi].sum() * np.conj(Q)) - (poi & ref).sum()) / n if n else 0.0)
+            if not n:                # no particle of interest: the event has no q_poi/n_poi
+                continue
+            num.append((np.real(u[poi].sum() * np.conj(Q)) - (poi & ref).sum()) / n)
             den.append(abs(Q) ** 2 - ref.sum())
         num, den = np.array(num), np.array(den)
         out.append(num.mean() / np.sqrt(den.mean()))
@@ -195,7 +199,9 @@ def particle_level_2d(rec, poi_slots):
             u = np.exp(2j * e['phi'])
             Q = (wr * u).sum()
             n = wp.sum()
-            num.append((np.real((wp * u).sum() * np.conj(Q)) - (wp * wr).sum()) / n if n else 0.0)
+            if not n:
+                continue
+            num.append((np.real((wp * u).sum() * np.conj(Q)) - (wp * wr).sum()) / n)
             den.append(abs(Q) ** 2 - (wr ** 2).sum())
         out.append(np.mean(num) / np.sqrt(np.mean(den)))
     return np.array(out)

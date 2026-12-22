@@ -582,39 +582,24 @@ def _compute_weighted_moment(qv, jac, raw, pt_lo=None, pt_hi=None):
     return np.sum(raw[:, :, pt_lo:pt_hi] * w, axis=(1, 2))
 
 
-def _cross_avg(dq_cross, n_poi_bins, w, per_event_normalised):
-    """Weighted mean of the POI/reference self-correlation (diagonal).
+# A bin whose particles sit in events of less than this many typical events of
+# the class has none: the events in the tail of the class's Poisson edges
+# weigh 1e-10 or 1e-200, and a ratio of two such sums looks like a value.
+MIN_POI_EVENTS = 0.1
 
-    ``Re<Q_poi Q_ref*>`` sums cos n(phi_i - phi_j) over every pair with i in
-    the POI and j in the reference.  Pairs with i == j -- the particles
-    lying in BOTH windows -- each contribute exactly 1, so the diagonal is
-    just the shared-particle count.  Every i != j pair is a genuine
-    correlation and must be kept.
 
-    The subtraction is therefore purely geometric: it is the count of
-    particles in POI INTERSECT reference.  It is automatically 0 for
-    disjoint windows, and equals N_poi when the POI is nested inside the
-    reference.  No overlap TEST is involved anywhere -- which is what keeps
-    this consistent with the 2D path, where boost invariance makes every
-    eta window the same particle set, so the shared count is never zero
-    there and must not be treated as if it were.
-
-    For the per-event-normalised form each shared particle carries weight
-    1/n_poi, so a fully nested POI contributes exactly 1.
-    """
-    if dq_cross is None:
-        return None
-    dq = np.asarray(dq_cross, dtype=float)
-    if per_event_normalised:
-        nb = np.asarray(n_poi_bins, dtype=float)
-        # A 1-D dQ_cross means "same for every bin" -> give it the bin axis
-        # so it divides the per-bin multiplicities instead of broadcasting
-        # (n_events,) against (n_events, n_bins) into an (n_ev, n_ev, nb)
-        # outer product.
-        if dq.ndim == 1 and nb.ndim == 2:
-            dq = dq[:, None]
-        dq = dq / np.maximum(nb, 1e-9)
-    return np.average(dq, axis=0, weights=w)
+def _poi_event_weights(n_poi, w):
+    """(W, total) of the events that hold a particle of interest: W = w where
+    n_poi > 0, else 0 (n_events, or n_events x n_bins), and its sum, NaN
+    where those events are worth less than MIN_POI_EVENTS typical events of
+    the class (total x sum w / sum w^2)."""
+    n = np.asarray(n_poi, dtype=float)
+    w = np.asarray(w, dtype=float)
+    W = np.where(n > 0, w if n.ndim == 1 else w[:, None], 0.0)
+    total = W.sum(axis=0)
+    w2 = float(w @ w)
+    enough = total * w.sum() > MIN_POI_EVENTS * w2 if w2 > 0 else np.zeros(np.shape(total), bool)
+    return W, np.where(enough, total, np.nan)
 
 
 def _core_vn2_sp_diff(q_poi_bins, n_poi_bins, q_ref, w, dQ_cross=None,
@@ -622,56 +607,61 @@ def _core_vn2_sp_diff(q_poi_bins, n_poi_bins, q_ref, w, dQ_cross=None,
     """Vectorized scalar-product differential: one column per POI bin.
 
     Standard convention (ATLAS/CMS):
-        v_n(pT){SP} = < (Q_poi/n_poi) . Q_ref* > / sqrt(<|Q_ref|^2>)
+        v_n(pT){SP} = < (Q_poi/n_poi) . Q_ref* > / sqrt(<|Q_ref|^2>),
+    every average over the events that hold a particle of the bin: one
+    without has no Q_poi/n_poi.  (Until December 2026 it counted as 0, and
+    v_n came out multiplied by the share of events with a particle: 0.29 at
+    3.5-4 GeV in 40-50% of a Pb+Pb row of steep spectra, 167 samples per
+    event; v_n(pT) turned over where the particles ran out.)  The reference
+    power is taken over the same events: they have more particles than the
+    class on average, and <|Q_ref|^2> of all events would leave
+    v_n high in wide classes (toy, multiplicities 100-1000: +15%).
+
     q_poi_bins: (n_events, n_harm, n_bins) complex
     n_poi_bins: (n_events, n_bins) float
     q_ref:      (n_events, n_harm) complex, or (n_events, n_harm, n_bins)
                 when the reference depends on the differential bin (a
                 mirrored sub-event reference, or one reference per
                 |eta| segment).
-    Returns (n_harm-1)*n_bins flattened, harmonic-major.
+    dQ_cross:   the particles in both POI and reference (n_events[, n_bins]),
+                Sum w_poi w_ref: the diagonal of Re<Q_poi Q_ref*>, where every
+                pair i == j contributes 1.  Purely geometric: 0 for disjoint
+                windows, n_poi for a POI nested in the reference, never 0 on
+                2D, where every eta window holds the same particles.
+    n_ref:      Sum w^2 of the reference (n_events[, n_bins]), its own
+                auto-correlation: |Q_B|^2 = v^2 M_B^2 + M_B, so leaving M_B in
+                biases v_n low by sqrt(1 + 1/(v^2 M_B)) (v2 = 0.06, M_B = 334:
+                25%).
+    Returns (n_harm-1)*n_bins flattened, harmonic-major; NaN for a bin
+    without particles (_poi_event_weights) or an empty reference.
     """
     per_bin = q_ref.ndim == 3
     n_harm = q_ref.shape[1]
     n_bins = q_poi_bins.shape[2]
-    out = np.zeros((n_harm - 1, n_bins))
+    out = np.full((n_harm - 1, n_bins), np.nan)
     if w.sum() < 2:
         return out.ravel()
-    # The reference's OWN auto-correlation must come out of |Q_ref|^2:
-    # |Q_B|^2 = v^2 M_B^2 + M_B, so leaving M_B in inflates the denominator
-    # by sqrt(1 + 1/(v^2 M_B)) and biases v_n low by that factor.  At
-    # v2=0.06, M_B=334 that is 27.4 vs 20.4 -> a 25% deficit, and it grows
-    # as multiplicity falls.  The JETSCAPE `_means` form already does this;
-    # this form did not.  n_ref is optional so existing callers keep
-    # working, but omitting it silently reintroduces the bias.
-    ref_pow = np.average(np.abs(q_ref) ** 2, axis=0, weights=w)
+    W, total = _poi_event_weights(n_poi_bins, w)
+    # W / n_poi: the weight of an event in <Q_poi/n_poi ...>
+    Wn = W / np.where(W > 0, n_poi_bins, 1.0)
+    power = np.abs(q_ref) ** 2
     if n_ref is not None:
         nr = np.asarray(n_ref, dtype=float)
-        if nr.ndim == 1:
-            nr = nr[:, None]
-        ref_pow = ref_pow - np.average(nr, axis=0, weights=w)
+        power = power - (nr[:, None] if nr.ndim < power.ndim else nr)
+    ref_pow = (np.einsum('ehb,eb->hb', power, W) if per_bin else power.T @ W) / total
+    # Re<(q_poi / n_poi) q_ref*> for every harmonic and bin
+    prod = _re_products(q_poi_bins, q_ref if per_bin else q_ref[:, :, None])
+    nums = np.einsum('ehb,eb->hb', prod, Wn) / total
+    if dQ_cross is not None:
+        dq = np.asarray(dQ_cross, dtype=float)
+        nums = nums - (Wn * (dq[:, None] if dq.ndim == 1 else dq)).sum(axis=0) / total
     # The reference amplitude is a signed root, sign(P) sqrt|P| of the
     # reference power P (the convention of every v_n{k}: a reference whose
     # pair correlation is negative flips the sign instead of giving NaN;
-    # until November 2026 NaN).  An empty reference (P = 0) or a bin
-    # without POI particles has no v_n: NaN, not num / 1e-30.
-    denom_h = np.sign(ref_pow) * np.sqrt(np.abs(ref_pow))
-    has_poi = np.average(n_poi_bins, axis=0, weights=w) > 0
-    inv_n = 1.0 / np.maximum(n_poi_bins, 1e-9)
-    cross = _cross_avg(dQ_cross, n_poi_bins, w, per_event_normalised=True)
-    if cross is not None:
-        cross = np.broadcast_to(np.asarray(cross, dtype=float).reshape(-1),
-                                (n_bins,))
-    # Re<(q_poi / n_poi) q_ref*> for every harmonic and bin
-    prod = _re_products(q_poi_bins, q_ref if per_bin else q_ref[:, :, None])
-    prod *= inv_n[:, None, :]
-    nums = _wmean(prod.reshape(len(prod), -1), w).reshape(n_harm, n_bins)
-    for h in range(1, n_harm):
-        num = nums[h]
-        if cross is not None:
-            num = num - cross
-        d = np.broadcast_to(denom_h[h], num.shape)
-        out[h - 1, :] = np.where((d != 0) & has_poi, num / np.where(d != 0, d, 1.0), np.nan)
+    # until November 2026 NaN).  An empty reference (P = 0): NaN.
+    d = np.sign(ref_pow) * np.sqrt(np.abs(ref_pow))
+    ok = np.isfinite(d) & (d != 0)
+    out = np.where(ok, nums / np.where(ok, d, 1.0), np.nan)[1:]
     return out.ravel()
 
 
@@ -734,7 +724,7 @@ def _core_vn2_sp_diff_means(q_poi_bins, n_poi_bins, q_ref, n_ref, w,
         M1 = np.sum(w[:, None] * np.real(q_poi_bins[:, h, :] *
                                          np.conj(qr)), axis=0)
         if dQ_cross is not None:
-            # shared-particle diagonal; see _cross_avg
+            # shared-particle diagonal; see dQ_cross in _core_vn2_sp_diff
             dq = np.asarray(dQ_cross, dtype=float)
             if dq.ndim == 1:
                 dq = dq[:, None]
@@ -844,14 +834,17 @@ def compute_vn2_ep_diff_eta(Q_poi_bins, n_poi_bins, w):
 
 def _sp_harmonic1(q_poi, n_poi, q_ref, n_ref, dq, w):
     """First-harmonic scalar product per column (bins on axis 1, or scalar):
-    (<Re(q_poi/n_poi q_ref*)> - <dq/n_poi>) / sqrt(<|q_ref|^2> - <n_ref>).
-    dq is the POI/reference diagonal (shared particles, with the reference's
-    weight); n_ref the reference's own self-correlation."""
-    inv = 1.0 / np.maximum(n_poi, 1e-9)
-    num = (np.real(np.average(q_poi * inv * np.conj(q_ref), axis=0, weights=w))
-           - np.average(dq * inv, axis=0, weights=w))
-    den = np.average(np.abs(q_ref) ** 2, axis=0, weights=w) - np.average(n_ref, axis=0, weights=w)
-    return np.where(den > 0, num / np.sqrt(np.where(den > 0, den, 1.0)), np.nan)
+    (<Re(q_poi/n_poi q_ref*)> - <dq/n_poi>) / sqrt(<|q_ref|^2> - <n_ref>),
+    every average over the events that hold a particle of the bin, as
+    _core_vn2_sp_diff (until December 2026 over all events: v1 low by their
+    share).  dq is the POI/reference diagonal (shared particles, with the
+    reference's weight); n_ref the reference's own self-correlation."""
+    W, total = _poi_event_weights(n_poi, w)
+    Wn = W / np.where(W > 0, n_poi, 1.0)
+    num = ((_re_products(q_poi, q_ref) - dq) * Wn).sum(axis=0) / total
+    den = ((np.abs(q_ref) ** 2 - n_ref) * W).sum(axis=0) / total
+    ok = den > 0
+    return np.where(ok, num / np.sqrt(np.where(ok, den, 1.0)), np.nan)
 
 
 @register("v1_odd_sp_diff_eta")
@@ -869,7 +862,7 @@ def compute_v1_odd_sp_diff_eta(d, w):
     """
     nb = d['q_poi'].shape[1]
     if w.sum() < 2:
-        return np.zeros(nb)
+        return np.full(nb, np.nan)
     v = _sp_harmonic1(d['q_poi'], d['n_poi'], d['q_ref'], d['n_ref'], d['dq'], w)
     corr = (np.real(np.average(d['q_ref'] * np.conj(d['q_c'])[:, None], axis=0, weights=w))
             - np.average(d['align_shared'], axis=0, weights=w))
