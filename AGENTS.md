@@ -1124,6 +1124,18 @@ near c_4 = 0, ratios) the correction is unstable (zr96c2 dp0001, v2{4}
   points have too small an error).  Ratios of sums (cumulants,
   `vn2_gap_poi`, `vn2_sp`, the _means forms) never averaged over empty
   events.  tests/test_toy_mc_sp_sparse.py.
+- **Tuple counts** (`correlators.tuple_count`, in `distinct_sum`,
+  `symmetric_distinct_sum`, `flow_pt.distinct`, `distinct_gf`: every
+  correlator over distinct particles): the weighted number of k-tuples of an
+  event with fewer than k particles is exactly 0.  Inclusion-exclusion
+  leaves ~1e-16 of its terms, and until December 2026 a class without a
+  tuple gave residue over residue: v2{2} = -1.2e9, or a ratio that looked
+  fine (1.76 or 0.17, depending on the last bit); 8 to 160 points of a steep
+  Pb+Pb row (mode coupling, `vn2_single_diff_pT`, flow-vector
+  fluctuations).  A new estimator with its own count must do the same
+  (`v1_even.drop_rounding`).  Test for it by running twice, the second time
+  with nsamples x (1 + 1e-13 x a random integer per event): real values hold
+  to 1e-6, residue does not.  tests/test_tuple_counts.py.
 - **Signed roots**: every v_n from a cumulant or a reference power keeps
   its sign: v{2} = sign(c2) sqrt|c2|, v{4} = sign(-c4) |c4|^(1/4), v{6} =
   sign(c6) |c6/4|^(1/6), v{8} = sign(-c8) |c8/33|^(1/8)

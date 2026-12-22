@@ -56,13 +56,29 @@ def set_partitions(items):
 _PARTITIONS = {k: [[tuple(b) for b in p] for p in set_partitions(list(range(k)))] for k in (1, 2, 3, 4)}
 
 
+# Relative rounding level of a tuple count: below it the count is the residue
+# of the inclusion-exclusion, i.e. zero.  The terms cancel to ~1e-16 of their
+# sum when an event has fewer particles than the tuple; one genuine tuple
+# leaves more than 1e-7 (12 particles, 12-tuples), a pair 1/3.
+COUNT_RTOL = 1e-12
+
+
+def tuple_count(total, scale):
+    """A tuple count (weights only, every harmonic 0) without its rounding
+    residue: 0 where |total| <= COUNT_RTOL x scale, scale the sum of the
+    terms' absolute values.  An event with one particle in both bins of a
+    pair has no pair; its residue ~1e-16 divided into the numerator's gave
+    v_n of any size (1e9, or a plausible 0.2) for classes without a pair."""
+    return np.where(np.abs(total) <= COUNT_RTOL * scale, 0.0, total)
+
+
 def distinct_sum(S, harmonics, roles):
     """Sum over distinct particles of prod_m w_m e^{i h_m phi_m}.
 
     S(h, n_poi, n_ref) -> (n_events,) complex: single-particle sum over the
     particles in every member's sample, weights to the members' powers.
     roles: 'P' or 'R' per member."""
-    total = 0.0
+    total, scale, count = 0.0, 0.0, not any(harmonics)
     for part in _PARTITIONS[len(harmonics)]:
         coef = 1
         term = 1.0
@@ -71,7 +87,9 @@ def distinct_sum(S, harmonics, roles):
             nP = sum(1 for m in b if roles[m] == 'P')
             term = term * S(sum(harmonics[m] for m in b), nP, len(b) - nP)
         total = total + coef * term
-    return total
+        if count:
+            scale = scale + np.abs(coef * term)
+    return tuple_count(total, scale) if count else total
 
 
 _SYM_TYPES = {}
@@ -103,13 +121,15 @@ def symmetric_distinct_sum(S, h, m):
     prod w_i exp(i h (phi_1 + .. + phi_m - phi_{m+1} - .. - phi_2m)): the
     numerator of <2m>_{h..h,-h..-h} (h = 0: the weighted 2m-tuple count).
     Exact for any particle weights; S(k, 0, p) = sum w^p e^{i k phi}."""
-    total = 0.0
+    total, scale = 0.0, 0.0
     for key, coef in _symmetric_types(m).items():
         term = coef
         for a, b in key:
             term = term * S((a - b) * h, 0, a + b)
         total = total + term
-    return total
+        if h == 0:
+            scale = scale + np.abs(term)
+    return tuple_count(total, scale) if h == 0 else total
 
 
 def reference_cumulant_arrays(S, n_harm, order):

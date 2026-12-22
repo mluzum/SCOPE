@@ -41,7 +41,7 @@ from math import factorial
 
 import numpy as np
 
-from analysis.correlators import _PARTITIONS, cell_sum
+from analysis.correlators import _PARTITIONS, cell_sum, tuple_count
 
 
 class CellSums:
@@ -105,7 +105,7 @@ class CellSums:
 def distinct(S, members):
     """Sum over distinct particles of prod_m a_{W_m} e^{i h_m phi} pT^{k_m};
     members: (window, h, k) tuples (up to 4)."""
-    total = 0.0
+    total, scale, count = 0.0, 0.0, not any(h or k for _, h, k in members)
     for part in _PARTITIONS[len(members)]:
         coef, term = 1, 1.0
         for b in part:
@@ -113,7 +113,9 @@ def distinct(S, members):
             term = term * S(sum(members[m][1] for m in b), [members[m][0] for m in b],
                             sum(members[m][2] for m in b))
         total = total + coef * term
-    return total
+        if count:
+            scale = scale + np.abs(coef * term)
+    return tuple_count(total, scale) if count else total
 
 
 def _multinomial(alpha):
@@ -142,22 +144,27 @@ def distinct_gf(S, types):
         h = sum(at * types[t][1] for t, at in enumerate(a))
         wins = [types[t][0] for t, at in enumerate(a) for _ in range(at)]
         L[a] = ((-1) ** (k + 1) / k) * _multinomial(a) * S(h, wins)
-    E = {zero: 1.0}
+    count = not any(h for _, h, _ in types)
+    E, A = {zero: 1.0}, {zero: 1.0}               # A: the same recursion on absolute values
     for a in sorted(grid, key=sum):
         if a == zero:
             continue
         t = next(i for i, x in enumerate(a) if x > 0)
-        acc = 0.0
+        acc, size = 0.0, 0.0
         for b in itertools.product(*[range(x + 1) for x in a]):
             if b[t] == 0:
                 continue
             rest = tuple(x - y for x, y in zip(a, b))
             acc = acc + b[t] * L[b] * E[rest]
+            if count:
+                size = size + b[t] * np.abs(L[b]) * A[rest]
         E[a] = acc / a[t]
+        if count:
+            A[a] = size / a[t]
     norm = 1
     for c in dmax:
         norm *= factorial(c)
-    return E[dmax] * norm
+    return (tuple_count(E[dmax], A[dmax]) if count else E[dmax]) * norm
 
 
 COV_WINDOWS = {'standard': (('full',), ('full',), ('full',)),
