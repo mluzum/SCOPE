@@ -15,6 +15,10 @@ Checks:
     a fit grid (fit_pT_bins) equal the input;
   - bins without pairs (beyond the container's pT range) give NaN and leave
     the rest of the fit unchanged;
+  - a bin with at most one particle per event (pT > 5 GeV in a hydro
+    event), 2D with weights 1/nsamples and 3D: it has no pairs of its own,
+    so the other bins equal the fit without it, and its v1 comes from its
+    pairs with them (rounding residue of the self-pair removal is no pair);
   - records without a sign convention, or of another fit, are refused.
 Run: python3 tests/test_toy_mc_v1_even.py
 """
@@ -25,10 +29,13 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-from analysis.dispatcher import resolve  # noqa: E402
+from analysis.dispatcher import extract_measurement_params, resolve  # noqa: E402
 from analysis.toy_mc import (  # noqa: E402
     ToyGenConfig, generate_events, make_qvector_data, make_qgrid_data, evaluate, vn_of_pt,
 )
+from analysis.correlators import Container2D  # noqa: E402
+from analysis.observables_2d import _make_jacobian_list  # noqa: E402
+from analysis.pipeline_dispatch import PIPELINE_DISPATCH  # noqa: E402
 from analysis.v1_even import v1_from_matrix  # noqa: E402
 
 A, P0 = 0.06, 0.8                      # v1(pT) = A (pT/P0 - 1)
@@ -50,6 +57,7 @@ def _fx():
                            pt_min=0.2, pt_max=3.0, flow={1: dict(kind='crossing', value=A, pt0=P0),
                                                          2: dict(kind='const', value=0.06)})
         events, truth = generate_events(cfg)
+        _CACHE['truth'] = truth
         _CACHE['fx'] = (events, {'2d': make_qvector_data(events, truth, n_pt=28, n_harm=4),
                                  '3d': make_qgrid_data(events, truth, n_eta=30, n_pt=28, n_harm=4, eta_half=1.5)})
     return _CACHE['fx']
@@ -129,6 +137,50 @@ def test_empty_bins():
     check('empty high-pT bins: NaN there, the rest unchanged',
           np.all(np.isnan(v_out[-2:])) and np.allclose(v_out[:-2], v_in, rtol=1e-12),
           f'{np.round(v_out, 4)}')
+
+
+def test_single_particle_bin():
+    """At most one particle per event above 2.2 GeV: no pairs of its own."""
+    events = _fx()[0]
+    gen = _CACHE['truth']
+    thin = []
+    for e in events:
+        keep = np.ones(len(e['pt']), bool)
+        keep[np.flatnonzero(e['pt'] >= BINS[-1][0])[1:]] = False
+        thin.append({k: x[keep] if np.shape(x)[:1] == keep.shape else x for k, x in e.items()})
+    qv = make_qvector_data(thin, gen, n_pt=28, n_harm=4)
+    qv.nsamples = np.random.default_rng(5).integers(80, 400, len(thin)).astype(float)
+    grid = make_qgrid_data(thin, gen, n_eta=30, n_pt=28, n_harm=4, eta_half=1.5)
+    t = truth(BINS)
+    hi = len(BINS) - 1
+    for kind, kw, gap in (('2d', {'qv': qv}, None), ('3d', {'grid': grid}, None), ('3d', {'grid': grid}, 0.7)):
+        entry = PIPELINE_DISPATCH['v1_even_factorization']
+        params = extract_measurement_params(rec(gap=gap))
+        d = entry[f'prepare_data_{kind}'](qv if kind == '2d' else grid, params)
+        check(f'{kind} gap={gap}: no pair sums left in the bin',
+              not d['N'][:, hi, hi].any() and not d['D'][:, hi, hi].any() and (d['D'][:, 0, hi] > 0).any())
+        v, e = evaluate(rec(gap=gap), cent_method='simple', with_jackknife=True, **kw)
+        ref, _ = evaluate(rec(BINS[:-1], gap=gap), cent_method='simple', with_jackknife=False, **kw)
+        check(f'{kind} gap={gap}: the other bins as without that bin', np.allclose(v[:-1], ref, rtol=1e-10),
+              f'{np.round(v, 4)} vs {np.round(ref, 4)}')
+        check(f'{kind} gap={gap}: its v1 from its pairs with the other bins = input within errors',
+              0 < e[-1] < 0.06 and abs(v[-1] - t[-1]) < 4 * e[-1], f'{v[-1]:.4f} +- {e[-1]:.4f} vs {t[-1]:.4f}')
+        if kind == '3d':
+            continue
+        # the class weights that made V ~ 1e8 (a Pb+Pb row, 2.76 TeV): events
+        # with a positive residue in N only at full weight, those with one in D
+        # in the Poisson tail of the class
+        jac = _make_jacobian_list(qv.pt_centers, qv.masses, ETA['min'], ETA['max'])
+        s = {'idx': list(range(qv.Qn.shape[1])), 'jac': jac,
+             'pt': tuple(int(x) for x in np.searchsorted(qv.pt_centers, BINS[hi]))}
+        c = Container2D(qv, s, s)
+        res_n, res_d = np.abs(c(1, 1, 0)) ** 2 - c(0, 1, 1).real, c(0, 1, 0).real ** 2 - c(0, 1, 1).real
+        w = np.where(res_d > 0, 1e-8, np.where((res_d == 0) & (res_n > 0), 1.0, 0.0))
+        got = entry['core_fn'](d, w)
+        d5 = entry['prepare_data_2d'](qv, extract_measurement_params(rec(BINS[:-1])))
+        check('2d, a class whose residues do not cancel: the other bins as without that bin',
+              (res_d > 0).any() and w.max() == 1 and np.allclose(got[:-1], entry['core_fn'](d5, w), rtol=1e-10)
+              and abs(got[-1]) < 1, f'{np.round(got, 4)}')
 
 
 def test_dispatch():

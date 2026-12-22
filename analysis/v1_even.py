@@ -30,10 +30,31 @@ the numbers of pairs W behind each element:
     pT, where the experiments define it), or the record tabulates |v1|.
 A non-positive leading eigenvalue (no dipole correlation resolved), a
 zero sign-window value, or a fit that does not converge gives NaN.  Grid
-bins without pairs (beyond the container's pT range) leave the fit; their
-targets are NaN.
+bins without pairs of their own leave the fit.  A target there is still
+projected on the factor from its pairs with the grid's other bins (at most
+one particle per event at high pT); without any (beyond the container's pT
+range) it is NaN.
+
+An event with one particle in a bin has no pair there, but the difference
+m^2 - sum w^2 leaves a rounding residue (weights 1/nsamples and the
+Jacobian).  Averaged over a class without a single true pair in the bin,
+residue over residue is a number of any size: drop_rounding sets it to
+zero.
 """
 import numpy as np
+
+
+PAIR_RTOL = 1e-9
+
+
+def drop_rounding(num, den, product):
+    """Pair sums after the removal of self-pairs, zero (both num and den)
+    where the pair weight den is only the rounding residue of the
+    subtraction: |den| <= PAIR_RTOL x product, the weight before it.  Two or
+    more particles leave a share of order one (n equal weights: 1 - 1/n), one
+    particle a residue of ~1e-16."""
+    none = np.abs(den) <= PAIR_RTOL * np.abs(product)
+    return np.where(none, 0.0, num), np.where(none, 0.0, den)
 
 
 def class_pairs(D, w):

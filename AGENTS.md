@@ -145,8 +145,15 @@ Fields that change dispatch:
   (`v1_even_factorization`, analysis/v1_even.py: pair-weighted rank-1 fit
   on `fit_pT_bins`, default the record's bins, other bins projected on
   it).  The sign is open: `sign_convention` {pT window, sign}, or
-  `absolute: true` for a tabulated |v1|.  vs centrality or pT, 2D and 3D;
-  tests/test_toy_mc_v1_even.py.  Otherwise refused: the even-harmonic
+  `absolute: true` for a tabulated |v1|.  vs centrality or pT, 2D and 3D.
+  A bin in which no event holds two particles (pT > 5 GeV in a hydro event)
+  has no pairs of its own, only the rounding residue of m^2 - sum w^2:
+  `v1_even.drop_rounding` zeroes it, the bin leaves the fit and its v1 comes
+  from its pairs with the other bins.  Until December 2026 residue over
+  residue (~1e8) entered the fit and could take a whole class with it (row
+  1 of the Pb-Pb EoS + structure campaign, 2.76 TeV: three classes of six
+  at v1 = 0 but for one bin at -1e4); classes without such a bin are
+  unchanged.  tests/test_toy_mc_v1_even.py.  Otherwise refused: the even-harmonic
   machinery would return ~0.
 - Flow relative to a lower-order plane (`method: event_plane` with
   `flow_reference.harmonic` m != harmonic n, m dividing n; key

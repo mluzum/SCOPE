@@ -3682,6 +3682,7 @@ def prepare_v1_even_2d(qv, params):
     the Jacobian weights.  The eta gap only removes such pairs here, since
     the correlation is flat in rapidity."""
     from analysis.correlators import Container2D
+    from analysis.v1_even import drop_rounding
     lay = _v1_even_layout(params)
     pid = _poi_species(params)
     if is_charged(pid.get('species')):
@@ -3706,8 +3707,9 @@ def prepare_v1_even_2d(qv, params):
     for k in range(K):
         for l in range(k, K):
             shared = Container2D(qv, sets[k], sets[l])(0, 1, 1).real
-            N[:, k, l] = N[:, l, k] = np.real(q[k] * np.conj(q[l])) - shared
-            D[:, k, l] = D[:, l, k] = m[k] * m[l] - shared
+            n_kl, d_kl = drop_rounding(np.real(q[k] * np.conj(q[l])) - shared, m[k] * m[l] - shared, m[k] * m[l])
+            N[:, k, l] = N[:, l, k] = n_kl
+            D[:, k, l] = D[:, l, k] = d_kl
     return {'N': N, 'D': D, 'layout': lay}
 
 
@@ -3716,6 +3718,7 @@ def prepare_v1_even_3d(container, params):
     of cells i, j weighted by the fraction of their particle pairs beyond
     eta_gap (QGridData.pair_gap_fractions); pairs of a particle with itself
     removed.  Receives the unselected container (selects_species)."""
+    from analysis.v1_even import drop_rounding
     lay = _v1_even_layout(params)
     grid = _unit_weights(container.select(_poi_species(params)))
     if getattr(grid, 'rapidity_binned', False) or getattr(grid, 'pt_integrated', False):
@@ -3742,7 +3745,7 @@ def prepare_v1_even_3d(container, params):
             d_kl = np.einsum('ei,ei->e', m[k], Gm[l])
             # a particle in both bins is not its own pair (same cell: weight G_ii)
             shared = _row_sums(grid, W[k] * W[l])[..., 0].real @ gd
-            n_kl, d_kl = n_kl - shared, d_kl - shared
+            n_kl, d_kl = drop_rounding(n_kl - shared, d_kl - shared, d_kl)
             N[:, k, l] = N[:, l, k] = n_kl
             D[:, k, l] = D[:, l, k] = d_kl
     return {'N': N, 'D': D, 'layout': lay}
