@@ -171,9 +171,12 @@ def side_normalized(full, rep, w):
     """A side's spectrum over its pT-integrated yield, in the full sample and
     in every jackknife replicate (each replicate by its own integral): full
     (n_bins,), rep (n_bins, n_blocks) -> the same shapes."""
-    full, rep = np.asarray(full, float), np.asarray(rep, float)
+    full, rep, w = np.asarray(full, float), np.asarray(rep, float), np.asarray(w, float)
+    # only the bins of the integral: one outside it may be undefined (NaN
+    # beyond the model's pT range), and 0 x NaN is NaN
+    use = w != 0
     with np.errstate(divide='ignore', invalid='ignore'):
-        return full / (w @ full), rep / (w @ rep)[None, :]
+        return full / (w[use] @ full[use]), rep / (w[use] @ rep[use])[None, :]
 
 
 def at_ratio_classes(doc, ratio, classes=None):

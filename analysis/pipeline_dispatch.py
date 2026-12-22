@@ -1368,11 +1368,25 @@ def _shape_mass(params):
     return float(masses[0]) if len(set(masses)) == 1 else 0.13957
 
 
+def _outside_pt_range(container, bins):
+    """Per bin, whether it lies wholly outside the container's pT range: the
+    container holds no particles there whatever the model does (a tuple: not
+    per event).  A bin inside the range without particles is not outside."""
+    edges = getattr(container, 'pt_bin_edges', None)
+    if edges is None:
+        edges = getattr(container, 'pt_edges', None)
+    if edges is None or len(edges) < 2:
+        return (False,) * len(bins)
+    lo_c, hi_c = float(edges[0]), float(edges[-1])
+    return tuple(bool(lo >= hi_c - 1e-9 or hi <= lo_c + 1e-9) for lo, hi in bins)
+
+
 def _spectrum_form(prepare):
     """Tag the prepared data with the record's spectrum form."""
     def wrapped(container, params):
         d = prepare(container, params)
         if isinstance(d, dict):
+            d['outside'] = _outside_pt_range(container, _extract_2d_pT_bins(params))
             d['_spectrum_form'] = SPECTRUM_FORMS.get(params.get('value_type') or 'invariant_yield', 'invariant')
             d['shape_mass'] = _shape_mass(params)
             # the Jacobian of a spectrum per unit eta (none for a rapidity window)
@@ -1390,7 +1404,9 @@ def _wrap_spectra(data, w):
     by the class-averaged log-linear shape of the invariant yield
     (analysis.spectra_shape), not uniformly: every cell keeps its count,
     bins of whole cells are unchanged (until November 2026 a bin inside a
-    cell repeated the cell average)."""
+    cell repeated the cell average).  A bin outside the container's pT range
+    is NaN, not computed (until December 2026: 0 with zero error); a bin
+    inside it without particles stays 0."""
     if data.get('Q0_pt') is None:
         return np.array([])
     sub = data.get('subcell')
@@ -1410,7 +1426,8 @@ def _wrap_spectra(data, w):
         # d2N/(dpT dy) = 2 pi pT_c x the invariant yield of the bin
         # (exactly: the counts over the bin width and the window).
         out = out * 2.0 * np.pi * data['pt_centers']
-    return out
+    outside = data.get('outside') or ()
+    return np.where(outside, np.nan, out) if any(outside) else out
 
 
 # ── Mean-pT prepare + wrapper ───────────────────────────────────────────────

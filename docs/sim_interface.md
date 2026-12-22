@@ -208,6 +208,8 @@ The adapter imports numpy and its own readers, never this repository.
   v_n{4}, v_n{6}, v_n{8} drop the self-correlation terms that need Q_2n,
   Q_3n, Q_4n (of relative order 1/M_eff, with a printed note); SC(m,n)
   needing Q_{m+n} is skipped.
+  Spectra bins wholly outside the container's pT range give NaN; a bin
+  inside it without particles gives 0.
 
 Anything else goes under `meta`; `meta['event_ids']` (one id per event, in
 container order) makes the jackknife blocks follow the event ids (block b:

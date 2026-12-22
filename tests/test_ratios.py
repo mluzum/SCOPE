@@ -135,6 +135,20 @@ def test_unit():
     check("refused: ratio bins outside the side's acceptance", ok)
 
 
+def test_side_normalized_undefined():
+    """A bin outside the integral may be undefined (a spectrum beyond the
+    model's pT range): the shape elsewhere is unchanged."""
+    from analysis.ratios import side_normalized
+    full, w = np.array([4.0, 2.0, 1.0, np.nan]), np.array([0.5, 1.0, 0.0, 0.0])
+    rep = np.outer(full, [1.0, 1.1, 0.9])
+    nf, nr = side_normalized(full, rep, w)
+    check("undefined bin outside the normalization range: only that bin is NaN",
+          np.allclose(nf[:3], full[:3] / 4.0) and np.isnan(nf[3])
+          and np.allclose(nr[:3], (full[:3] / 4.0)[:, None]) and np.all(np.isnan(nr[3])))
+    nf, _ = side_normalized(full, rep, np.array([0.5, 1.0, 0.0, 1.0]))
+    check("undefined bin inside it: no normalization, all NaN", np.all(np.isnan(nf)))
+
+
 def test_pipeline():
     import h5py
     import test_sim_package as tsp
@@ -477,6 +491,7 @@ def test_within_system():
 
 if __name__ == "__main__":
     test_unit()
+    test_side_normalized_undefined()
     test_pipeline()
     test_within_system()
     failed = [n for n, ok in results if not ok]

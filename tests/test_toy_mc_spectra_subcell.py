@@ -13,6 +13,9 @@ its count; bins of whole cells unchanged).  Checks:
     pipeline agrees with the particle-level spectrum far better than the
     flat share did (3D: within 3%, from up to 30%; 2D within 6%, limited by
     its lowest cell), and bins of whole cells are unchanged.
+  - bins outside the container's pT range are NaN (value and error), on 2D
+    and 3D and in both spectrum forms, the other bins unchanged; a bin inside
+    the range without particles stays 0, one across the upper edge finite.
 Run: python3 tests/test_toy_mc_spectra_subcell.py
 """
 import copy
@@ -139,8 +142,30 @@ def test_toy():
         check(f'{kind} bins of whole cells unchanged', np.allclose(a_new, a_old, rtol=1e-12))
 
 
+def test_outside_range():
+    fx()
+    inside = [[0.2, 0.4], [0.4, 0.9], [2.4, 2.6], [2.6, 2.8], [2.8, 3.2]]
+    beyond = [[3.0, 3.5], [3.5, 5.0], [20.0, 30.0]]           # the containers end at 3.0 GeV
+    for kind in ('3d', '2d'):
+        c = copy.deepcopy(_CACHE[kind])
+        pt_axis = 2 if kind == '3d' else 3
+        empty = [slice(None)] * c.Qn.ndim
+        empty[pt_axis] = 13                                    # no particles in the 2.6-2.8 cell
+        c.Qn[tuple(empty)] = 0.0
+        kw = {'grid': c} if kind == '3d' else {'qv': c}
+        for form in ('invariant_yield', 'dN_dpT_dy'):
+            def ev(bins):
+                return evaluate(dict(rec(bins), value_type=form), cent_method='simple', with_jackknife=True, **kw)
+            (v, e), (v0, e0) = ev(inside + beyond), ev(inside)
+            n = len(inside)
+            check(f'{kind} {form}: bins beyond the pT range NaN, value and error',
+                  np.all(np.isnan(v[n:])) and np.all(np.isnan(e[n:])), f'{v[n:]} {e[n:]}')
+            check(f'{kind} {form}: the bins inside unchanged; an empty one 0, one across the edge finite',
+                  np.allclose(v[:n], v0, rtol=1e-12) and np.allclose(e[:n], e0, rtol=1e-9) and v[3] == 0 and v[4] > 0, f'{v[:n]}')
+
+
 if __name__ == '__main__':
-    for t in (test_shares, test_toy):
+    for t in (test_shares, test_toy, test_outside_range):
         print(t.__name__)
         t()
     print(f'\n{sum(results)}/{len(results)} passed')

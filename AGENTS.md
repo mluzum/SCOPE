@@ -917,6 +917,13 @@ near c_4 = 0, ratios) the correction is unstable (zr96c2 dp0001, v2{4}
   cells are unchanged.  Until November 2026 the share was flat in pT^2 (3D)
   or pT (2D), and three ATLAS bins inside one 0.2 GeV cell gave sim/data
   0.82, 1.01, 1.39; tests/test_toy_mc_spectra_subcell.py.
+  A bin wholly outside the container's pT range is NaN (undefined, so
+  `observable_selection` rejects it); one inside the range without particles
+  stays 0, one across the edge keeps the part inside.  Until December 2026
+  bins above the range gave 0 with zero error (2605 points, up to 300 GeV, in
+  a Pb+Pb row on a 10 GeV grid), which the selection read as exact.
+  `ratios.side_normalized` sums only the bins of its integral, since the
+  others may be NaN.
   `acceptance()` snaps to whole cells; it is fine for ratios like v_n but
   not for yields, which use the fractional overlap too (dN/deta windows
   off the grid, e.g. shifted p+Pb windows).  A rapidity window (dN/dy,
