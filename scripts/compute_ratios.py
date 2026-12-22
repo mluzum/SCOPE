@@ -71,8 +71,9 @@ sys.path.insert(0, str(ROOT))
 
 from analysis.dispatcher import (axis_bins, extract_measurement_params, iter_records,  # noqa: E402
                                  load_experimental, record_roots)
+from analysis.jackknife import with_empty_errors  # noqa: E402
 from analysis.ratios import (bin_label, collection_base, denominator_key, differential_var,  # noqa: E402
-                             joint_jackknife, label_key, normalization_weights, resolve_link,
+                             empty_ratio_errors, joint_jackknife, label_key, normalization_weights, resolve_link,
                              side_classes, side_normalized, side_record)
 
 
@@ -131,7 +132,8 @@ def run_side(side, a, entries, work, extra):
 
 
 def read_side(path):
-    """{(record_file, doc_index): [(label key, full, replicates column, value)]} and provenance."""
+    """{(record_file, doc_index): [(label key, full, replicates column, value, empty-point error)]}
+    and provenance."""
     by_rec, prov = {}, {}
     with h5py.File(path, "r") as f:
         prov = {k: (v.decode() if isinstance(v, bytes) else v) for k, v in f.attrs.items()
@@ -144,12 +146,13 @@ def read_side(path):
             labels = [x.decode() if isinstance(x, bytes) else str(x) for x in g["labels"][:]]
             recs = g["label_record"][:]
             full, rep, vals = g["jk_full"][:], g["jk_replicates"][:], g["values"][:]
+            empty = g["empty_error"][:] if "empty_error" in g else np.zeros(len(full))
             for i, (lab, k) in enumerate(zip(labels, recs)):
                 eg = g.get(f"exp_{k}")
                 if eg is None:
                     continue
                 key = (str(eg.attrs.get("record_file", "")), int(eg.attrs.get("doc_index", -1)))
-                by_rec.setdefault(key, []).append((label_key(lab), full[i], rep[:, i], vals[i]))
+                by_rec.setdefault(key, []).append((label_key(lab), full[i], rep[:, i], vals[i], empty[i]))
     return by_rec, prov
 
 
@@ -181,7 +184,7 @@ def experimental(ratio, var=None):
 
 
 def normalized(side, w):
-    """{label key: (full, replicates, value)} of a spectrum side over its
+    """{label key: (full, replicates, value, empty-point error)} of a spectrum side over its
     pT-integrated yield (weights w, one per pT bin), per centrality class:
     the full sample and each replicate by their own integral.  The side's
     labels of one class run over its bins in order."""
@@ -195,8 +198,9 @@ def normalized(side, w):
         full = np.array([side[k][0] for k in keys])
         rep = np.array([side[k][1] for k in keys])            # (n_bins, n_blocks)
         nf, nr = side_normalized(full, rep, w)
+        total = float(np.asarray(w)[np.asarray(w) != 0] @ full[np.asarray(w) != 0])
         for j, k in enumerate(keys):
-            out[k] = (nf[j], nr[j], nf[j])
+            out[k] = (nf[j], nr[j], nf[j], side[k][3] / total if total > 0 else np.nan)
     return out
 
 
@@ -299,9 +303,10 @@ def main():
               f"block k, which is right only for independent samples")
 
     labels, rec_idx, nf, nr, df, dr, nv, dv, ev, ee = [], [], [], [], [], [], [], [], [], []
+    n_empty, d_empty = [], []
     for i, (f, r, sides, var, weights) in enumerate(ratios):
-        n_side = {k: (fu, rep, v) for k, fu, rep, v in num.get(sides["num"], [])}
-        d_side = {k: (fu, rep, v) for k, fu, rep, v in den.get(sides["den"], [])}
+        n_side = {k: x for k, *x in num.get(sides["num"], [])}
+        d_side = {k: x for k, *x in den.get(sides["den"], [])}
         if weights:
             n_side = {**n_side, **normalized(n_side, weights["num"])}
             d_side = {**d_side, **normalized(d_side, weights["den"])}
@@ -316,6 +321,7 @@ def main():
             rec_idx.append(i)
             nf.append(n_side[k][0]); nr.append(n_side[k][1]); nv.append(n_side[k][2])
             df.append(d_side[dk][0]); dr.append(d_side[dk][1]); dv.append(d_side[dk][2])
+            n_empty.append(n_side[k][3]); d_empty.append(d_side[dk][3])
             x = exp.get(exp_key(k, bool(var)), (np.nan, np.nan))
             ev.append(x[0]); ee.append(x[1])
     # a ratio record's scale (ALICE Lambda/K0S = (Lambda + Lambdabar) / (2 K0S): 0.5); a
@@ -324,6 +330,11 @@ def main():
     mean = np.array([ratios[i][1].get("ratio_type") == "system_combination" for i in rec_idx], bool)
     corr, err, cov = joint_jackknife(np.array(nf) * sc, np.array(nr).T * sc, np.array(df), np.array(dr).T,
                                      mean=mean)
+    # empty spectra points: a numerator's error over the denominator, nothing over an empty one
+    e_empty, undefined = empty_ratio_errors(np.array(nf) * sc, df, np.array(n_empty) * np.abs(sc), d_empty, mean=mean)
+    err, cov = with_empty_errors(err, cov, e_empty)
+    corr, err = np.where(undefined, np.nan, corr), np.where(undefined, np.nan, err)
+    cov[undefined], cov[:, undefined] = np.nan, np.nan
     # a ratio record's offset (ATLAS's Delta pT / <[pT]>: the ratio minus 1);
     # errors and covariance unchanged
     corr = corr + np.array([float(ratios[i][1].get("offset") or 0.0) for i in rec_idx])

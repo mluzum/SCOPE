@@ -259,6 +259,21 @@ def label_key(label):
     return str(label).split(' [')[0].strip()
 
 
+def empty_ratio_errors(num, den, num_empty, den_empty, mean=None):
+    """(errors, undefined) of ratios with an empty side (run_pipeline's
+    empty_error, 0 for points with particles), which the replicates do not
+    show: an empty numerator over a denominator with particles is 0 (or
+    nearly) with the error e_n / |d|; a ratio over an empty denominator is
+    undefined.  mean: rows that are the mean of the sides (0.5 e of each)."""
+    n, d = np.asarray(num, float), np.asarray(den, float)
+    en, ed = np.asarray(num_empty, float), np.asarray(den_empty, float)
+    m = np.zeros(n.shape, bool) if mean is None else np.asarray(mean, bool)
+    undefined = ~m & (ed > 0)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        e = np.where(m, 0.5 * np.hypot(en, ed), np.where(en > 0, en / np.abs(d), 0.0))
+    return np.where(undefined | ~np.isfinite(e), 0.0, e), undefined
+
+
 def joint_jackknife(num_full, num_rep, den_full, den_rep, mean=None):
     """Ratio of the full-sample estimates, errors and covariance from paired
     delete-one-block replicates (no bias correction, as in run_pipeline).

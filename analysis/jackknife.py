@@ -1,13 +1,28 @@
 import numpy as np
 
 
-def covariance_from_replicates(replicates):
+def covariance_from_replicates(replicates, empty_error=None):
     """The delete-one-block jackknife covariance, (B-1)/B sum_b (r_b - rbar)(r_b - rbar)^T,
-    from (n_blocks, n_obs) replicates (run_pipeline jk_replicates): exactly
-    the `covariance` run_pipeline writes with --covariance full (rank <= B-1)."""
+    from (n_blocks, n_obs) replicates (run_pipeline jk_replicates; rank <=
+    B-1), plus the variance of the empty points on its diagonal (run_pipeline
+    empty_error, which no replicate can show: with_empty_errors): exactly
+    the `covariance` run_pipeline writes with --covariance full."""
     r = np.asarray(replicates, dtype=float)
     d = r - r.mean(axis=0)
-    return (r.shape[0] - 1) / r.shape[0] * d.T @ d
+    cov = (r.shape[0] - 1) / r.shape[0] * d.T @ d
+    return cov if empty_error is None else with_empty_errors(None, cov, empty_error)[1]
+
+
+def with_empty_errors(errors, cov, empty_error):
+    """(errors, covariance) with the errors of the empty points (0 elsewhere)
+    added in quadrature, independent from point to point; either may be None."""
+    e2 = np.asarray(empty_error, dtype=float) ** 2
+    if errors is not None:
+        errors = np.where(e2 > 0, np.sqrt(np.asarray(errors, dtype=float) ** 2 + e2), errors)
+    if cov is not None:
+        cov = np.array(cov, dtype=float)
+        cov[np.diag_indices(len(e2))] += e2
+    return errors, cov
 
 
 def jackknife_blocks(n_events, n_blocks, event_ids=None):

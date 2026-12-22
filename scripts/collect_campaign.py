@@ -9,6 +9,8 @@ Reads every ``*.h5`` written by run_campaign.py (or run_pipeline.py) in
 - ``values``, ``errors``: (n_runs, n_obs), NaN where a run lacks an observable
   (full-sample estimates); ``jk_bias``: the jackknife bias estimates, a
   diagnostic (NaN for runs written before they were stored);
+  ``empty_error``: the part of ``errors`` from empty spectra points (the
+  yield of one particle; 0 elsewhere), which the replicates do not show;
 - with ``--replicates``: ``replicates`` (n_runs, n_blocks, n_obs), each run's
   delete-one-block jackknife replicates (runs made with
   ``--save-jackknife-replicates``), attrs ``jk_block_rule`` and
@@ -86,6 +88,7 @@ def read_run(path: Path) -> dict:
                 "values": G["values"][:],
                 "errors": G["errors"][:],
                 "jk_bias": G["jk_bias"][:] if "jk_bias" in G else np.full(n, np.nan),
+                "empty_error": G["empty_error"][:] if "empty_error" in G else np.zeros(n),
                 "replicates": G["jk_replicates"][:] if "jk_replicates" in G else None,
                 "jk_block_rule": rule.decode() if isinstance(rule, bytes) else str(rule),
                 "exp_values": G["exp_values"][:] if "exp_values" in G else np.full(n, np.nan),
@@ -153,6 +156,7 @@ def main():
     vals = np.full((n_runs, n_obs), np.nan)
     errs = np.full((n_runs, n_obs), np.nan)
     bias = np.full((n_runs, n_obs), np.nan)
+    empty = np.zeros((n_runs, n_obs))
     reps, rules = None, set()
     if a.replicates:
         shapes = {d["replicates"].shape[0] if d["replicates"] is not None else None
@@ -168,6 +172,7 @@ def main():
             vals[i, cols] = d["values"]
             errs[i, cols] = d["errors"]
             bias[i, cols] = d["jk_bias"]
+            empty[i, cols] = d["empty_error"]
             if reps is not None:
                 reps[i][:, cols] = d["replicates"]
 
@@ -200,6 +205,7 @@ def main():
         f.create_dataset("values", data=vals)
         f.create_dataset("errors", data=errs)
         f.create_dataset("jk_bias", data=bias)
+        f.create_dataset("empty_error", data=empty)
         if reps is not None:
             f.create_dataset("replicates", data=reps)
             f.attrs["jk_block_rule"] = rules.pop()

@@ -32,7 +32,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from analysis.jackknife import jackknife_blocks, mask_data
+from analysis.jackknife import jackknife_blocks, mask_data, with_empty_errors
 from analysis.dispatcher import (
     DISPATCH_TABLE, resolve, extract_measurement_params, load_experimental,
     iter_records, record_roots
@@ -546,7 +546,8 @@ def main():
                         help="full: store the n_obs x n_obs jackknife covariance per group (default); "
                              "replicates: store the delete-one-block replicates instead (implies "
                              "--save-jackknife-replicates; rank <= n_blocks - 1, so they give the "
-                             "covariance exactly: analysis.jackknife.covariance_from_replicates). "
+                             "covariance exactly: analysis.jackknife.covariance_from_replicates, with the "
+                             "empty points' empty_error). "
                              "6788 observables: 370 MB per run for the full matrix, 1 MB of replicates.")
     parser.add_argument("--save-jackknife-replicates", action="store_true",
                         help="Also store the full-sample estimates (jk_full) and "
@@ -1538,6 +1539,22 @@ def main():
                     return np.array(obs)
                 return fn
 
+            def empty_errors(dd_list):
+                """The error of the empty points (spectra bins in which a class
+                holds no particle), 0 for the others: aligned with
+                build_combined_fn's values, on the full sample."""
+                out = []
+                for qd in dd_list:
+                    n_bins = qd.get('n_bins', 1)
+                    entry = get_pipeline_entry(qd['dispatch_key']) or {}
+                    err_fn = entry.get('empty_error_fn') if qd.get('core_fn') is None else None
+                    W = qd['cent'][0].weights(qd['cent'][1]) if err_fn else None
+                    for ic in qd['cent_inc']:
+                        e = (np.zeros(n_bins) if err_fn is None else np.atleast_1d(
+                            err_fn(qd['data_dict'], class_weights(W, ic, qd.get('combine_groups')))))
+                        out.append(e if len(e) == n_bins else np.zeros(n_bins))
+                return np.concatenate(out) if out else np.zeros(0)
+
             compute_fn = build_combined_fn(dispatch_data_list)
             n_obs = len(compute_fn(np.ones(n_events, dtype=bool)))
             print(f"\n  Total observables in group: {n_obs}")
@@ -1559,6 +1576,14 @@ def main():
             jk_rule = 'event_id' if group_event_ids is not None else 'contiguous'
             jk_full, jk_rep = run_block_jackknife.last
             jk_bias = run_block_jackknife.bias
+            # empty points have the value 0 in every replicate: their error, the
+            # yield of one particle, comes on top of the jackknife's
+            empty_err = empty_errors(dispatch_data_list)
+            if len(empty_err) != len(corr):
+                raise RuntimeError(f"{len(empty_err)} empty-point errors for {len(corr)} values")
+            errors, cov = with_empty_errors(errors, cov, empty_err)
+            if empty_err.any():
+                print(f"  {int((empty_err > 0).sum())} empty spectra points: error of one particle")
             # values are the full-sample estimates; a jackknife bias estimate
             # beyond the error marks a non-linear estimator near a
             # singularity (v_n{4} = (-c_4)^(1/4) at low statistics)
@@ -1639,7 +1664,10 @@ def main():
                 grp.create_dataset('covariance', data=cov)
             else:
                 grp.attrs['covariance'] = ('not stored: analysis.jackknife.covariance_from_replicates'
-                                           '(jk_replicates)')
+                                           '(jk_replicates, empty_error)')
+            # the part of `errors` that no replicate shows (already included in
+            # errors and covariance): the empty points', 0 elsewhere
+            grp.create_dataset('empty_error', data=empty_err)
             # the jackknife bias estimate (diagnostic: values are the
             # full-sample estimates) and the rule that defined the blocks
             grp.create_dataset('jk_bias', data=jk_bias)

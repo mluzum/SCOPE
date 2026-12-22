@@ -209,7 +209,7 @@ The adapter imports numpy and its own readers, never this repository.
   Q_3n, Q_4n (of relative order 1/M_eff, with a printed note); SC(m,n)
   needing Q_{m+n} is skipped.
   Spectra bins wholly outside the container's pT range give NaN; a bin
-  inside it without particles gives 0.
+  inside it without particles gives 0 with the error of one particle.
 
 Anything else goes under `meta`; `meta['event_ids']` (one id per event, in
 container order) makes the jackknife blocks follow the event ids (block b:
@@ -259,6 +259,10 @@ adapter module/file/version/commit, analysis commit), `variant` and
 record (`exp_<k>`), and the same points aligned with the labels
 (`exp_values`, `exp_errors`, `label_record`; NaN where a record's points
 cannot be matched one-to-one).
+`empty_error` is the part of `errors` (and of the covariance's diagonal)
+that the jackknife replicates cannot show: a spectra point in which the
+class holds no particle is 0 in every replicate, and has the yield of one
+particle as its error; 0 for all other points.
 
 A whole campaign, then one table for emulation:
 

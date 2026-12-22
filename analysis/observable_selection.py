@@ -38,7 +38,8 @@ def quality(values, errors, exp_values, exp_errors):
     with np.errstate(divide='ignore', invalid='ignore'):
         rel = np.where(finite, np.abs(errors / values), np.nan)
         ratio = np.where(finite, errors / exp_errors[None, :], np.nan)
-    rel[~np.isfinite(rel)] = np.nan
+    # a value 0 with an error (an empty spectra point) is infinitely noisy,
+    # not missing; 0 +- 0 tells nothing
     ratio[~np.isfinite(ratio)] = np.nan
 
     def median(a):

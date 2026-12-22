@@ -919,11 +919,26 @@ near c_4 = 0, ratios) the correction is unstable (zr96c2 dp0001, v2{4}
   0.82, 1.01, 1.39; tests/test_toy_mc_spectra_subcell.py.
   A bin wholly outside the container's pT range is NaN (undefined, so
   `observable_selection` rejects it); one inside the range without particles
-  stays 0, one across the edge keeps the part inside.  Until December 2026
+  is 0 with the error of one particle (below), one across the edge keeps the
+  part inside.  Until December 2026
   bins above the range gave 0 with zero error (2605 points, up to 300 GeV, in
   a Pb+Pb row on a 10 GeV grid), which the selection read as exact.
   `ratios.side_normalized` sums only the bins of its integral, since the
   others may be NaN.
+  Empty bins: 0 in every replicate, so the jackknife gives no error.  The
+  dispatch entry's `empty_error_fn` (`spectra_empty_error`) gives the yield
+  of one particle, y1 = sum(w^2/n) / (sum w)^2 (class weights w, n
+  particlizations: the yield at which the effective count is one) times what
+  a particle counts, to every bin whose cells hold less than that: no
+  particle, or only those of events of negligible weight (values of ~1e-49
+  from the tail of a Poisson edge).  A bin that cuts a cell with particles
+  is not empty, however small its share.  Added in quadrature, independent
+  per point: `errors` and `covariance` include it, `empty_error` holds it
+  (replicates cannot show it: `covariance_from_replicates(jk_replicates,
+  empty_error)`); compute_ratios divides a numerator's by the denominator
+  and gives NaN over an empty denominator; collect_campaign stacks it.
+  Until December 2026 such points were 0 +- 0 or ~1e-50 +- 1e-50 (590 in a
+  Pb+Pb row, pT > 2.6 GeV).  tests/test_empty_spectra_points.py.
   `acceptance()` snaps to whole cells; it is fine for ratios like v_n but
   not for yields, which use the fractional overlap too (dN/deta windows
   off the grid, e.g. shifted p+Pb windows).  A rapidity window (dN/dy,

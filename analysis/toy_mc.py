@@ -842,6 +842,15 @@ def evaluate(record, qv=None, grid=None, with_jackknife=True,
     from scripts.run_pipeline import run_block_jackknife
     corr, errors, _cov = run_block_jackknife(_combined_raw, n_events,
                                              n_blocks=n_blocks)
+    err_fn = entry.get('empty_error_fn')
+    if err_fn is not None and not plan:      # the empty points' error, as run_pipeline
+        from analysis.jackknife import with_empty_errors
+        W, W_raw = centrality.weights(edges), centrality.weights(edges, raw=True)
+        empty = [err_fn(data, W[:, ic]) if W_raw[:, ic].sum() >= min_weight else None for ic in range(n_cent)]
+        n = max((len(e) for e in empty if e is not None), default=1)
+        empty = np.concatenate([np.zeros(n) if e is None else e for e in empty])
+        if len(empty) == len(errors):
+            errors, _ = with_empty_errors(errors, None, empty)
     return (_extract_with_ncent(corr, params, n_cent),
             _extract_with_ncent(errors, params, n_cent))
 

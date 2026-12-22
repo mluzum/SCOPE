@@ -1381,12 +1381,81 @@ def _outside_pt_range(container, bins):
     return tuple(bool(lo >= hi_c - 1e-9 or hi <= lo_c + 1e-9) for lo, hi in bins)
 
 
+def _one_particle_counts(container, params, bins):
+    """(one, share) per pT bin, tuples.  one: what a single stored particle in
+    the bin adds to Q0_pt x nsamples (the charge factor; on 2D also the
+    window's share of the rapidity plateau, averaged over the species and the
+    bin's cells); share: the largest flat share of a cell in the bin, so
+    that Q0_pt / share is the count of a cell that the bin cuts."""
+    from analysis.observables_2d import rapidity_window_extent
+    from analysis.qvector import _overlap_fractions, _pt_squared
+    two_d = getattr(container, 'pt_bin_edges', None) is not None
+    edges = np.asarray(container.pt_bin_edges if two_d else container.pt_edges, dtype=float)
+    fp = [_overlap_fractions(edges, float(lo), float(hi), None if two_d else _pt_squared) for lo, hi in bins]
+    share = tuple(float(f.max()) for f in fp)
+    if not two_d:
+        return (float(getattr(container, 'charge_factor', 1.0)),) * len(bins), share
+    idx, cf, found = _get_species_selection(params.get('particle_id'), container)
+    if not found:
+        return (0.0,) * len(bins), share
+    masses = np.asarray(container.masses, dtype=float)
+    masses = masses if idx is None else masses[list(idx)]
+    sk = params.get('single_range') or {}
+    eta, y = sk.get('eta', (-1, 1)), sk.get('y') or (None, None)
+    pt = np.asarray(container.pt_centers, dtype=float)
+    if sk.get('y_mass') is not None and y[0] is not None and y[1] is not None:
+        window, assumed = y, float(sk['y_mass'])
+    elif eta[0] is not None and eta[1] is not None:
+        window, assumed = eta, 0.0
+    else:                       # dN/dy: the whole plateau
+        return (float(cf),) * len(bins), share
+    a = np.mean([rapidity_window_extent(pt, m, window[0], window[1], assumed) for m in masses],
+                axis=0) / (2.0 * container.rap_max)
+    return tuple(float(cf * (f @ a) / f.sum()) if f.any() else 0.0 for f in fp), share
+
+
+def spectra_empty_error(data, w):
+    """The error of a spectrum's empty bins in one class, 0 for the others.
+
+    A bin in which the class holds no particle has the value 0, a result,
+    but the jackknife, which sees only the events' spread, gives it zero
+    error.  Its error here is the yield of one particle.  An event of weight
+    w and nsamples n measures a yield y per event by a Poisson count n y,
+    so the class value has the variance y sum(w^2 / n) / (sum w)^2 and the
+    effective count (value^2 / variance) is one at
+
+        y1 = sum(w^2 / n) / (sum w)^2                (1 / (N n) for equal events),
+
+    times what one particle counts (charge factor, window).  A bin is empty
+    when its cells hold less than that: no particle, or only particles of
+    events that hardly belong to the class (a weight of 1e-50 in the tail of
+    its Poisson edge).  Bins that cut a cell with particles are not empty,
+    however small the share (analysis.spectra_shape) they get."""
+    if data.get('Q0_pt') is None:
+        return np.array([])
+    w = np.asarray(w, dtype=float)
+    sw = w.sum()
+    one, share = np.asarray(data['one_particle'], dtype=float), np.asarray(data['cell_share'], dtype=float)
+    if not sw > 0:
+        return np.zeros(len(one))
+    y1 = one * (w ** 2 @ data['inv_nsamples']) / sw ** 2
+    empty = (w @ data['Q0_pt']) / sw < y1 * share * (1 - 1e-9)
+    norm = 1.0 / (data['pt_widths'] * data['delta_eta'])
+    if data.get('_spectrum_form') != 'dN_dpT':
+        norm = norm / (2.0 * np.pi * data['pt_centers'])
+    return np.where(empty & ~np.asarray(data['outside'], dtype=bool), y1 * norm, 0.0)
+
+
 def _spectrum_form(prepare):
     """Tag the prepared data with the record's spectrum form."""
     def wrapped(container, params):
         d = prepare(container, params)
         if isinstance(d, dict):
-            d['outside'] = _outside_pt_range(container, _extract_2d_pT_bins(params))
+            bins = _extract_2d_pT_bins(params)
+            d['outside'] = _outside_pt_range(container, bins)
+            if d.get('Q0_pt') is not None:
+                d['one_particle'], d['cell_share'] = _one_particle_counts(container, params, bins)
+                d['inv_nsamples'] = 1.0 / np.asarray(container.nsamples, dtype=float)
             d['_spectrum_form'] = SPECTRUM_FORMS.get(params.get('value_type') or 'invariant_yield', 'invariant')
             d['shape_mass'] = _shape_mass(params)
             # the Jacobian of a spectrum per unit eta (none for a rapidity window)
@@ -4207,6 +4276,7 @@ PIPELINE_DISPATCH = {
     },
     "spectra_invariant_yield": {
         "core_fn": _wrap_spectra,
+        "empty_error_fn": spectra_empty_error,
         "prepare_data_2d": _spectrum_form(prepare_spectra_2d),
         "prepare_data_3d": _spectrum_form(prepare_spectra_3d),
         "n_obs_per_cent": None,
