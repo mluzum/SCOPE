@@ -22,7 +22,7 @@ from analysis.observables_2d import (
     compute_vn2_single_per_cent_bin,
     compute_vn2_single_mor,
     compute_vn2_subevent_per_cent,
-    compute_vn2_gap_poi,
+    vn2_gap_poi_bins,
     _core_vn4_gap,
     _core_vn2_gap_diff_pT_all_bins,
     _core_vn2_gap_diff_eta_all_bins,
@@ -377,10 +377,7 @@ def prepare_vn2_gap_poi_3d(container, params):
 def _wrap_vn2_gap_poi(data, w):
     """(n_harm-1) values for one POI window, or harmonic-major
     (h-1)*n_bins + b for pT bins."""
-    n_bins = data['p_A'].shape[-1]
-    cols = [compute_vn2_gap_poi(data['p_A'][..., b], data['p_B'][..., b], data['Q_A'], data['Q_B'],
-                                data['d_pQ'][:, b], data['d_QQ'], w) for b in range(n_bins)]
-    return np.stack(cols, axis=1).ravel()
+    return vn2_gap_poi_bins(data['p_A'], data['p_B'], data['Q_A'], data['Q_B'], data['d_pQ'], data['d_QQ'], w).ravel()
 
 
 # ── v_n{2}, v_n{4} of a particle of interest (analysis.correlators) ─────────
@@ -2760,8 +2757,8 @@ def _wrap_pair_deta(data, w):
     """Per Delta eta bin: sum_ev w N / sum_ev w D (events weighted by their
     pairs in the bin); a bin without pairs gives NaN."""
     w = np.asarray(w, dtype=float)
-    num, den = w @ data['N'], w @ data['D']
-    return np.where(den > 0, num / np.where(den > 0, den, 1.0), np.nan)
+    from analysis.correlators import class_average
+    return class_average(data['N'], data['D'], w)
 
 
 # ── flow from three sets of two-particle correlations, 3x2PC (analysis.three_sub_2pc) ──

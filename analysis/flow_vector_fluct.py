@@ -26,6 +26,7 @@ pT bin; signed roots.
 """
 import numpy as np
 
+from analysis.correlators import class_average as _avg
 from analysis.flow_pt import distinct
 
 QUANTITIES = ('v_ratio', 'r', 'A_f', 'M_f', 'angle_lower_limit', 'magnitude_upper_limit')
@@ -77,11 +78,6 @@ def event_sums(S, n, quantity, n_bins):
                 add(f'den4_{b}', [(f'{U}#{b}', n), (U, n), (f'{V}#{b}', -n), (V, -n)])
                 add(f'pp2cd_{b}', [(f'{U}#{b}', n), (f'{V}#{b}', -n)])
     return out
-
-
-def _avg(num, den, w):
-    d = np.sum(w * den)
-    return np.sum(w * num) / d if d > 0 else np.nan
 
 
 def core(d, w):

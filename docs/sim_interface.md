@@ -266,6 +266,9 @@ particle as its error; 0 for all other points.
 `jk_undefined` counts the replicates in which a point is undefined although
 the full sample defines it: everything it rests on lies in the deleted
 block, and its error is too small (scalar-product v_n: made undefined).
+A point that only events outside its centrality class define (their Poisson
+class weights are tiny, never 0) is NaN: the class's own events, those with
+at least a tenth of its largest weight, hold no particle for it.
 
 A whole campaign, then one table for emulation:
 

@@ -69,6 +69,7 @@ import weakref
 
 import numpy as np
 
+from analysis.correlators import class_average
 from analysis.flow_pt import distinct, distinct_gf
 
 METHODS = ('standard', 'three_subevent')
@@ -393,9 +394,9 @@ class Averager:
 
     def __call__(self, num, den):
         if not self.on:
-            d = np.sum(self.w * den)
-            return np.sum(self.w * np.real(num)) / d if d > 0 else np.nan
+            return class_average(num, den, self.w)
         n, d = np.real(num)[self.sel], np.asarray(den)[self.sel]
+        n = np.where(d > 0, n, 0.0)         # no tuple, no numerator (class_average)
         u = self.ws * d
         su = u.sum()
         if not su > 0:

@@ -254,6 +254,7 @@ def _get_sim_frame(cfg, reaction, energy):
 from analysis.frames import to_container_frame  # noqa: E402
 from analysis.species import record_species_unavailable  # noqa: E402
 from analysis.reactions import system_key  # noqa: E402
+from analysis.class_members import class_values, full_sample_values  # noqa: E402
 from analysis.cent_combine import (class_weights, prepare_yield as prepare_combination_yield,  # noqa: E402
                                    wrap_core as wrap_combined_core)
 
@@ -1481,7 +1482,17 @@ def main():
                                       class_weights(W, ic, qd.get('combine_groups')).sum()
                                       >= args.min_cent_weight]
 
+                # Whether each class of an entry needs the check of
+                # analysis.class_members in the replicates: found on the full
+                # sample, from two halves that hold whole jackknife blocks.
+                kept = jackknife_blocks(n_events, min(args.n_jk_blocks, n_events), group_event_ids)
+                half = np.any([~k for k in kept[:len(kept) // 2]], axis=0)
+                full = {}
+
                 def fn(mask):
+                    whole = bool(np.all(mask))
+                    if whole and 'values' in full:
+                        return full['values'].copy()
                     obs = []
                     for qd, data_masked in masked_entries(dd_list, mask):
                         core_fn = qd.get('core_fn')
@@ -1498,8 +1509,12 @@ def main():
                             if not class_weights(W_raw, ic, qd.get('combine_groups')).sum() >= args.min_cent_weight:
                                 obs.extend([np.nan] * n_bins)
                                 continue
-                            vals = core_fn(data_masked, w)
-                            vals = np.atleast_1d(vals)
+                            raw = class_weights(W_raw, ic, qd.get('combine_groups'))
+                            if whole:
+                                vals, qd.setdefault('check', {})[ic] = full_sample_values(
+                                    core_fn, data_masked, w, raw, half)
+                            else:
+                                vals = class_values(core_fn, data_masked, w, raw, check=qd['check'][ic])
                             harm = qd['harmonic']
                             # Core output layouts (verified via toy-MC harness):
                             #  - single-row cores (one harmonic row per bin:
@@ -1542,6 +1557,8 @@ def main():
                                               f"index {idx} out of range (harmonic not in the container?) "
                                               f"— emitting NaN for every such value of this record")
                                     obs.append(np.nan)
+                    if whole:
+                        full['values'] = np.array(obs)
                     return np.array(obs)
                 return fn
 

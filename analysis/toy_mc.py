@@ -653,6 +653,7 @@ def _cent_mult_2d(qv, cent_eta_ranges, pt_range=None):
 def _combined_raw_factory(data, cw, entry, n_cent, min_weight=0.01, groups=None):
     """cw: (CentralityWeights, class edges), rebuilt for each mask."""
     from analysis.cent_combine import class_weights
+    from analysis.class_members import class_values
     from analysis.jackknife import mask_data
     centrality, edges = cw
 
@@ -670,7 +671,7 @@ def _combined_raw_factory(data, cw, entry, n_cent, min_weight=0.01, groups=None)
             if np.sum(class_weights(W_raw, ic, groups)) < min_weight:
                 out.append(None)  # placeholder; filled below
                 continue
-            val = np.atleast_1d(entry['core_fn'](dm, w))
+            val = class_values(entry['core_fn'], dm, w, class_weights(W_raw, ic, groups))      # as run_pipeline
             if ref_len is None:
                 ref_len = len(val)
             out.append(val)

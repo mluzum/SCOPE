@@ -52,6 +52,7 @@ counts.
 """
 import numpy as np
 
+from analysis.correlators import class_average as _avg
 from analysis.flow_pt import distinct, distinct_gf
 
 QUANTITIES = ('C', 'v_inclusive', 'v_mode_coupled', 'v_linear', 'chi', 'rho')
@@ -123,11 +124,6 @@ def event_sums(S, harmonics, orientations, bins, poi=None):
             add(f'WC_{b}', _dsum(S, [(Xb, 0)] + [(Y, 0)] * len(low)))
     out['n_low'] = len(low)
     return out
-
-
-def _avg(num, den, w):
-    d = np.sum(w * den)
-    return np.sum(w * num) / d if d > 0 else np.nan
 
 
 def core(d, w):

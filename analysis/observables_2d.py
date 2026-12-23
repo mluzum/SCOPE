@@ -1,4 +1,5 @@
 import numpy as np
+from analysis.correlators import class_average, tuple_count
 from analysis.jackknife import jackknife_blocks
 from analysis.dispatcher import register
 
@@ -528,7 +529,7 @@ def compute_vn2_integrated_per_cent_with_jackknife(Qn_corrected, qv, jac, event_
 def compute_yield_dNch_deta(Q0, delta_eta, w):
     """dNch/dη for a single centrality bin, no jackknife."""
     if w.sum() < 2:
-        return np.array([0.0])
+        return np.array([np.nan])
     return np.array([np.average(Q0, weights=w) / delta_eta])
 
 
@@ -539,7 +540,7 @@ def compute_spectra_invariant_yield(Q0_pt, pt_centers, pt_widths, delta_eta, w):
     """Invariant yield 1/(2π pT) · d²N/(dpT dη) for one cent bin, no jackknife."""
     n_pT = Q0_pt.shape[1]
     if w.sum() < 2:
-        return np.zeros(n_pT)
+        return np.full(n_pT, np.nan)
     norm = 1.0 / (2 * np.pi * pt_centers * pt_widths * delta_eta)
     return np.average(Q0_pt, axis=0, weights=w) * norm
 
@@ -915,7 +916,7 @@ def compute_vn3_ep(Qn, w):
     Qn: (n_events, n_harm) complex. v3 = <|Q_3|²/M²>^{1/2} per-event.
     """
     if w.sum() < 2:
-        return np.zeros(1)
+        return np.full(1, np.nan)
     M = Qn[:, 0].real
     q3 = Qn[:, 3]
     inv_M = 1.0 / np.maximum(M, 1e-9)
@@ -943,7 +944,7 @@ def compute_vn2_sp(q_poi, q_ref, n_poi, n_ref, w, same_window=False,
     exact.  NOTE the denominator uses the POI count <MA>, not <MB>.
     """
     if w.sum() < 2:
-        return np.zeros(q_poi.shape[1] - 1)
+        return np.full(q_poi.shape[1] - 1, np.nan)
     out = np.zeros(q_poi.shape[1] - 1)
     m_ref = np.average(n_ref, weights=w)
     m_poi = np.average(n_poi, weights=w)
@@ -1063,7 +1064,7 @@ def compute_pT_fluct(s1, s2, n, w, t0=None, t1=None, mult=None, raw=False, event
 def compute_dET_deta(sum_et, delta_eta, w):
     """dET/dη for one centrality bin: ⟨Σ E_T⟩ / Δη."""
     if w.sum() < 2:
-        return np.array([0.0])
+        return np.array([np.nan])
     return np.array([np.average(sum_et, weights=w) / delta_eta])
 
 
@@ -1072,12 +1073,14 @@ def compute_mean_pt(num, den, w):
     """⟨pT⟩ for a single centrality bin, no jackknife.
 
     num: (n_events,) — weighted Σ w_i·pT_i;  den: (n_events,) — weighted Σ w_i.
+    A class without events or particles has none: NaN (until December 2026: 0,
+    with zero error).
     """
     if w.sum() < 2:
-        return np.array([0.0])
+        return np.array([np.nan])
     den_avg = np.average(den, weights=w)
     if den_avg <= 1e-30:
-        return np.array([0.0])
+        return np.array([np.nan])
     return np.array([np.average(num, weights=w) / den_avg])
 
 
@@ -1235,14 +1238,10 @@ def compute_vn2_subevent_per_cent(Qn_A, Qn_B, dQ_cross, event_weights):
 
     Returns: (n_harm-1,) float — v₂{2}ab through v_N{2}ab.
     """
-    n_harm = Qn_A.shape[1]
-    MA = Qn_A[:, 0].real
-    MB = Qn_B[:, 0].real
-    den_avg = np.average(MA * MB - dQ_cross, weights=event_weights)
-    if not den_avg > 0:
-        # no pairs (an empty subevent; until November 2026: 0)
-        return np.full(n_harm - 1, np.nan)
-    r = _wmean(_re_products(Qn_A[:, 1:], Qn_B[:, 1:]) - dQ_cross[:, None], event_weights) / den_avg
+    # no pairs (an empty subevent): NaN (until November 2026: 0)
+    MM = Qn_A[:, 0].real * Qn_B[:, 0].real
+    r = class_average(_re_products(Qn_A[:, 1:], Qn_B[:, 1:]) - dQ_cross[:, None],
+                      tuple_count(MM - dQ_cross, MM), event_weights)
     return np.sign(r) * np.sqrt(np.abs(r))
 
 
@@ -1270,19 +1269,23 @@ def compute_vn2_gap_poi(p_A, p_B, Q_A, Q_B, d_pQ, d_QQ, event_weights):
     No POI-reference pairs (a pT bin beyond the container's range) or no
     reference pairs give NaN (until November 2026: 0).
     """
-    out = np.full(Q_A.shape[1] - 1, np.nan)
+    return vn2_gap_poi_bins(p_A[..., None], p_B[..., None], Q_A, Q_B, np.asarray(d_pQ)[:, None], d_QQ,
+                            event_weights)[:, 0]
+
+
+def vn2_gap_poi_bins(p_A, p_B, Q_A, Q_B, d_pQ, d_QQ, event_weights):
+    """compute_vn2_gap_poi for every POI bin (p_X: a trailing bin axis; d_pQ:
+    (n_events, n_bins)), the reference taken once: (n_harm-1, n_bins)."""
+    out = np.full((Q_A.shape[1] - 1, p_A.shape[-1]), np.nan)
     if np.sum(event_weights) <= 0:
         return out
-    mA, mB = p_A[:, 0].real, p_B[:, 0].real
     MA, MB = Q_A[:, 0].real, Q_B[:, 0].real
-    den_d = np.average(mA * MB + mB * MA - 2.0 * d_pQ, weights=event_weights)
-    den_c = np.average(MA * MB - d_QQ, weights=event_weights)
-    if not den_d > 0 or not den_c > 0:
-        return out
-    d = _wmean(_re_products(p_A[:, 1:], Q_B[:, 1:]) + _re_products(p_B[:, 1:], Q_A[:, 1:])
-               - 2.0 * d_pQ[:, None], event_weights) / den_d
-    c = _wmean(_re_products(Q_A[:, 1:], Q_B[:, 1:]) - d_QQ[:, None], event_weights) / den_c
-    root = np.sign(c) * np.sqrt(np.abs(c))
+    c = class_average(_re_products(Q_A[:, 1:], Q_B[:, 1:]) - d_QQ[:, None],
+                      tuple_count(MA * MB - d_QQ, MA * MB), event_weights)
+    root = (np.sign(c) * np.sqrt(np.abs(c)))[:, None]
+    mm = p_A[:, 0].real * MB[:, None] + p_B[:, 0].real * MA[:, None]
+    d = class_average(_re_products(p_A[:, 1:], Q_B[:, 1:, None]) + _re_products(p_B[:, 1:], Q_A[:, 1:, None])
+                      - 2.0 * d_pQ[:, None, :], tuple_count(mm - 2.0 * d_pQ, mm), event_weights)
     return np.divide(d, root, out=out, where=root != 0)
 
 
@@ -1364,26 +1367,14 @@ def _core_vn2_gap_diff_pT_all_bins(Qn_A_int_per_bin, Qn_B_int_per_bin, dQ_cross_
         Qn_B_int_per_bin: (n_events, n_harm, n_pT) complex — subevent B per pT bin
         dQ_cross_per_bin: (n_events, n_pT) float — cross-term self-correction per pT bin
         w: (n_events,) float — centrality weights
-    Returns ((n_harm-1) * n_pT,) flattened — v₂{2}ab through v_N{2}ab per pT bin.
+    Returns ((n_harm-1) * n_pT,) flattened — v₂{2}ab through v_N{2}ab per pT
+    bin; a bin without pairs gives NaN (until December 2026: 0).
     """
-    n_pT = Qn_A_int_per_bin.shape[2]
-    n_harm = Qn_A_int_per_bin.shape[1]
-    MA_all = np.abs(Qn_A_int_per_bin[:, 0, :]).real
-    MB_all = np.abs(Qn_B_int_per_bin[:, 0, :]).real
-    w_sum = np.sum(w)
-    if w_sum < 1e-30:
-        return np.zeros((n_harm - 1) * n_pT)
-    out = np.zeros((n_harm - 1, n_pT))
-    for h in range(1, n_harm):
-        num_all = (Qn_A_int_per_bin[:, h, :].real * Qn_B_int_per_bin[:, h, :].real +
-                   Qn_A_int_per_bin[:, h, :].imag * Qn_B_int_per_bin[:, h, :].imag
-                   ) - dQ_cross_per_bin
-        den_all = MA_all * MB_all - dQ_cross_per_bin
-        num_mean = np.sum(num_all * w[:, np.newaxis], axis=0) / w_sum
-        den_mean = np.sum(den_all * w[:, np.newaxis], axis=0) / w_sum
-        r = np.where(den_mean > 1e-60, num_mean / den_mean, 0.0)
-        out[h - 1, :] = np.sign(r) * np.sqrt(np.abs(r))
-    return out.ravel()
+    A, B = Qn_A_int_per_bin, Qn_B_int_per_bin
+    MM = A[:, 0].real * B[:, 0].real
+    r = class_average(_re_products(A[:, 1:], B[:, 1:]) - dQ_cross_per_bin[:, None, :],
+                      tuple_count(MM - dQ_cross_per_bin, MM), w)
+    return (np.sign(r) * np.sqrt(np.abs(r))).ravel()
 
 
 def _core_vn2_gap_diff_eta_all_bins(Qn_A_int, Qn_B_int_per_bin, dQ_cross_per_bin, w):
@@ -1397,27 +1388,14 @@ def _core_vn2_gap_diff_eta_all_bins(Qn_A_int, Qn_B_int_per_bin, dQ_cross_per_bin
         Qn_B_int_per_bin: (n_events, n_harm, n_eta) complex — subevent B per η bin
         dQ_cross_per_bin: (n_eta,) float — cross-term self-correction per η bin
         w: (n_events,) float — centrality weights
-    Returns ((n_harm-1) * n_eta,) flattened — v₂{2}ab through v_N{2}ab per η bin.
+    Returns ((n_harm-1) * n_eta,) flattened — v₂{2}ab through v_N{2}ab per η
+    bin; a bin without pairs gives NaN (until December 2026: 0).
     """
-    n_eta = Qn_B_int_per_bin.shape[2]
-    n_harm = Qn_A_int.shape[1]
-    MA = np.abs(Qn_A_int[:, 0]).real
-    MB_all = np.abs(Qn_B_int_per_bin[:, 0, :]).real
-    w_sum = np.sum(w)
-    if w_sum < 1e-30:
-        return np.zeros((n_harm - 1) * n_eta)
-    out = np.zeros((n_harm - 1, n_eta))
-    for h in range(1, n_harm):
-        Qn_A_h = Qn_A_int[:, h]
-        num_all = (Qn_A_h.real[:, np.newaxis] * Qn_B_int_per_bin[:, h, :].real +
-                   Qn_A_h.imag[:, np.newaxis] * Qn_B_int_per_bin[:, h, :].imag
-                   ) - dQ_cross_per_bin
-        den_all = MA[:, np.newaxis] * MB_all - dQ_cross_per_bin
-        num_mean = np.sum(num_all * w[:, np.newaxis], axis=0) / w_sum
-        den_mean = np.sum(den_all * w[:, np.newaxis], axis=0) / w_sum
-        r = np.where(den_mean > 1e-60, num_mean / den_mean, 0.0)
-        out[h - 1, :] = np.sign(r) * np.sqrt(np.abs(r))
-    return out.ravel()
+    A, B = Qn_A_int[:, :, None], Qn_B_int_per_bin
+    MM = A[:, 0].real * B[:, 0].real
+    r = class_average(_re_products(A[:, 1:], B[:, 1:]) - dQ_cross_per_bin[:, None, :],
+                      tuple_count(MM - dQ_cross_per_bin, MM), w)
+    return (np.sign(r) * np.sqrt(np.abs(r))).ravel()
 
 
 @register("vn2_gap_diff_pT")

@@ -1135,7 +1135,32 @@ near c_4 = 0, ratios) the correction is unstable (zr96c2 dp0001, v2{4}
   fluctuations).  A new estimator with its own count must do the same
   (`v1_even.drop_rounding`).  Test for it by running twice, the second time
   with nsamples x (1 + 1e-13 x a random integer per event): real values hold
-  to 1e-6, residue does not.  tests/test_tuple_counts.py.
+  to 1e-6, residue does not.  tests/test_tuple_counts.py.  That run does not
+  show the numerator's residue: flow vectors stored in single precision give
+  |Q_n|^2 - 1 = 1e-7 for one particle, the same in both runs.  An event
+  without a tuple therefore adds nothing to a numerator either
+  (`correlators.class_average`, the average of every estimator of this kind;
+  until December 2026 7e-13 over the pairs of an event of weight 1e-22:
+  v_2 = 1.6e9, 1e282 at worst).
+- **Points that only events outside the class define**
+  (`analysis/class_members.py`; every estimator, run_pipeline and the toy
+  harness): the class weights of the Poisson method reach 1e-250, and a ratio
+  of sums over particles or tuples in a bin that no event of the class fills
+  was the value of an event outside it, with an error that could look good
+  (v_4{Psi_22} = -0.107 +- 0.007).  An event belongs to the class if its
+  weight (without importance weights) is at least a tenth of the largest; a
+  point that is undefined on those events alone is NaN.  The value of any
+  other point is unchanged, the average over all events with their weights.
+  The replicates apply the same rule, so `jk_undefined` counts the blocks that
+  held a point up; it is evaluated there only for the classes of a record in
+  which either half of the sample loses a point (`full_sample_values`).  Until
+  December 2026 370-930 of 61,300 points per row (two-subevent, cumulant and
+  integrated scalar-product v_n, radial flow, mode coupling, flow-vector
+  fluctuations, even v1) in the steepest rows of the Pb-Pb EoS + structure
+  campaign.  It works only for cores that return NaN, not 0, without particles:
+  <pT>, yields and dE_T/deta of a class without events, and the differential
+  `vn2_gap` keys without pairs, returned 0 until then.  A spectrum of 0 is a
+  value.  tests/test_class_members.py.
 - **Signed roots**: every v_n from a cumulant or a reference power keeps
   its sign: v{2} = sign(c2) sqrt|c2|, v{4} = sign(-c4) |c4|^(1/4), v{6} =
   sign(c6) |c6/4|^(1/6), v{8} = sign(-c8) |c8/33|^(1/8)

@@ -16,13 +16,7 @@ non-flow compares directly.  One value per POI bin; signed root.
 """
 import numpy as np
 
-
-def _avg(num, den, w):
-    w = np.asarray(w, float)
-    d = np.tensordot(w, den, axes=(0, 0))
-    n = np.tensordot(w, num, axes=(0, 0))
-    with np.errstate(divide='ignore', invalid='ignore'):
-        return np.where(d > 0, n / np.where(d > 0, d, 1.0), np.nan)
+from analysis.correlators import class_average as _avg
 
 
 def core(d, w):

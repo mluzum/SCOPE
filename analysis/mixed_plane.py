@@ -21,17 +21,11 @@ share particles (refused).
 """
 import numpy as np
 
+from analysis.correlators import class_average as _avg
+
 
 def _sroot(x):
     return np.sign(x) * np.sqrt(np.abs(x))
-
-
-def _avg(num, den, w):
-    w = np.asarray(w, float)
-    d = np.tensordot(w, den, axes=(0, 0))
-    n = np.tensordot(w, num, axes=(0, 0))
-    with np.errstate(divide='ignore', invalid='ignore'):
-        return np.where(d > 0, n / np.where(d > 0, d, 1.0), np.nan)
 
 
 def core(d, w):

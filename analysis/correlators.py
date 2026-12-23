@@ -244,11 +244,29 @@ def two_particle_gap(S_AB, h):
     return distinct_sum(S_AB, (h, -h), 'PR'), np.real(distinct_sum(S_AB, (0, 0), 'PR'))
 
 
-def _avg(num, den, w):
-    """<<k>> = sum_e w N_e / sum_e w D_e along the event axis (0)."""
+def class_average(num, den, w):
+    """<<k>> = sum_e w N_e / sum_e w D_e along the event axis (0), NaN without
+    tuples.  den: tuple counts (n_events, ...); num: the same shape, or with
+    harmonic axes after the event axis.
+
+    An event without a tuple (D_e = 0) adds nothing to the numerator either.
+    Its N_e is not exactly 0: containers store the flow vectors in single
+    precision, so the |Q_n|^2 of one particle, less the particle with itself,
+    leaves ~1e-7 of a pair.  Over the pairs of events of weight 1e-22 that
+    was v_2 = 1.6e9 (until December 2026)."""
+    w = np.asarray(w, dtype=float)
+    num, den = np.real(num), np.asarray(den, dtype=float)
+    has = den > 0
+    if not has.all():
+        num = np.where(has if num.ndim == den.ndim else
+                       has.reshape(has.shape[:1] + (1,) * (num.ndim - den.ndim) + has.shape[1:]), num, 0.0)
     d = np.tensordot(w, den, axes=(0, 0))
-    n = np.tensordot(w, np.real(num), axes=(0, 0))
-    return np.where(np.abs(d) > 1e-300, n / np.where(np.abs(d) > 1e-300, d, 1.0), np.nan)
+    n = np.tensordot(w, num, axes=(0, 0))
+    ok = d > 1e-300
+    return np.where(ok, n / np.where(ok, d, 1.0), np.nan)
+
+
+_avg = class_average
 
 
 def vn_poi(arrays, w, order):
